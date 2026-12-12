@@ -1,0 +1,14 @@
+{
+  "description": "Majestic Auction - Bahrain cars and number plates. Owner-only selling, customers bid/buy only.",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "license": "UNLICENSED",
+  "main": "server.js",
+  "name": "majestic-auction",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "version": "4.1.0"
+}
