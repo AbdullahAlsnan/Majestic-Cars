@@ -1,8 +1,0 @@
-FROM node:24-alpine
-WORKDIR /app
-COPY . ./
-RUN mkdir -p public && for f in index.html logo.png manifest.json icon.svg sw.js; do if [ -f "$f" ]; then cp "$f" "public/$f"; fi; done && test -f public/index.html && test -f public/logo.png
-ENV PORT=3000 DATABASE_PATH=/data/data.db
-VOLUME ["/data"]
-EXPOSE 3000
-CMD ["node", "server.js"]
