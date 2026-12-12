@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Majestic Auction | مزاد الفخامة للسيارات</title>
+<meta name="description" content="Majestic Auction — Bahrain cars and number plates by Majestic Cars, Arad. Customers bid and buy; only Majestic Cars sells.">
+<meta name="theme-color" content="#0a2540"><link rel="manifest" href="/manifest.json"><link rel="icon" type="image/png" href="/logo.png"><link rel="apple-touch-icon" href="/logo.png">
+<style>
+:root{--navy:#0a2540;--navy2:#10365c;--red:#ce1126;
+--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f7f8fa;--card:#fff;--ok:#14713c;--okbg:#e9f5ee;
+--bad:#b42318;--badbg:#fdf0ef;--r:12px;--shadow:0 1px 2px rgba(16,24,40,.05)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+a{color:var(--navy)}button{font:inherit;cursor:pointer}
+h1,h2,h3{margin:.2em 0 .5em;letter-spacing:-.01em}
+.hidden{display:none!important}.muted{color:var(--mut)}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .narrow{flex:0 0 auto}
+.btn{background:var(--navy);border:1px solid var(--navy);padding:12px 18px;border-radius:10px;font-weight:700;min-height:46px;color:#fff}
+.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.5}
+.btn.primary{background:var(--navy);color:#fff}
+.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);padding:8px 13px;border-radius:9px;font-weight:600;min-height:38px;font-size:13.5px}
+.ghost:hover{border-color:#b6bfcc;background:#f9fafb}
+.ghostd{background:#fff;color:var(--ink);border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-weight:700;min-height:44px}
+.ghostd:hover{border-color:#b6bfcc}
+.small{padding:8px 14px!important;min-height:38px!important;font-size:13.5px}
+input,select,textarea{width:100%;padding:12px 14px;margin:6px 0;border-radius:12px;border:1px solid var(--line);font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(10,37,64,.18);border-color:var(--navy)}
+label{font-size:13px;font-weight:600;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+/* header — clean white bar, one navy accent */
+header{position:sticky;top:0;z-index:50;background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.hbar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:14px 16px 12px;flex-wrap:wrap}
+.logo{display:flex;gap:11px;align-items:center;cursor:pointer;background:none;border:0;color:inherit;text-align:start;padding:0;margin-inline-end:auto}
+.logo img{height:52px;width:auto;max-width:64px;object-fit:contain;display:block;flex:0 0 auto}
+.logo b{font-size:21px;line-height:1.1;display:block;letter-spacing:-.01em}
+.logo small{color:var(--mut);font-size:12.5px;display:block;margin-top:1px}
+.hbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hbtns .btn{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* layout */
+main{max-width:1100px;margin:auto;padding:0 16px 28px}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+/* search first */
+.searchBox{position:relative;margin:16px 0 0}
+.searchBox input{margin:0;padding:14px 44px 14px 46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15.5px;box-shadow:var(--shadow)}
+[dir=rtl] .searchBox input{padding:14px 46px 14px 44px}
+.searchBox .sIcon{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);color:var(--mut);display:grid;pointer-events:none}
+.searchBox .sClear{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:#eef0f3;color:var(--mut);width:30px;height:30px;border-radius:50%;display:none}
+/* tabs */
+.chipsRow{display:flex;gap:8px;padding:14px 0 4px;flex-wrap:wrap;align-items:center}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px;color:var(--ink);position:relative}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip .dot{position:absolute;top:6px;inset-inline-end:7px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.headRow{display:flex;align-items:baseline;gap:10px;margin:10px 0 2px}
+.headRow h2{font-size:19px;margin:0}
+.headRow .muted{font-size:13px}
+.liveStamp{margin-inline-start:auto;font-size:12.5px;color:var(--mut);font-weight:600;white-space:nowrap}
+/* one clean grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 0 8px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(16,24,40,.06),0 14px 32px rgba(16,24,40,.07)}
+.card:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.media{position:relative;background:#eef0f3;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.media img.main{width:100%;height:100%;object-fit:cover;display:block}
+.plateWrap{padding:16px;width:100%}
+.plate{display:flex;align-items:stretch;gap:10px;border:2px solid #111827;border-radius:10px;padding:10px 12px;background:#fff}
+.plate .flag{flex:0 0 auto;display:flex;align-items:center}
+.plate .flag svg{display:block;border:1px solid #d1d5db;border-radius:2px}
+.plate .pbody{flex:1;text-align:center;min-width:0}
+.plate .bh{font-size:9px;letter-spacing:.22em;font-weight:700;color:var(--mut);white-space:nowrap}
+.plate .num{font-size:clamp(24px,6vw,36px);font-weight:800;letter-spacing:.05em;line-height:1.15;font-variant-numeric:tabular-nums;color:#111827}
+.plate.lg .num{font-size:clamp(38px,9vw,64px)}
+.plate.lg{padding:20px 18px;border-radius:14px;gap:16px}
+.plate.lg .bh{font-size:11px}
+.carArt{display:grid;place-items:center;padding:14px;width:100%}
+.newBadge{position:absolute;top:10px;inset-inline-start:10px;background:var(--navy);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;z-index:2}
+.bookmark{position:absolute;top:8px;inset-inline-end:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--mut);display:grid;place-items:center;z-index:2}
+.bookmark.on{color:var(--navy);border-color:var(--navy)}
+.card .body{padding:12px 14px 14px}
+.card h3{font-size:15px;margin:2px 0 4px;line-height:1.3}
+.meta{font-size:12.5px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.liveDot{color:var(--red);font-weight:800}
+.count{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.count.urgent{color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.priceLabel{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.price{font-size:20px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.price small{font-size:12px;color:var(--mut);font-weight:700}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.pill{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef0f3;color:var(--mut)}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.pill.grey{background:#eef0f3;color:var(--mut)}.pill.accent{background:#e8eef5;color:var(--navy)}
+.emptyBox{grid-column:1/-1;text-align:center;padding:44px 20px}
+.emptyBox .big{font-size:36px}
+/* panels / account / owner / rules */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+.panel h2{font-size:19px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:10px}
+.step{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:9px}
+.step p{color:var(--mut);font-size:13.5px;margin:5px 0 0}
+.tierCards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}
+.tierCard{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px;font-weight:800;font-size:17px;color:var(--ink)}
+.tierCard small{display:block;font-weight:600;color:var(--mut);font-size:12px;margin-top:3px}
+.tierCard.on{border-color:var(--navy);background:#eef3f8;color:var(--navy)}
+.tierChips{display:flex;gap:8px;flex-wrap:wrap}
+.tierChips span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px}
+.pay{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:var(--bg)}
+.iban{font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700;letter-spacing:.04em;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:12px;text-align:center;margin:10px 0;word-break:break-all}
+.qr{max-width:210px;width:100%;display:block;margin:12px auto;border-radius:12px;border:1px solid var(--line)}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.spec span,.spec b{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.spec span{color:var(--mut);background:var(--bg);font-weight:600}
+.spec>*:nth-last-child(-n+2){border-bottom:0}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{font-weight:700;cursor:pointer}
+/* footer / nav */
+footer{background:#fff;border-top:1px solid var(--line);margin-top:28px}
+.footIn{max-width:1100px;margin:auto;padding:26px 16px;display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;color:var(--mut);font-size:14px}
+.footLinks{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.footLinks button{background:none;border:0;color:var(--ink);font-weight:600;padding:5px 0;text-align:start}
+.waFloat{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));inset-inline-end:14px;z-index:60;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:11px 17px;border-radius:10px;box-shadow:0 8px 22px rgba(16,24,40,.18);font-size:14px}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;z-index:55;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.bottomNav button{flex:1;background:none;border:0;padding:8px 2px 7px;font-style:normal;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:600;color:var(--mut)}
+.bottomNav button span{display:grid;place-items:center}
+@media(min-width:900px){.bottomNav{display:none}body{padding-bottom:0}.waFloat{bottom:20px}}
+/* detail */
+.detail{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
+.detail.on{display:flex}
+.detailTop{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;padding:12px 14px;pointer-events:none}
+.detailTop button{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.95);font-size:16px;display:grid;place-items:center;color:var(--ink)}
+.detailTop button.on{color:var(--navy)}
+.detailScroll{overflow-y:auto;flex:1}
+.gallery{background:#eef0f3;position:relative;display:grid;place-items:center;min-height:240px}
+.gallery img.gMain{width:100%;max-height:52vh;object-fit:cover;display:block}
+.gallery .plateWrap{max-width:560px;padding:56px 20px 34px}
+.gallery .carArt{padding:56px 20px 34px}
+.thumbs{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;max-width:860px;margin:auto}
+.thumbs img{width:72px;height:54px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer}
+.thumbs img.on{border-color:var(--navy)}
+.detailBody{max-width:860px;margin:auto;padding:18px 16px 30px;width:100%}
+.detailBody h1{font-size:26px;line-height:1.2}
+.metaRow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.priceCard{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.priceCard .price{font-size:30px}
+.priceCard .cd{text-align:end}
+.priceCard .count{font-size:22px}
+.bidBox{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+.bidBox h3{margin-top:0;font-size:18px}
+.calcRows{display:grid;gap:5px;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:10px}
+.calcRows .tot{font-weight:800;font-size:16px;color:var(--navy)}
+.quickChips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.quickChips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px}
+.quickChips button:hover{border-color:var(--navy);color:var(--navy)}
+.antiNote{background:#f2f6fb;border:1px solid #d7e2ee;border-radius:12px;padding:13px 15px;font-size:14px}
+.histRow{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.stickyBar{position:sticky;bottom:0;background:rgba(255,255,255,.98);border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.stickyBar .btn{flex:1;max-width:420px;margin-inline-start:auto;font-size:16.5px;padding:15px}
+.sbPrice{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.sbCount{font-size:13px;color:var(--mut)}
+/* sheets */
+.scrim{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);z-index:95;background:#fff;width:min(560px,100%);max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:14px 20px calc(22px + env(safe-area-inset-bottom));transition:transform .28s cubic-bezier(.25,.8,.3,1)}
+.sheet.on{transform:translate(-50%,0)}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+.sheet .x{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.seg button{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:120;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+@media(max-width:640px){.logo b{font-size:18px}.hbtns .ghost{padding:7px 10px}.detailBody h1{font-size:22px}.priceCard .price{font-size:26px}}
+.bottomNav button i{font-style:normal}
+</style></head><body>
+<header><div class="hbar">
+ <button class="logo" onclick="go('home')" aria-label="Majestic Auction">
+  <img src="/logo.png" alt="Majestic Cars logo"><span><b id="brand">Majestic Auction</b><small id="brandSub">Cars &amp; Bahrain number plates only</small></span>
+ </button>
+ <div class="hbtns">
+  <button class="ghost" onclick="openHow()" id="howBtn" aria-label="How to deposit and bid" title="How to deposit &amp; bid">How it works</button>
+  <button class="ghost" onclick="toggleLang()" id="langBtn">العربية</button>
+  <button class="btn small" onclick="go('account')" id="authBtn">Sign up / Log in</button>
+  <button class="ghost" onclick="go('owner')" id="ownerBtn">Owner</button>
+ </div>
+</div></header>
+
+<section id="view-home">
+ <main>
+  <div class="searchBox"><span class="sIcon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span>
+   <input id="q" oninput="onSearch()" placeholder="Search a plate number or car…" autocomplete="off">
+   <button class="sClear" id="qClear" onclick="clearSearch()" aria-label="Clear search">✕</button></div>
+  <div id="me"></div>
+  <div class="chipsRow" id="tabs">
+   <button class="chip on" data-f="all" onclick="setFilter('all')" data-i="all">All</button>
+   <button class="chip" data-f="car" onclick="setFilter('car')" data-i="cars">Cars</button>
+   <button class="chip" data-f="plate" onclick="setFilter('plate')" data-i="plates">Plates</button>
+   <button class="chip" data-f="watch" onclick="setFilter('watch')" data-i="watchlist">Watchlist</button>
+   <button class="chip" data-f="ended" onclick="setFilter('ended')" data-i="ended">Ended</button>
+   <button class="chip filterBtn" onclick="openFilters()"><span data-i="filters">Filters</span><span class="dot hidden" id="filterDot"></span></button>
+  </div>
+  <div class="headRow" id="allHead"><h2 id="allTitle">All lots</h2><span class="muted" id="resultsCount"></span>
+   <span class="liveStamp" id="liveStamp"><span class="liveDot">●</span> Live</span></div>
+  <div id="lots" class="grid"></div>
+
+  <section class="panel"><h2 data-i="how">How it works</h2><div class="steps" id="howSteps"></div>
+   <button class="btn primary" style="margin-top:14px" onclick="openHow()" data-i="howBtn">How to deposit &amp; bid</button></section>
+ </main>
+</section>
+
+<main id="subMain" class="hidden" style="padding-top:16px">
+ <div id="meSub"></div>
+ <section id="view-account" class="hidden">
+  <div class="panel" id="authPanel"><h2 data-i="accountDeposit">Account + fixed deposit</h2>
+   <div class="row"><input id="name" placeholder="Full name"><input id="phone" placeholder="Phone (WhatsApp)" inputmode="tel"></div>
+   <div class="row"><input id="email" placeholder="Email" inputmode="email"><input id="cpr" placeholder="CPR / ID"></div>
+   <input id="pass" type="password" placeholder="Password (min 6 characters)">
+   <label data-i="chooseDeposit">Fixed deposit (BenefitPay, confirmed by Majestic before bidding)</label>
+   <div class="tierCards" id="tierCards">
+    <button type="button" class="tierCard on" data-v="100" onclick="pickTier(100)">100 BD<small data-i="tier1">Start bidding</small></button>
+    <button type="button" class="tierCard" data-v="200" onclick="pickTier(200)">200 BD<small data-i="tier2">Most popular</small></button>
+    <button type="button" class="tierCard" data-v="500" onclick="pickTier(500)">500 BD<small data-i="tier3">Premium lots</small></button>
+   </div>
+   <select id="deposit" class="hidden"><option value="100">100 BD</option><option value="200">200 BD</option><option value="500">500 BD</option></select>
+   <div class="row"><button class="btn" onclick="signup()" data-i="create">Create account</button>
+   <button class="ghostd" onclick="login()" data-i="login">Log in</button></div>
+   <details style="margin-top:14px"><summary data-i="forgot">Forgot password?</summary>
+    <p class="muted" data-i="forgotText">Ask Majestic on WhatsApp for a 6-digit reset code, then enter it here.</p>
+    <input id="resetPhone" placeholder="Phone"><input id="resetCode" placeholder="6-digit code" inputmode="numeric">
+    <input id="resetPass" type="password" placeholder="New password">
+    <button class="ghostd" onclick="resetPassword()" data-i="reset">Reset password</button></details>
+   <div id="pay"></div>
+  </div>
+  <div id="myAccount"></div>
+ </section>
+
+ <section id="view-rules" class="hidden">
+  <div class="panel"><h2 data-i="rules">Rules, refunds &amp; transfer</h2><div id="rulesBody"></div></div>
+  <div class="panel faq"><h2>FAQ</h2><div id="faqBody"></div></div>
+  <div class="panel"><h2 data-i="install">Install as an app</h2>
+   <p class="muted">iPhone: Safari → Share → Add to Home Screen.<br>Android: Chrome → ⋮ → Install app.</p>
+   <button id="installBtn" class="btn hidden" onclick="installApp()">Install Majestic Auction</button></div>
+ </section>
+
+ <section id="view-owner" class="hidden">
+  <div class="panel"><h2>Owner admin — Majestic only</h2>
+   <div id="ownerLock"><input id="pin" type="password" placeholder="Owner PIN" inputmode="numeric">
+   <button class="btn" onclick="ownerLogin()">Unlock</button></div>
+   <div id="ownerBody" class="hidden">
+    <div class="pay"><b>Publish checklist</b><div id="checklist" class="muted"></div></div>
+    <h3 id="lotFormTitle">Add lot (owner only — customers cannot sell)</h3>
+    <input type="hidden" id="editLotId">
+    <div class="row"><select id="ltype" onchange="lotTypeUI()"><option value="plate">Plate</option><option value="car">Car</option></select>
+    <input id="ltitle" placeholder="Title e.g. Bahrain Plate 606066 / Toyota Corolla 2026"></div>
+    <textarea id="ldetails" placeholder="Description"></textarea>
+    <div id="carFields" class="hidden">
+     <div class="row"><input id="lyear" placeholder="Year"><input id="lmileage" placeholder="Mileage km"></div>
+     <div class="row"><input id="lcondition" placeholder="Condition"><input id="laccidents" placeholder="Accidents"></div>
+     <input id="lservice" placeholder="Service history">
+    </div>
+    <div id="plateFields"><input id="lplateType" placeholder="Plate type (e.g. Bahrain private)"></div>
+    <label>Photos — image URLs, one per line (first is cover)</label>
+    <textarea id="limages" placeholder="https://…"></textarea>
+    <div class="row"><input id="lopen" type="number" placeholder="Opening BD"><input id="lincrement" type="number" value="50" placeholder="Increment BD"></div>
+    <div class="row"><input id="lreserve" type="number" placeholder="Reserve BD (hidden, 0=none)"><input id="lbuynow" type="number" placeholder="Buy now BD (0=none)"></div>
+    <label>Ends in (days)</label><input id="ldays" type="number" value="3">
+    <div class="row"><button class="btn" onclick="saveLot()">Save lot</button><button class="ghostd" onclick="clearLotForm()">Clear / new</button></div>
+    <h3>Settings</h3>
+    <div class="row"><input id="commission" type="number" placeholder="Commission %"><input id="deadline" type="number" placeholder="Payment deadline hours"></div>
+    <input id="iban" placeholder="BenefitPay IBAN">
+    <label>BenefitPay QR — paste image URL, or upload your QR image</label>
+    <input id="qr" placeholder="QR image URL"><input id="qrFile" type="file" accept="image/*" onchange="qrUpload(event)">
+    <button class="btn" onclick="saveSettings()">Save settings</button>
+    <div id="ownerData"></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer><div class="footIn">
+ <div style="max-width:420px"><img src="/logo.png" alt="Majestic Cars logo" style="height:64px;width:auto;object-fit:contain;display:block;margin-bottom:8px"><b style="color:var(--ink);font-size:19px" id="footBrand">Majestic Auction</b>
+  <p id="footText">Majestic Cars · Arad, Bahrain · Only Majestic Cars sells — customers bid &amp; buy</p>
+  <p><span id="footAddr">Majestic Car Centre, Arad, Bahrain</span><br>
+  WhatsApp <a id="waFoot" target="_blank" rel="noopener"></a></p></div>
+ <div class="footLinks">
+  <button onclick="setFilter('plate');go('home')" data-i="plates">Plates</button>
+  <button onclick="setFilter('car');go('home')" data-i="cars">Cars</button>
+  <button onclick="openHow()" data-i="howBtn">How to deposit &amp; bid</button>
+  <button onclick="go('rules')" data-i="rules">Rules, refunds &amp; transfer</button>
+  <button onclick="go('account')" data-i="account">Account</button>
+  <button onclick="go('owner')">Owner</button>
+ </div>
+</div></footer>
+<a class="waFloat" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+<nav class="bottomNav">
+ <button onclick="go('home')"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg></span><i data-i="auction">Auction</i></button>
+ <button onclick="setFilter('car');go('home')"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l1.5-6A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 16M4 16h16M4 16v3M20 16v3"/><circle cx="7.5" cy="16" r="1.6"/><circle cx="16.5" cy="16" r="1.6"/></svg></span><i data-i="cars">Cars</i></button>
+ <button onclick="setFilter('plate');go('home')"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h.01M11 12h.01M15 12h.01"/></svg></span><i data-i="plates">Plates</i></button>
+ <button onclick="go('account')"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.2 3.8-4.5 7-4.5s5.8 1.3 7 4.5"/></svg></span><i data-i="account">Account</i></button>
+ <button onclick="go('rules')"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><i data-i="rulesShort">Rules</i></button>
+</nav>
+
+<!-- lot detail -->
+<div class="detail" id="detailModal" aria-hidden="true">
+ <div class="detailTop">
+  <button onclick="closeDetail()" aria-label="Back">✕</button>
+  <button id="detailWatch" onclick="watchDetail()" aria-label="Watchlist"></button>
+ </div>
+ <div class="detailScroll" id="detailScroll"><div id="detailBody"></div></div>
+ <div class="stickyBar" id="detailBar"></div>
+</div>
+
+<div class="scrim" id="scrim" onclick="closeSheets()"></div>
+
+<!-- filters sheet -->
+<div class="sheet" id="filterSheet" role="dialog" aria-label="Filters">
+ <div class="grab"></div><button class="x" onclick="closeSheets()">✕</button>
+ <h2 data-i="filters">Filters</h2>
+ <label data-i="sortBy">Sort by</label>
+ <select id="sort">
+  <option value="ending">Ending soonest</option><option value="priceAsc">Price: low → high</option>
+  <option value="priceDesc">Price: high → low</option><option value="bids">Most bids</option><option value="newest">Newest</option>
+ </select>
+ <label data-i="type">Type</label>
+ <div class="seg" id="fTypeSeg">
+  <button data-ft="all" onclick="pickFType('all')" data-i="all">All</button>
+  <button data-ft="car" onclick="pickFType('car')"><span data-i="cars">Cars</span></button>
+  <button data-ft="plate" onclick="pickFType('plate')"><span data-i="plates">Plates</span></button>
+  <button data-ft="watch" onclick="pickFType('watch')"><span data-i="watchlist">Watchlist</span></button>
+  <button data-ft="ended" onclick="pickFType('ended')" data-i="ended">Ended</button>
+ </div>
+ <label data-i="priceRange">Price range (BHD)</label>
+ <div class="row"><input id="fMin" type="number" inputmode="numeric" placeholder="Min"><input id="fMax" type="number" inputmode="numeric" placeholder="Max"></div>
+ <div class="row" style="margin-top:12px"><button class="btn primary" onclick="applyFilters()" data-i="apply">Apply filters</button>
+ <button class="ghostd narrow" onclick="clearFilters()" data-i="clear">Clear</button></div>
+</div>
+
+<!-- how to deposit & bid sheet -->
+<div class="sheet" id="howSheet" role="dialog" aria-label="How to deposit and bid">
+ <div class="grab"></div><button class="x" onclick="closeSheets()">✕</button>
+ <h2 data-i="howBtn">How to deposit &amp; bid</h2>
+ <div class="steps" id="howStepsSheet"></div>
+ <div class="tierChips" style="margin:14px 0 4px"><span>100 BD</span>
+ <span>200 BD</span>
+ <span>500 BD</span></div>
+ <p class="muted" id="howNote"></p>
+ <div class="row"><button class="btn primary" onclick="closeSheets();go('account')" data-i="create">Create account</button>
+ <a class="ghostd narrow" id="waHow" target="_blank" rel="noopener" style="text-decoration:none;display:grid;place-items:center">WhatsApp</a></div>
+</div>
+
+<!-- bid / buy-now confirm -->
+<div class="sheet" id="confirmSheet" role="dialog" aria-label="Confirm">
+ <div class="grab"></div><button class="x" onclick="closeSheets()">✕</button>
+ <h2 id="confirmTitle">Confirm your bid</h2>
+ <div id="confirmBody"></div>
+ <div class="row" style="margin-top:16px"><button class="btn primary" id="confirmBtn" onclick="confirmPlace()"></button>
+ <button class="ghostd narrow" onclick="closeSheets()" data-i="cancel">Cancel</button></div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script>
+let S=null,filter='all',ar=localStorage.getItem('ma_lang')==='ar',deferredInstall=null;
+let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
+let detailId=null,galleryIdx=0,pending=null,meSig='',rulesSig='';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=s=>encodeURIComponent(String(s??''));
+const api=async(u,b)=>{const r=await fetch(u,b!==undefined?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Error');return j};
+const money=n=>Number(n||0).toLocaleString('en-US');
+const carSVG=(w)=>`<svg width="${w||300}" viewBox="0 0 320 130" fill="none" aria-hidden="true"><path d="M18 92 L40 62 Q46 52 66 49 L102 44 Q126 22 162 20 L206 20 Q238 22 262 46 L292 54 Q306 58 306 74 L306 92" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><path d="M18 92 L58 92 M108 92 L214 92 M264 92 L306 92" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><circle cx="83" cy="93" r="17" stroke="#111827" stroke-width="5"/><circle cx="239" cy="93" r="17" stroke="#111827" stroke-width="5"/><path d="M112 43 Q132 27 160 26 L160 43 Z M170 26 L202 26 Q226 28 244 43 L170 43 Z" fill="rgba(10,37,64,.08)"/><path d="M14 108 L310 108" stroke="#d1d5db" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10"/></svg>`;
+const T={en:{liveLots:'Live lots',plates:'Plates',cars:'Cars',all:'All',watchlist:'Watchlist',ended:'Ended',filters:'Filters',
+ how:'How it works',howBtn:'How to deposit & bid',accountDeposit:'Account + fixed deposit',
+ chooseDeposit:'Fixed deposit (BenefitPay, confirmed by Majestic before bidding)',tier1:'Start bidding',tier2:'Most popular',tier3:'Premium lots',
+ create:'Create account',login:'Log in',forgot:'Forgot password?',forgotText:'Ask Majestic on WhatsApp for a 6-digit reset code, then enter it here.',
+ reset:'Reset password',rules:'Rules, refunds & transfer',install:'Install as an app',auction:'Auction',account:'Account',rulesShort:'Rules',
+ sortBy:'Sort by',type:'Type',priceRange:'Price range (BHD)',apply:'Apply filters',clear:'Clear',cancel:'Cancel'},
+ar:{liveLots:'مزادات حية',plates:'لوحات',cars:'سيارات',all:'الكل',watchlist:'المفضلة',ended:'انتهت',filters:'الفلاتر',
+ how:'كيف يشتغل المزاد',howBtn:'شلون تودع وتزايد',accountDeposit:'حساب + تأمين ثابت',
+ chooseDeposit:'التأمين الثابت (BenefitPay، ويؤكده المعرض قبل المزايدة)',tier1:'ابدأ المزايدة',tier2:'الأكثر اختياراً',tier3:'للمعروض المميزة',
+ create:'إنشاء حساب',login:'دخول',forgot:'نسيت كلمة السر؟',forgotText:'اطلب من الفخامة على واتساب كود إعادة تعيين من 6 أرقام وادخله هنا.',
+ reset:'إعادة تعيين',rules:'القواعد والاسترجاع والنقل',install:'ثبّته كتطبيق',auction:'المزاد',account:'حسابي',rulesShort:'القواعد',
+ sortBy:'الترتيب',type:'النوع',priceRange:'نطاق السعر (دينار)',apply:'تطبيق الفلاتر',clear:'مسح',cancel:'إلغاء'}};
+const L=(en,arTxt)=>ar?arTxt:en;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add('hidden'),3800)}
+let curView='home';
+function go(v){curView=v;['home','account','rules','owner'].forEach(x=>{const el=$('view-'+x);if(el)el.classList.toggle('hidden',x!==v)});
+  $('subMain').classList.toggle('hidden',v==='home');window.scrollTo({top:0,behavior:'smooth'});
+  if(S){meSig='';renderMe()}
+  if(v==='account'&&S&&S.user)api('/api/notifications/seen',{}).catch(()=>{})}
+function scrollToLots(){$('allHead').scrollIntoView({behavior:'smooth',block:'start'})}
+function setFilter(f){filter=f;document.querySelectorAll('#tabs .chip[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===f));render()}
+function toggleLang(){ar=!ar;localStorage.setItem('ma_lang',ar?'ar':'en');meSig='';rulesSig='';applyLang();render();renderMe();
+  if(detailId)openDetail(detailId,true)}
+function pickTier(v){$('deposit').value=v;document.querySelectorAll('#tierCards .tierCard').forEach(c=>c.classList.toggle('on',+c.dataset.v===v))}
+function howStepsHtml(){const s=S?S.settings:{commission:0,deadlineHours:48};
+ const steps=ar?[['سوّ حسابك','الاسم، الرقم، الإيميل، البطاقة وكلمة السر. اختر تأمينك الثابت: 100 أو 200 أو 500 دينار.'],
+  ['ادفع التأمين عبر BenefitPay','انسخ الآيبان أو امسح QR من صفحة الدفع، وادخل المبلغ واسمك ورقمك كمرجع. المزايدة تفتح بعد ما الفخامة تؤكد الاستلام.'],
+  ['زايد بحدك الأعلى','تدخل أعلى مبلغ مستعد تدفعه، والنظام يزايد بأقل مبلغ لازم لين حدك (مزايدة تلقائية). مزايدة بآخر 5 دقايق تمدد المزاد 5 دقايق.'],
+  ['افوز وادفع','الفائز يدفع السعر + عمولة '+s.commission+'% − التأمين خلال '+s.deadlineHours+' ساعة عبر BenefitPay، وبعدها النقل في عراد.']]
+ :[['Create your account','Name, phone, email, CPR/ID and password. Choose your fixed deposit: 100, 200 or 500 BD.'],
+  ['Pay the deposit by BenefitPay','Copy the IBAN or scan the QR on the payment panel; enter the amount with your name + phone as reference. Bidding unlocks once Majestic confirms receipt.'],
+  ['Bid your maximum','Enter the most you would pay — proxy auto-bidding bids only the minimum needed, up to your max. A bid in the last 5 minutes extends the auction by 5 minutes.'],
+  ['Win & pay','The winner pays price + '+s.commission+'% commission − deposit within '+s.deadlineHours+' hours by BenefitPay, then transfer in Arad.']];
+ return steps.map((x,i)=>`<div class="step"><div class="n">${i+1}</div><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div></div>`).join('')}
+function applyLang(){document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(T[ar?'ar':'en'][k])e.textContent=T[ar?'ar':'en'][k]});
+  $('langBtn').textContent=ar?'English':'العربية';
+  $('brand').textContent=ar?'مزاد الفخامة':'Majestic Auction';
+  $('brandSub').textContent=ar?'سيارات ولوحات أرقام بحرينية فقط':'Cars & Bahrain number plates only';
+  $('ownerBtn').textContent=ar?'المالك':'Owner';
+  $('authBtn').textContent=S&&S.user?L('My account','حسابي'):L('Sign up / Log in','تسجيل / دخول');
+  $('q').placeholder=L('Search a plate number or car…','ابحث برقم لوحة أو سيارة…');
+  $('allTitle').textContent=L('All lots','كل المعروض');
+  $('footBrand').textContent=ar?'مزاد الفخامة':'Majestic Auction';
+  $('footText').textContent=L('Majestic Cars · Arad, Bahrain · Only Majestic Cars sells — customers bid & buy',
+   'الفخامة للسيارات · عراد، البحرين · البيع للفخامة فقط — الزبائن يزايدون ويشترون');
+  $('footAddr').textContent=L('Majestic Car Centre, Arad, Bahrain','مركز الفخامة للسيارات، عراد، البحرين');
+  $('howNote').textContent=L('Non-winners: request your deposit back on WhatsApp after the auction. Winners: it is deducted from the amount due.',
+   'غير الفائزين: اطلب استرجاع التأمين على واتساب بعد المزاد. الفائز: ينخصم من المبلغ المستحق.');
+  const sortOpts=ar?['ينتهي قريباً','السعر: من الأقل','السعر: من الأعلى','الأكثر مزايدات','الأحدث']
+   :['Ending soonest','Price: low → high','Price: high → low','Most bids','Newest'];
+  [...$('sort').options].forEach((o,i)=>o.textContent=sortOpts[i]);
+  $('howSteps').innerHTML=howStepsHtml();$('howStepsSheet').innerHTML=howStepsHtml();
+  renderRules()}
+function fmtLeft(ms){if(ms<=0)return L('Ended','انتهى');const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  return (d?d+L('d ',' يوم '):'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function payHtml(amount,ref){const s=S.settings;return `<div class="pay"><b>${L('Pay','ادفع')} ${money(amount)} BD ${L('via BenefitPay','عبر BenefitPay')}</b>
+ <p class="muted">${L('BenefitPay has no prefilled payment link: open the app, Transfer/Fawri+, paste the IBAN and enter amount + reference.','BenefitPay ما عنده رابط دفع جاهز: افتح التطبيق، التحويل/Fawri+، الصق الآيبان وادخل المبلغ والمرجع.')}</p>
+ <div class="iban">${esc(s.iban)}</div>
+ <div class="row"><button class="btn small" onclick="copyText(decodeURIComponent('${enc(s.iban)}'))">${L('Copy IBAN','انسخ الآيبان')}</button>
+ <button class="ghostd small" onclick="copyText('${amount}')">${L('Copy amount','انسخ المبلغ')} ${money(amount)}</button>
+ <button class="ghostd small" onclick="copyText(decodeURIComponent('${enc(ref||'')}'))">${L('Copy reference','انسخ المرجع')}</button></div>
+ <p>${L('Reference','المرجع')}: <b>${esc(ref||'')}</b></p>
+ ${s.qr?`<img class="qr" src="${esc(s.qr)}" alt="BenefitPay QR"><p class="muted">${L('Scan the QR inside BenefitPay','امسح QR داخل BenefitPay')}</p>`:''}
+ <div class="row"><button class="btn" onclick="openBenefitPay(decodeURIComponent('${enc(s.iban)}'))">${L('Open BenefitPay','افتح BenefitPay')}</button></div>
+ <p class="muted">${L('After payment, Majestic confirms in admin and bidding unlocks.','بعد الدفع، الفخامة تؤكد في الإدارة وتفتح لك المزايدة.')}</p></div>`}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});toast(L('Copied ✓','اننسخ ✓'))}
+function openBenefitPay(iban){copyText(iban);
+  const ua=navigator.userAgent||'';
+  if(/android/i.test(ua))location.href='intent://#Intent;package=com.benefit.benefitpay;scheme=benefitpay;end';
+  else if(/iphone|ipad/i.test(ua)){location.href='benefitpay://';setTimeout(()=>{if(!document.hidden)location.href='https://apps.apple.com/us/app/benefitpay/id1249328388'},1200)}
+  else window.open('https://apps.apple.com/us/app/benefitpay/id1249328388','_blank')}
+let loading=false,ownerLoaded=false;
+async function load(manual,poll){if(loading)return;loading=true;
+  try{S=await api('/api/state')}catch(e){loading=false;if(!poll)toast(e.message);return}
+  loading=false;
+  const wa='https://wa.me/973'+S.settings.whatsapp;
+  $('wa').href=wa;$('waFoot').href=wa;$('waFoot').textContent=S.settings.whatsapp;$('waHow').href=wa;
+  const live=S.lots.filter(l=>l.status==='live');
+  $('liveStamp').innerHTML='<span class="liveDot">●</span> '+L('Live · updated ','مباشر · تحديث ')+new Date().toLocaleTimeString();
+  applyLang();renderMe();render();
+  if(detailId)updateDetail();
+  if(S.owner){$('ownerLock').classList.add('hidden');$('ownerBody').classList.remove('hidden');
+    if(!poll||!ownerLoaded){loadOwner();fillSettings();ownerLoaded=true}}
+  if(manual)toast(L('Refreshed ✓','تم التحديث ✓'))}
+function meHtml(){const u=S.user;if(!u)return'';
+  return `<div class="panel" style="margin-top:14px"><div class="row"><div><b>${esc(u.name)}</b> ${u.verified?'<span class="pill ok">✓ '+L('Verified','موثّق')+'</span>':''}<br>
+   <span class="muted">${L('Deposit','التأمين')} ${u.deposit} BD · ${esc(u.deposit_status)}</span></div>
+   <button class="ghostd narrow" onclick="logout()">${L('Log out','خروج')}</button></div>
+   ${u.deposit_status!=='confirmed'?payHtml(u.deposit,u.name+' '+u.phone)
+     :`<p class="ok">${L('Deposit confirmed — you can bid','التأمين مؤكد — تقدر تزايد')}</p>`}</div>`}
+function renderMe(){const u=S.user;
+  const sig=JSON.stringify([u,S.wins,S.myBids,S.notifications,S.ledger,S.settings,ar]);
+  if(sig===meSig)return;meSig=sig;
+  $('me').innerHTML=meHtml();$('meSub').innerHTML=curView==='home'?'':meHtml();
+  $('authPanel').classList.toggle('hidden',!!u);
+  if(!u){$('myAccount').innerHTML='';return}
+  const wins=S.wins.map(w=>`<div class="pay"><b>${esc(w.title)}</b><br>${L('Price','السعر')} ${money(w.price)} + ${L('commission','عمولة')} ${money(w.commission)} − ${L('deposit','تأمين')} ${money(w.deposit)}
+    = <b>${money(w.due)} BD</b> ${w.paid?'<span class="ok">✓ '+L('Paid','مدفوع')+'</span>':L('pay within','ادفع خلال')+' '+w.deadlineHours+'h'}
+    ${w.paid?'':payHtml(Math.max(w.due,0),u.name+' '+u.phone+' '+w.title)}</div>`).join('');
+  $('myAccount').innerHTML=`<div class="panel"><h2>${L('My account','حسابي')}</h2>
+   <div class="spec"><span>${L('Name','الاسم')}</span><b>${esc(u.name)}</b><span>${L('Phone','الرقم')}</span><b>${esc(u.phone)}</b>
+   <span>Email</span><b>${esc(u.email||'—')}</b><span>CPR/ID</span><b>${esc(u.cpr||'—')}</b>
+   <span>${L('Deposit','التأمين')}</span><b>${u.deposit} BD (${esc(u.deposit_status)})</b>
+   <span>KYC</span><b>${u.verified?L('Verified ✓','موثّق ✓'):L('Pending Majestic verification','بانتظار توثيق المعرض')}</b></div>
+   ${wins}
+   <h3>${L('My bids','مزايداتي')}</h3>${S.myBids.length?`<table><tr><th>${L('Lot','المعروض')}</th><th>${L('My max','حدي')}</th><th>${L('Current','الحالي')}</th><th></th></tr>
+    ${S.myBids.map(b=>`<tr><td>${esc(b.title)}</td><td>${money(b.myMax)} BD</td><td>${money(b.currentPrice)} BD</td>
+    <td>${b.status!=='live'?esc(b.status):b.leading?'<span class="ok">'+L('Leading','أنت الأول')+'</span>':'<span class="bad">'+L('Outbid','تجاوزوك')+'</span>'}</td></tr>`).join('')}</table>`
+    :`<p class="muted">${L('No bids yet.','ما زايدت بعد.')}</p>`}
+   <h3>${L('Notifications','الإشعارات')}</h3>${S.notifications.length?S.notifications.map(n=>
+     `<p>${n.seen?'':'<span class="liveDot">●</span> '}${esc(n.text)} <span class="muted">${new Date(n.created).toLocaleString()}</span></p>`).join(''):`<p class="muted">—</p>`}
+   <h3>${L('Money ledger','سجل الأموال')}</h3>${S.ledger.length?`<table>${S.ledger.map(l=>
+     `<tr><td>${esc(l.kind)}</td><td><b>${money(l.amount)} BD</b></td><td>${esc(l.note)}</td><td class="muted">${new Date(l.created).toLocaleDateString()}</td></tr>`).join('')}</table>`:`<p class="muted">—</p>`}
+  </div>`}
+
+/* ---------- lot cards, single grid ---------- */
+const plateNumOf=l=>(l.extra&&l.extra.plate)||(l.title.match(/\d{3,}/)||[''])[0];
+const imgsOf=l=>(l.images&&l.images.length?l.images:(l.image?[l.image]:[]));
+const priceOf=l=>l.currentPrice||l.opening;
+const isNew=l=>l.created&&(Date.now()-l.created)<48*36e5;
+const bookmarkSVG=on=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>`;
+const flagSVG=(w)=>`<svg width="${w||44}" height="${Math.round((w||44)*0.6)}" viewBox="0 0 60 36" role="img" aria-label="Flag of Bahrain"><rect width="60" height="36" fill="#fff"/><polygon fill="#ce1126" points="18,0 60,0 60,36 18,36 30,32.4 18,28.8 30,25.2 18,21.6 30,18 18,14.4 30,10.8 18,7.2 30,3.6"/></svg>`;
+const plateHtml=(l,big)=>`<div class="plateWrap"><div class="plate ${big?'lg':'sm'}"><span class="flag">${flagSVG(big?76:44)}</span><span class="pbody"><span class="bh">BAHRAIN · البحرين</span><span class="num" style="display:block">${esc(plateNumOf(l))}</span></span></div></div>`;
+function mediaHtml(l,big){const imgs=imgsOf(l);
+  if(l.type==='plate')return plateHtml(l,big);
+  if(imgs.length)return big?`<img class="gMain" id="gMain" src="${esc(imgs[galleryIdx]||imgs[0])}" alt="${esc(l.title)}">`
+    :`<img class="main" src="${esc(imgs[0])}" alt="${esc(l.title)}" loading="lazy">`;
+  return `<div class="carArt">${carSVG(big?420:230)}</div>`}
+function statusPills(l){const p=[];
+  if(l.status==='live'){
+    if(l.leading)p.push(`<span class="pill ok">${L('You are leading','أنت الأول')}</span>`);
+    else if(l.myMax)p.push(`<span class="pill bad">${L('Outbid','تجاوزوك')}</span>`);
+    if(l.currentPrice)p.push(l.reserveMet?`<span class="pill ok">${L('Reserve met ✓','الاحتياطي تحقق ✓')}</span>`
+      :`<span class="pill grey">${L('Reserve not met','الاحتياطي لم يتحقق')}</span>`);
+    if(l.buyNow)p.push(`<span class="pill accent">${L('Buy now','شراء فوري')} ${money(l.buyNow)}</span>`);
+  }else if(l.status==='won')p.push(`<span class="pill ok">${L('Sold','انباعت')} ${money(l.currentPrice)} BD</span>`);
+  else p.push(`<span class="pill grey">${L('Unsold','ما انباعت')}</span>`);
+  return p.join('')}
+function lotCard(l){const left=l.endsAt-Date.now(),watching=S.watchlist.includes(l.id);
+  const meta=l.status==='live'
+    ?`<span class="liveDot">● ${L('LIVE','حي')}</span><span>·</span><span>${l.bidCount} ${L(l.bidCount===1?'bid':'bids','مزايدة')}</span><span>·</span><span><span class="count ${left<36e5?'urgent':''}" data-ends="${l.endsAt}">${fmtLeft(left)}</span></span>`
+    :`<span>${l.status==='won'?''+L('Sold','انباعت'):L('Ended','انتهى')}</span><span>·</span><span>${l.bidCount} ${L('bids','مزايدة')}</span>`;
+  return `<article class="card" onclick="openDetail(${l.id})" role="button" tabindex="0"
+    onkeydown="if(event.key==='Enter')openDetail(${l.id})">
+   <div class="media">${mediaHtml(l)}
+    ${isNew(l)&&l.status==='live'?`<span class="newBadge">${L('NEW','جديد')}</span>`:''}
+    <button class="bookmark ${watching?'on':''}" onclick="event.stopPropagation();watch(${l.id})" aria-label="Watchlist">${bookmarkSVG(watching)}</button>
+   </div>
+   <div class="body">
+    <div class="meta">${meta}</div>
+    <h3>${esc(l.title)}</h3>
+    <span class="priceLabel">${l.currentPrice?L('Current bid','المزايدة الحالية'):L('Opening bid','سعر الافتتاح')}</span>
+    <div class="price">${money(priceOf(l))} <small>BHD</small></div>
+    <div class="pills">${statusPills(l)}</div>
+   </div></article>`}
+function onSearch(){if(curView!=='home')go('home');$('qClear').style.display=$('q').value?'block':'none';render()}
+function clearSearch(){$('q').value='';onSearch();$('q').focus()}
+function filteredLots(){const q=($('q').value||'').trim().toLowerCase();
+  let lots=S.lots.filter(l=>{
+    if(filter==='car'||filter==='plate')return l.type===filter&&l.status==='live';
+    if(filter==='watch')return S.watchlist.includes(l.id);
+    if(filter==='ended')return l.status!=='live';
+    return l.status==='live'});
+  if(q)lots=lots.filter(l=>(l.title+' '+(l.details||'')+' '+JSON.stringify(l.extra||{})).toLowerCase().includes(q));
+  if(priceMin!==null)lots=lots.filter(l=>priceOf(l)>=priceMin);
+  if(priceMax!==null)lots=lots.filter(l=>priceOf(l)<=priceMax);
+  lots.sort((a,b)=>sortBy==='priceAsc'?priceOf(a)-priceOf(b):sortBy==='priceDesc'?priceOf(b)-priceOf(a)
+    :sortBy==='bids'?b.bidCount-a.bidCount:sortBy==='newest'?((b.created||b.id)-(a.created||a.id)):a.endsAt-b.endsAt);
+  return lots}
+function render(){if(!S)return;
+  const q=($('q').value||'').trim();
+  const lots=filteredLots();
+  $('resultsCount').textContent=lots.length+' '+L(lots.length===1?'lot':'lots','معروض');
+  $('filterDot').classList.toggle('hidden',!(priceMin!==null||priceMax!==null||sortBy!=='ending'));
+  $('lots').innerHTML=lots.map(lotCard).join('')||`<div class="panel emptyBox">
+    <p>${q?L('No lots match your search.','لا معروض يطابق بحثك.')
+      :filter==='watch'?L('Your watchlist is empty — tap the bookmark on any lot.','مفضلتك فارغة — اضغط علامة الحفظ على أي معروض.')
+      :filter==='car'?L('No cars listed yet. Cars appear here when Majestic adds them.','لا سيارات معروضة بعد. السيارات تظهر هنا لما تضيفها الفخامة.')
+      :L('No lots here yet. Majestic adds cars and plates from Owner admin.','لا يوجد معروض هنا بعد. الفخامة تضيف السيارات واللوحات من إدارة المالك.')}</p></div>`}
+/* ---------- filters sheet ---------- */
+function openSheet(id){closeSheets(true);$('scrim').classList.add('on');$(id).classList.add('on')}
+function closeSheets(keepScrim){['filterSheet','howSheet','confirmSheet'].forEach(i=>$(i).classList.remove('on'));
+  if(!keepScrim)$('scrim').classList.remove('on')}
+function openHow(){openSheet('howSheet')}
+function openFilters(){fTypeTemp=filter;$('sort').value=sortBy;
+  $('fMin').value=priceMin===null?'':priceMin;$('fMax').value=priceMax===null?'':priceMax;
+  document.querySelectorAll('#fTypeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ft===fTypeTemp));
+  openSheet('filterSheet')}
+function pickFType(f){fTypeTemp=f;document.querySelectorAll('#fTypeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ft===f))}
+function applyFilters(){sortBy=$('sort').value;
+  priceMin=$('fMin').value===''?null:+$('fMin').value;priceMax=$('fMax').value===''?null:+$('fMax').value;
+  if(priceMin!==null&&priceMax!==null&&priceMin>priceMax)[priceMin,priceMax]=[priceMax,priceMin];
+  closeSheets();setFilter(fTypeTemp);scrollToLots()}
+function clearFilters(){sortBy='ending';priceMin=priceMax=null;$('fMin').value='';$('fMax').value='';$('sort').value='ending';
+  pickFType('all');closeSheets();setFilter('all')}
+/* ---------- lot detail ---------- */
+const lotById=id=>S&&S.lots.find(l=>l.id===id);
+const minBidOf=l=>l.currentPrice?l.currentPrice+l.increment:l.opening;
+function specRows(l){const ex=l.extra||{};
+  const rows=l.type==='car'
+    ?[[L('Year','الموديل'),ex.year],[L('Mileage','الممشى'),ex.mileage],[L('Condition','الحالة'),ex.condition],
+      [L('Accidents','الحوادث'),ex.accidents],[L('Service history','سجل الصيانة'),ex.service]]
+    :[[L('Plate number','رقم اللوحة'),plateNumOf(l)],[L('Plate type','نوع اللوحة'),ex.plateType]];
+  return rows.filter(x=>x[1])}
+function historyHtml(l){if(!l.bids.length)
+    return `<p class="muted">${L('No bids yet — be the first.','لا مزايدات بعد — كن الأول.')}</p>`;
+  return l.bids.map(b=>`<div class="histRow"><span>${b.mine?'<b class="ok">'+L('You','أنت')+'</b>'
+    :L('Bidder','مزايد')+' #'+b.bidderNo}</span><span><b>${money(b.amount)} BD</b>
+    <span class="muted" style="font-size:12.5px"> · ${new Date(b.created).toLocaleString()}</span></span></div>`).join('')}
+function bidBoxHtml(l){const min=minBidOf(l),u=S.user;
+  if(l.status!=='live')return `<div class="panel" style="text-align:center"><b style="font-size:18px">
+    ${l.status==='won'?''+L('Sold for','انباعت بـ')+' '+money(l.currentPrice)+' BD':L('This auction ended unsold.','انتهى هذا المزاد بدون بيع.')}</b></div>`;
+  if(!u)return `<div class="bidBox"><h3>${L('Bid on this lot','زايد على هذا المعروض')}</h3>
+    <p class="muted">${L('Create an account and pay a fixed deposit (100 / 200 / 500 BD) by BenefitPay to unlock bidding.','سوّ حساب وادفع تأمين ثابت (100 / 200 / 500 دينار) عبر BenefitPay عشان تفتح المزايدة.')}</p>
+    <div class="row"><button class="btn primary" onclick="closeDetail();go('account')">${L('Create account','إنشاء حساب')}</button>
+    <button class="ghostd narrow" onclick="openHow()">${L('How it works','كيف يشتغل')}</button></div></div>`;
+  if(u.deposit_status!=='confirmed')return `<div class="bidBox"><h3>${L('Deposit not confirmed yet','التأمين لم يُؤكد بعد')}</h3>
+    <p class="muted">${L('Pay your','ادفع تأمينك')} ${u.deposit} BD ${L('deposit by BenefitPay — bidding unlocks after Majestic confirms receipt.','عبر BenefitPay — المزايدة تفتح بعد تأكيد الفخامة للاستلام.')}</p>
+    ${payHtml(u.deposit,u.name+' '+u.phone)}</div>`;
+  return `<div class="bidBox" id="bidBox"><h3>${L('Place your maximum bid','ادخل حدك الأعلى للمزايدة')}</h3>
+   <p class="muted" style="margin:2px 0 8px">${L('Proxy auto-bidding bids only the minimum needed to keep you leading, up to your max.','المزايدة التلقائية تزايد بأقل مبلغ لازم عشان تبقى الأول، لين حدك الأعلى.')}</p>
+   <div class="calcRows" style="margin:0 0 10px">
+    <div>${L('Next minimum bid','الحد الأدنى للمزايدة التالية')}: <b id="dMin">${money(min)} BD</b></div>
+    <div>${L('Bid increment','مقدار الزيادة')}: <b>${money(l.increment)} BD</b>
+    ${l.myMax?` · ${L('Your current max','حدك الحالي')}: <b>${money(l.myMax)} BD</b>`:''}</div></div>
+   <label>${L('Your maximum (BHD)','حدك الأعلى (دينار)')}</label>
+   <input id="bid${l.id}" type="number" inputmode="numeric" min="${min}" placeholder="${min}" oninput="bidCalc(${l.id})">
+   <div class="quickChips">
+    <button onclick="quickBid(${l.id},0)">${L('Minimum','الحد الأدنى')}</button>
+    <button onclick="quickBid(${l.id},1)">+${money(l.increment)}</button>
+    <button onclick="quickBid(${l.id},2)">+${money(l.increment*2)}</button>
+    <button onclick="quickBid(${l.id},5)">+${money(l.increment*5)}</button>
+   </div>
+   <div class="calcRows" id="bidCalc${l.id}"></div>
+   <button class="btn primary" style="width:100%;margin-top:14px;font-size:17px;padding:15px" onclick="bid(${l.id})">${L('Review & place bid','راجع وضع المزايدة')}</button>
+   ${l.buyNow?`<button class="ghostd" style="width:100%;margin-top:9px" onclick="buynow(${l.id},${l.buyNow})">${L('Buy now','اشترِ الآن')} — ${money(l.buyNow)} BD</button>`:''}
+  </div>`}
+function calcHtml(l,max){const s=S.settings,comm=Math.round(max*s.commission/100),total=max+comm;
+  const dep=S.user?S.user.deposit:0,due=Math.max(total-dep,0);
+  return `<div>${L('If you win at your max','إذا فزت بحدك الأعلى')}: <b>${money(max)} BD</b></div>
+   <div>+ ${L('Commission','العمولة')} ${s.commission}%: <b>${money(comm)} BD</b></div>
+   <div class="tot">${L('Total if you win at your max','المجموع إذا فزت بحدك')}: ${money(total)} BD</div>
+   <div class="muted">${L('Your deposit','تأمينك')} ${money(dep)} BD ${L('is deducted — estimated amount due','ينخصم — المبلغ المستحق التقديري')}: <b>${money(due)} BD</b>
+   ${L('within','خلال')} ${s.deadlineHours}h. ${L('You only pay the final winning price, which may be below your max.','تدفع بس سعر الفوز النهائي، وممكن يكون أقل من حدك.')}</div>`}
+function bidCalc(id){const l=lotById(id),inp=$('bid'+id),box=$('bidCalc'+id);if(!l||!inp||!box)return;
+  const max=Math.floor(+inp.value)||minBidOf(l);box.innerHTML=calcHtml(l,Math.max(max,0))}
+function quickBid(id,steps){const l=lotById(id),inp=$('bid'+id);if(!l||!inp)return;
+  inp.value=minBidOf(l)+steps*l.increment;bidCalc(id);inp.focus()}
+function openDetail(id,keepGallery){const l=lotById(id);if(!l)return;
+  if(detailId!==id||!keepGallery)galleryIdx=0;
+  const prevBid=detailId===id&&$('bid'+id)?$('bid'+id).value:'';
+  detailId=id;const imgs=imgsOf(l),watching=S.watchlist.includes(l.id),left=l.endsAt-Date.now();
+  $('detailBody').innerHTML=`
+   <div class="gallery">${mediaHtml(l,true)}
+    ${isNew(l)&&l.status==='live'?`<span class="newBadge" style="top:64px">${L('NEW','جديد')}</span>`:''}
+   </div>
+   ${imgs.length>1?`<div class="thumbs">${imgs.map((im,i)=>`<img src="${esc(im)}" class="${i===galleryIdx?'on':''}" onclick="setGallery(${i})" alt="">`).join('')}</div>`:''}
+   <div class="detailBody">
+    <div class="metaRow"><span class="pill ${l.status==='live'?'ok':'grey'}">${l.status==='live'?'<span class="liveDot">●</span> '+L('LIVE','حي'):esc(l.status.toUpperCase())}</span>
+     <span class="pill">${l.type==='car'?L('Car','سيارة'):L('Plate','لوحة')}</span>
+     <span class="pill grey"><span id="dWatch">${l.watchCount||0}</span> ${L('watching','يتابع')}</span>
+     <span class="pill grey"><span id="dBids">${l.bidCount}</span> ${L('bids','مزايدة')}</span>
+     <span id="dPills">${statusPills(l)}</span></div>
+    <h1>${esc(l.title)}</h1>
+    <div class="priceCard">
+     <div><div class="priceLabel">${l.currentPrice?L('Current bid','المزايدة الحالية'):L('Opening bid','سعر الافتتاح')}</div>
+      <div class="price" id="dPrice">${money(priceOf(l))} <small>BHD</small></div>
+      <div style="font-size:13px;color:var(--mut)">${L('Increment','الزيادة')} ${money(l.increment)} BD ·
+       <span id="dReserve">${l.reserveMet?L('Reserve met ✓','الاحتياطي تحقق ✓'):L('Reserve not met yet','الاحتياطي لم يتحقق بعد')}</span></div></div>
+     <div class="cd"><div class="priceLabel">${l.status==='live'?L('Ends in','ينتهي خلال'):L('Ended','انتهى')}</div>
+      ${l.status==='live'?`<div class="count ${left<36e5?'urgent':''}" data-ends="${l.endsAt}">${fmtLeft(left)}</div>`
+        :`<div style="font-weight:800">${new Date(l.endsAt).toLocaleString()}</div>`}</div>
+    </div>
+    <div id="dBidArea">${bidBoxHtml(l)}</div>
+    <p class="antiNote"><b>${L('Anti-sniping:','ضد الخطف:')}</b> ${L('a bid placed in the last 5 minutes extends the auction by 5 minutes, so everyone gets a fair chance to respond.','أي مزايدة بآخر 5 دقايق تمدد المزاد 5 دقايق، عشان الكل يقدر يرد بعدل.')}</p>
+    ${specRows(l).length?`<h3 style="color:var(--navy)">${L('Specifications','المواصفات')}</h3>
+     <div class="spec">${specRows(l).map(r=>`<span>${esc(r[0])}</span><b>${esc(r[1])}</b>`).join('')}</div>`:''}
+    ${l.details?`<h3 style="color:var(--navy);margin-top:18px">${L('Description','الوصف')}</h3><p style="line-height:1.65">${esc(l.details)}</p>`:''}
+    <h3 style="color:var(--navy);margin-top:18px">${L('Bid history','سجل المزايدات')} <span class="muted" style="font-size:13px">(${L('anonymous','مجهول الهوية')})</span></h3>
+    <div id="dHistory">${historyHtml(l)}</div>
+    ${S.owner?`<div class="panel"><h3>Owner</h3><div class="row">
+      <button class="ghostd small" onclick="closeDetail();editLot(${l.id})">Edit</button>
+      <button class="ghostd small" onclick="ownerAct('/api/owner/close',${l.id})">Close</button>
+      <button class="ghostd small" onclick="if(confirm('Remove lot?')){closeDetail();ownerAct('/api/owner/delete',${l.id})}">Remove</button>
+     </div></div>`:''}
+    <p class="muted" style="margin-top:18px">${L('View in Arad, Bahrain · Only Majestic Cars sells — customers bid & buy.','المعاينة في عراد، البحرين · البيع للفخامة فقط — الزبائن يزايدون ويشترون.')}</p>
+   </div>`;
+  const _ba=$('dBidArea');if(_ba)_ba.dataset.state=l.status+'|'+(S.user?S.user.deposit_status:'guest');
+  const dw=$('detailWatch');dw.innerHTML=bookmarkSVG(watching);dw.classList.toggle('on',watching);
+  renderDetailBar(l);
+  if(prevBid&&$('bid'+id)){$('bid'+id).value=prevBid}
+  if($('bid'+id))bidCalc(id);
+  const m=$('detailModal');m.classList.add('on');m.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';$('detailScroll').scrollTop=0}
+function renderDetailBar(l){const left=l.endsAt-Date.now();
+  $('detailBar').innerHTML=l.status==='live'
+   ?`<div><div class="sbPrice" id="sbPrice">${money(priceOf(l))} BHD</div>
+     <div class="sbCount"><span class="count ${left<36e5?'urgent':''}" data-ends="${l.endsAt}">${fmtLeft(left)}</span>
+     · <span id="sbBids">${l.bidCount}</span> ${L('bids','مزايدة')}</div></div>
+     <button class="btn primary" onclick="scrollToBid()">${l.leading?''+L('You lead — raise max','أنت الأول — ارفع حدك'):L('Bid now','زايد الآن')}</button>`
+   :`<div><div class="sbPrice">${money(priceOf(l))} BHD</div><div class="sbCount">${L('Auction ended','انتهى المزاد')}</div></div>
+     <button class="btn" onclick="closeDetail()">${L('Browse lots','تصفح المعروض')}</button>`}
+function scrollToBid(){const b=$('bidBox');
+  if(b){b.scrollIntoView({behavior:'smooth',block:'center'});
+    const inp=$('bid'+detailId);if(inp)setTimeout(()=>inp.focus({preventScroll:true}),450)}
+  else if(!S.user||S.user.deposit_status!=='confirmed'){closeDetail();go('account')}}
+function setGallery(i){const l=lotById(detailId);if(!l)return;galleryIdx=i;
+  const imgs=imgsOf(l),g=$('gMain');if(g&&imgs[i])g.src=imgs[i];
+  document.querySelectorAll('.thumbs img').forEach((t,n)=>t.classList.toggle('on',n===i))}
+function closeDetail(){detailId=null;const m=$('detailModal');m.classList.remove('on');
+  m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+function watchDetail(){if(detailId)watch(detailId)}
+/* Live refresh of the open detail WITHOUT touching the bid input / focus / scroll. */
+function updateDetail(){const l=lotById(detailId);if(!l)return;
+  const set=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
+  set('dPrice',money(priceOf(l))+' <small>BHD</small>');
+  set('dWatch',String(l.watchCount||0));set('dBids',String(l.bidCount));
+  set('dPills',statusPills(l));set('dHistory',historyHtml(l));
+  set('dReserve',l.reserveMet?L('Reserve met ✓','الاحتياطي تحقق ✓'):L('Reserve not met yet','الاحتياطي لم يتحقق بعد'));
+  const minEl=$('dMin');if(minEl)minEl.textContent=money(minBidOf(l))+' BD';
+  const inp=$('bid'+l.id);if(inp){inp.min=minBidOf(l);inp.placeholder=minBidOf(l);bidCalc(l.id)}
+  const watching=S.watchlist.includes(l.id),dw=$('detailWatch');
+  dw.innerHTML=bookmarkSVG(watching);dw.classList.toggle('on',watching);
+  // Rebuild bid area only when its state changes (login/deposit/ended), never while typing.
+  const area=$('dBidArea');
+  if(area){const state=l.status+'|'+(S.user?S.user.deposit_status:'guest');
+    if(area.dataset.state!==state){const v=inp?inp.value:'';area.innerHTML=bidBoxHtml(l);area.dataset.state=state;
+      if(v&&$('bid'+l.id))$('bid'+l.id).value=v;if($('bid'+l.id))bidCalc(l.id)}}
+  renderDetailBar(l)}
+
+/* ---------- rules & FAQ ---------- */
+function renderRules(){const s=S?S.settings:{commission:0,deadlineHours:48,whatsapp:'36709990'};
+  const sig=JSON.stringify([s.commission,s.deadlineHours,s.whatsapp,ar]);
+  if(sig===rulesSig)return;rulesSig=sig;
+  $('rulesBody').innerHTML=ar?`
+   <p><b>البيع للفخامة للسيارات فقط.</b> كل السيارات واللوحات ملك المعرض؛ الزبائن يزايدون ويشترون فقط ولا يقدرون يعرضون للبيع. اللي يبي يبيع سيارته يكلمنا واتساب ${s.whatsapp} أو يزورنا في عراد.</p>
+   <p><b>التأمين:</b> ثابت 100 أو 200 أو 500 دينار عبر BenefitPay، والمزايدة ما تفتح إلا بعد تأكيد المعرض للاستلام. التأمين ينخصم من مبلغ الفائز، ويُسترجع لغير الفائزين حسب سياسة المعرض بعد انتهاء المزاد وطلب الاسترجاع على واتساب.</p>
+   <p><b>المزايدة:</b> تدخل حدك الأعلى والنظام يزايد بأقل مبلغ لازم (مزايدة تلقائية). ممكن يكون في سعر احتياطي مخفي؛ إذا ما تحقق، ما تنباع. <b>ضد الخطف:</b> أي مزايدة بآخر 5 دقايق تمدد الوقت 5 دقايق إضافية عشان الكل يقدر يرد. الشراء الفوري ينهي المزاد مباشرة.</p>
+   <p><b>الخصوصية:</b> المزايدون مجهولون — تظهر كمازايد #رقم، واسمك ورقمك ما يبينون للآخرين.</p>
+   <p><b>الفوز والدفع:</b> الفائز يدفع السعر + عمولة ${s.commission}% − التأمين خلال ${s.deadlineHours} ساعة عبر BenefitPay. التأخير ممكن يلغي البيع ويصادر التأمين حسب تقدير المعرض.</p>
+   <p><b>المعاينة والنقل:</b> المعاينة في معرض عراد قبل المزايدة. نقل الملكية والتسجيل حسب إجراءات البحرين ورسومها على المشتري ما لم يُتفق غير ذلك. السيارات تباع بحالتها المعلنة.</p>`
+  :`<p><b>Only Majestic Cars sells.</b> Every car and plate is Majestic Cars property; customers bid and buy only and cannot list items. To sell your car, WhatsApp ${s.whatsapp} or visit Arad.</p>
+   <p><b>Deposit:</b> fixed 100, 200 or 500 BD by BenefitPay. Bidding unlocks only after Majestic confirms receipt. The deposit is deducted from the winner's amount due and refunded to non-winners under Majestic's policy after the auction, on WhatsApp request.</p>
+   <p><b>Bidding:</b> enter your maximum and proxy auto-bidding bids the minimum needed. A hidden reserve may apply; if it is not met, the lot does not sell. <b>Anti-sniping:</b> a bid in the last 5 minutes extends the auction by 5 minutes so everyone can respond. Buy-now ends the auction immediately.</p>
+   <p><b>Privacy:</b> bidders are anonymous — you appear as Bidder #N; your name and phone are never shown to others.</p>
+   <p><b>Winning &amp; payment:</b> winner pays price + ${s.commission}% commission − deposit within ${s.deadlineHours} hours by BenefitPay. Late payment may cancel the sale and forfeit the deposit at Majestic's discretion.</p>
+   <p><b>Viewing &amp; transfer:</b> view in Arad before bidding. Ownership transfer/registration follows Bahrain procedures; fees are the buyer's unless agreed otherwise. Cars are sold as described.</p>`;
+  const faq=ar?[['ليش ما أقدر أزايد؟','لازم حساب وتأمين مؤكد من المعرض أولاً. ادفع عبر BenefitPay وانتظر التأكيد.'],
+   ['شلون أدفع BenefitPay؟','انسخ الآيبان أو امسح QR من صفحة الدفع، وادخل المبلغ واسمك ورقمك كمرجع.'],
+   ['شنو المزايدة التلقائية؟','تدخل حدك الأعلى، والنظام يرفع مزايدتك بالحد الأدنى بس لين حدك. ممكن تفوز بسعر أقل من حدك.'],
+   ['شنو ضد الخطف؟','مزايدة بآخر 5 دقايق تمدد المزاد 5 دقايق، عشان ما أحد يخطف المعروض بآخر ثانية.'],
+   ['متى يرجع التأمين؟','لغير الفائزين بعد انتهاء المزاد بطلب على واتساب؛ وللفائز ينخصم من المبلغ.'],
+   ['أقدر أبيع سيارتي هنا؟','لا، البيع للفخامة فقط. كلمنا واتساب لبيع سيارتك للمعرض.']]
+  :[['Why can\'t I bid?','You need an account and a deposit confirmed by Majestic first. Pay by BenefitPay and wait for confirmation.'],
+   ['How do I pay with BenefitPay?','Copy the IBAN or scan the QR on the payment panel; enter the amount and your name + phone as reference.'],
+   ['What is proxy bidding?','Enter your maximum; the system raises your bid by the minimum needed, up to your max. You may win below your max.'],
+   ['What is anti-sniping?','A bid in the last 5 minutes extends the auction by 5 minutes, so nobody can steal a lot in the final second.'],
+   ['When is my deposit refunded?','Non-winners request it on WhatsApp after the auction; winners have it deducted from the amount due.'],
+   ['Can I sell my car here?','No — only Majestic Cars sells. WhatsApp us to sell your car to the showroom.']];
+  $('faqBody').innerHTML=faq.map(f=>`<details><summary>${esc(f[0])}</summary><p class="muted">${esc(f[1])}</p></details>`).join('')}
+/* ---------- auth & bidding actions ---------- */
+async function signup(){try{await api('/api/signup',{name:$('name').value,phone:$('phone').value,email:$('email').value,
+  cpr:$('cpr').value,password:$('pass').value,deposit:+$('deposit').value});
+  meSig='';await load();toast(L('Account created — pay your deposit','تم إنشاء الحساب — ادفع التأمين'))}catch(e){toast(e.message)}}
+async function login(){try{await api('/api/login',{phone:$('phone').value,password:$('pass').value});meSig='';await load();go('home')}catch(e){toast(e.message)}}
+async function logout(){await api('/api/logout',{});location.reload()}
+async function resetPassword(){try{await api('/api/reset',{phone:$('resetPhone').value,code:$('resetCode').value,newPassword:$('resetPass').value});
+  toast(L('Password reset — log in now','تم تغيير كلمة السر — سجل دخول'))}catch(e){toast(e.message)}}
+async function watch(id){if(!S.user){closeDetail();go('account');toast(L('Create an account to use the watchlist','سوّ حساب عشان تستخدم المفضلة'));return}
+  try{await api('/api/watch',{lotId:id});await load()}catch(e){toast(e.message)}}
+function bid(id){const l=lotById(id);if(!l)return;
+  if(!S.user){closeDetail();go('account');toast(L('Create an account first','سوّ حساب أولاً'));return}
+  const max=Math.floor(+($('bid'+id)||{}).value),min=minBidOf(l);
+  const raising=l.myMax&&max>l.myMax;
+  if(!max||(max<min&&!raising)){toast(L('Minimum bid ','الحد الأدنى للمزايدة ')+money(min)+' BD');
+    const inp=$('bid'+id);if(inp){inp.value=min;bidCalc(id);inp.focus()}return}
+  pending={kind:'bid',lotId:id,max};
+  $('confirmTitle').textContent=L('Confirm your bid','تأكيد مزايدتك');
+  $('confirmBody').innerHTML=`<p style="font-size:17px"><b>${esc(l.title)}</b></p>
+   <div class="calcRows"><div>${L('Your maximum bid','حدك الأعلى')}: <b>${money(max)} BD</b></div>
+   <div>${L('Current bid','المزايدة الحالية')}: <b>${money(priceOf(l))} BD</b> · ${L('increment','الزيادة')} ${money(l.increment)} BD</div>
+   ${calcHtml(l,max)}</div>
+   <p class="muted">${L('Proxy bidding only uses as much of your max as needed. Bids cannot be withdrawn. A bid in the last 5 minutes extends the auction by 5 minutes.',
+    'المزايدة التلقائية تستخدم من حدك بس اللي تحتاجه. المزايدات ما تنسحب. مزايدة بآخر 5 دقايق تمدد المزاد 5 دقايق.')}</p>`;
+  $('confirmBtn').textContent=L('Place bid','ضع المزايدة')+' · '+money(max)+' BD';
+  openSheet('confirmSheet')}
+function buynow(id,price){const l=lotById(id);if(!l)return;
+  if(!S.user){closeDetail();go('account');return}
+  pending={kind:'buynow',lotId:id,max:price};
+  $('confirmTitle').textContent=L('Confirm buy now','تأكيد الشراء الفوري');
+  $('confirmBody').innerHTML=`<p style="font-size:17px"><b>${esc(l.title)}</b></p>
+   <div class="calcRows"><div>${L('Buy-now price','سعر الشراء الفوري')}: <b>${money(price)} BD</b></div>${calcHtml(l,price)}</div>
+   <p class="muted">${L('Buy now ends the auction immediately and you win this lot.','الشراء الفوري ينهي المزاد مباشرة وتفوز بالمعروض.')}</p>`;
+  $('confirmBtn').textContent=''+L('Buy now','اشترِ الآن')+' · '+money(price)+' BD';
+  openSheet('confirmSheet')}
+async function confirmPlace(){if(!pending)return;const p=pending;pending=null;closeSheets();
+  try{if(p.kind==='buynow'){await api('/api/buynow',{lotId:p.lotId});meSig='';await load();
+      toast(''+L('You won — see My account for payment','فزت — شوف حسابك للدفع'));closeDetail();go('account')}
+    else{const r=await api('/api/bid',{lotId:p.lotId,maxAmount:p.max});meSig='';await load();
+      toast(r.leading?L('You are leading','أنت الأول'):L('Bid placed — you were outbid','تمت المزايدة، تجاوزوك'))}}
+  catch(e){toast(e.message);await load()}}
+/* ---------- owner ---------- */
+async function ownerLogin(){try{await api('/api/owner/login',{pin:$('pin').value});ownerLoaded=false;await load()}catch(e){toast(e.message)}}
+function lotTypeUI(){const car=$('ltype').value==='car';$('carFields').classList.toggle('hidden',!car);$('plateFields').classList.toggle('hidden',car)}
+function clearLotForm(){['editLotId','ltitle','ldetails','limages','lopen','lreserve','lbuynow','lyear','lmileage','lcondition','laccidents','lservice','lplateType']
+  .forEach(i=>$(i).value='');$('lincrement').value=50;$('ldays').value=3;$('lotFormTitle').textContent='Add lot (owner only — customers cannot sell)'}
+function editLot(id){const l=S.lots.find(x=>x.id===id);if(!l)return;go('owner');
+  $('editLotId').value=id;$('ltype').value=l.type;lotTypeUI();$('ltitle').value=l.title;$('ldetails').value=l.details||'';
+  $('limages').value=(l.images||[]).join('\n');$('lopen').value=l.opening;$('lincrement').value=l.increment;
+  $('lreserve').value='';$('lbuynow').value=l.buyNow||'';$('ldays').value=Math.max(1,Math.ceil((l.endsAt-Date.now())/864e5));
+  const ex=l.extra||{};$('lyear').value=ex.year||'';$('lmileage').value=ex.mileage||'';$('lcondition').value=ex.condition||'';
+  $('laccidents').value=ex.accidents||'';$('lservice').value=ex.service||'';$('lplateType').value=ex.plateType||'';
+  $('lotFormTitle').textContent='Edit lot #'+id+' (reserve hidden — re-enter it)';window.scrollTo(0,0)}
+async function saveLot(){const type=$('ltype').value,images=$('limages').value.split(/\n/).map(s=>s.trim()).filter(Boolean);
+  const extra=type==='car'?{year:$('lyear').value,mileage:$('lmileage').value,condition:$('lcondition').value,
+    accidents:$('laccidents').value,service:$('lservice').value}
+   :{plate:($('ltitle').value.match(/\d{3,}/)||[''])[0],plateType:$('lplateType').value};
+  const payload={type,title:$('ltitle').value,details:$('ldetails').value,images,extra,opening:+$('lopen').value,
+    increment:+$('lincrement').value||50,reserve:+$('lreserve').value||0,buyNow:+$('lbuynow').value||0,
+    endsAt:Date.now()+(+$('ldays').value||3)*864e5};
+  try{if($('editLotId').value)await api('/api/owner/lot-edit',{...payload,lotId:+$('editLotId').value});
+    else await api('/api/owner/lot',payload);
+    clearLotForm();toast('Saved ✓');await load()}catch(e){toast(e.message)}}
+function fillSettings(){$('commission').value=S.settings.commission;$('deadline').value=S.settings.deadlineHours;
+  $('iban').value=S.settings.iban;if(!$('qr').value)$('qr').value=S.settings.qr&&S.settings.qr.startsWith('http')?S.settings.qr:'';
+  const cars=S.lots.filter(l=>l.type==='car'&&l.status==='live').length;
+  $('checklist').innerHTML=[['Commission set',S.settings.commission>0],['Payment deadline set',S.settings.deadlineHours>0],
+    ['BenefitPay IBAN set',!!S.settings.iban&&!S.settings.iban.includes('XXXX')],['BenefitPay QR uploaded',!!S.settings.qr],
+    ['Real cars added',cars>0],['Plates live',S.lots.some(l=>l.type==='plate'&&l.status==='live')]]
+    .map(x=>(x[1]?'':'⬜ ')+x[0]).join('<br>')}
+async function saveSettings(){try{await api('/api/owner/settings',{commission:+$('commission').value||0,
+  deadline:+$('deadline').value||48,iban:$('iban').value,qr:$('qr').value||window._qrData||''});
+  toast('Settings saved ✓');rulesSig='';meSig='';await load()}catch(e){toast(e.message)}}
+function qrUpload(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{window._qrData=r.result;$('qr').value='';toast('QR ready — click Save settings')};r.readAsDataURL(f)}
+async function loadOwner(){try{const r=await api('/api/owner/accounts',{});
+  $('ownerData').innerHTML=`<h3>Accounts / deposits (${r.accounts.length})</h3>
+  ${r.accounts.length?`<div style="overflow-x:auto"><table><tr><th>Name</th><th>Phone</th><th>Deposit</th><th>KYC</th><th>Actions</th></tr>
+   ${r.accounts.map(a=>`<tr><td>${esc(a.name)}<br><span class="muted">${esc(a.email||'')} ${esc(a.cpr||'')}</span></td><td>${esc(a.phone)}</td>
+    <td>${a.deposit} BD<br>${esc(a.deposit_status)}</td><td>${a.verified?'✓':'—'}</td>
+    <td>${a.deposit_status!=='confirmed'?`<button class="btn small" onclick="ownerPost('/api/owner/deposit',{accountId:${a.id}})">Confirm deposit</button>`:''}
+     <button class="ghostd small" onclick="ownerPost('/api/owner/verify',{accountId:${a.id},verified:${a.verified?0:1}})">${a.verified?'Unverify':'Verify ID'}</button>
+     <button class="ghostd small" onclick="resetCode(${a.id})">Reset code</button>
+     ${a.deposit_status==='confirmed'?`<button class="ghostd small" onclick="if(confirm('Refund deposit?'))ownerPost('/api/owner/refund',{accountId:${a.id}})">Refund</button>`:''}</td></tr>`).join('')}</table></div>`
+   :'<p class="muted">No accounts yet.</p>'}
+  <h3>Lots</h3><div style="overflow-x:auto"><table><tr><th>Title</th><th>Price</th><th>Reserve</th><th>Status</th><th>Actions</th></tr>
+   ${r.lots.map(l=>`<tr><td>${esc(l.title)}</td><td>${money(l.current_price)} BD</td><td>${l.reserve||'—'}</td><td>${esc(l.status)}${l.winner_paid?' · paid ✓':''}</td>
+    <td><button class="ghostd small" onclick="editLot(${l.id})">Edit</button>
+     ${l.status==='live'?`<button class="ghostd small" onclick="ownerAct('/api/owner/close',${l.id})">Close</button>`:''}
+     <button class="ghostd small" onclick="if(confirm('Remove lot?'))ownerAct('/api/owner/delete',${l.id})">Remove</button>
+     ${l.status==='won'&&!l.winner_paid?`<button class="btn small" onclick="ownerPost('/api/owner/winner-paid',{lotId:${l.id}})">Winner paid</button>`:''}</td></tr>`).join('')}</table></div>
+  <h3>Money ledger</h3><div style="overflow-x:auto"><table>${r.ledger.map(l=>`<tr><td>${esc(l.name||'')}</td><td>${esc(l.kind)}</td><td><b>${money(l.amount)} BD</b></td>
+   <td>${esc(l.note)}</td><td class="muted">${new Date(l.created).toLocaleString()}</td></tr>`).join('')}</table></div>`;
+ }catch(e){}}
+async function ownerPost(u,b){try{await api(u,b);toast('Done ✓');ownerLoaded=false;meSig='';await load()}catch(e){toast(e.message)}}
+async function resetCode(id){try{const r=await api('/api/owner/reset-code',{accountId:id});
+  prompt('Send this code to '+r.phone+' on WhatsApp (valid 1 hour):',r.code)}catch(e){toast(e.message)}}
+async function ownerAct(u,id){try{await api(u,{lotId:id});ownerLoaded=false;await load()}catch(e){toast(e.message)}}
+/* ---------- install, keyboard, live loops ---------- */
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').classList.remove('hidden')});
+async function installApp(){if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){
+  if(document.querySelector('.sheet.on'))closeSheets();else if(detailId)closeDetail()}});
+applyLang();load();
+setInterval(()=>{document.querySelectorAll('[data-ends]').forEach(e=>{const left=+e.dataset.ends-Date.now();
+  e.textContent=fmtLeft(left);e.classList.toggle('urgent',left>0&&left<36e5)})},1000);
+setInterval(()=>{if(!document.hidden)load(false,true)},3000); // live bids/prices/history every 3s, inputs & panels preserved
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false,true)});
+</script></body></html>
