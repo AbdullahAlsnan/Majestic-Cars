@@ -1,4 +1,4 @@
-const C='majestic-cars-v13';
+const C='majestic-cars-v14';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/catalog.js','/manifest.json','/icon.svg','/logo.png'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
