@@ -3,7 +3,7 @@
    picked up on the very next load; the cache is only an offline fallback.
    The cache name carries the build id, and activation deletes every older
    cache, so no device can be stranded on a stale build. */
-const BUILD='v2026.12.23-9';
+const BUILD='v2026.12.23-10';
 const C='majestic-cars-'+BUILD;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/catalog.js','/manifest.json','/icon.svg','/logo.png'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()))});
