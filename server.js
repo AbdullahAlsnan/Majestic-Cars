@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS watchlist(account_id INTEGER, lot_id INTEGER, created INTEGER, PRIMARY KEY(account_id,lot_id));
 CREATE TABLE IF NOT EXISTS notifications(id INTEGER PRIMARY KEY, account_id INTEGER, text TEXT, created INTEGER, seen INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS reset_codes(account_id INTEGER PRIMARY KEY, code TEXT, expires INTEGER);
-CREATE TABLE IF NOT EXISTS bid_requests(key TEXT PRIMARY KEY, account_id INTEGER, lot_id INTEGER, kind TEXT, response TEXT, created INTEGER);`);
+CREATE TABLE IF NOT EXISTS bid_requests(key TEXT PRIMARY KEY, account_id INTEGER, lot_id INTEGER, kind TEXT, response TEXT, created INTEGER);
+CREATE TABLE IF NOT EXISTS leads(id INTEGER PRIMARY KEY, kind TEXT, lang TEXT, data TEXT, created INTEGER);`);
 // Idempotent migrations so the live Render disk DB upgrades in place.
 const cols = t => db.prepare(`PRAGMA table_info(${t})`).all().map(c => c.name);
 const addCol = (t, c, def) => { if (!cols(t).includes(c)) db.exec(`ALTER TABLE ${t} ADD COLUMN ${c} ${def}`); };
@@ -199,6 +200,14 @@ const server = http.createServer(async (req, res) => {
       req.on('close', () => { clearInterval(hb); sseClients.delete(res); });
       return; }
     if (req.method === 'POST') { const b = await body(req); const s = session(req);
+      if (p === '/api/lead') { // Revision 7 (additive): showroom lead memory for the finance / sell / trade-in forms.
+        const kind = ['finance', 'sell', 'tradein'].includes(b.kind) ? b.kind : 'other';
+        const clean = {};
+        for (const [k, v] of Object.entries(b)) { if (k === 'kind' || k === 'lang') continue;
+          if (typeof v === 'string' || typeof v === 'number') clean[String(k).slice(0, 40)] = String(v).slice(0, 500); }
+        db.prepare('INSERT INTO leads(kind,lang,data,created) VALUES(?,?,?,?)')
+          .run(kind, b.lang === 'ar' ? 'ar' : 'en', JSON.stringify(clean), Date.now());
+        return json(res, 200, { ok: true }); }
       if (p === '/api/signup') {
         if (!b.name || !b.phone || !b.password) return json(res, 400, { error: 'Name, phone and password required' });
         if (String(b.password).length < 6) return json(res, 400, { error: 'Password must be at least 6 characters' });
@@ -416,7 +425,8 @@ const server = http.createServer(async (req, res) => {
           return json(res, 200, { ok: true }); } }
       return json(res, 404, { error: 'Not found' }); }
     const file = p === '/' ? 'index.html' : p.slice(1);
-    const fp = path.join(__dirname, 'public', path.normalize(file));
+    let fp = path.join(__dirname, 'public', path.normalize(file));
+    if (fs.existsSync(fp) && fs.statSync(fp).isDirectory()) fp = path.join(fp, 'index.html'); // Revision 7: /cars/<slug>/ style URLs
     if (!fp.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(fp)) { res.writeHead(404); return res.end('Not found'); }
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
       '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
