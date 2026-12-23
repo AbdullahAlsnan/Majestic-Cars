@@ -430,8 +430,15 @@ const server = http.createServer(async (req, res) => {
     if (!fp.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(fp)) { res.writeHead(404); return res.end('Not found'); }
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
       '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
-    res.writeHead(200, { 'Content-Type': types[path.extname(fp)] || 'application/octet-stream',
-      'Cache-Control': file === 'index.html' ? 'no-cache' : 'public, max-age=86400' });
+    const ext = path.extname(fp);
+    // Revision 12: app-shell files (HTML pages, catalog.js, sw.js, manifest)
+    // must revalidate on every load. The old 24h HTTP cache on catalog.js
+    // stranded phones on stale galleries after deploys — the network-first
+    // service worker still honours the HTTP cache. Long caching stays only
+    // for immutable image assets (logo, icon).
+    const cc = ['.png', '.svg', '.ico'].includes(ext) ? 'public, max-age=86400' : 'no-cache';
+    res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream',
+      'Cache-Control': cc });
     res.end(fs.readFileSync(fp));
   } catch (e) { console.error(e); json(res, 500, { error: 'Server error' }); }
 });
