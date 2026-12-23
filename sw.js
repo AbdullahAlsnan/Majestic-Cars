@@ -1,5 +1,5 @@
-const C='majestic-cars-v10';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/manifest.json','/icon.svg','/logo.png'])).then(()=>self.skipWaiting()))});
+const C='majestic-cars-v11';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/catalog.js','/manifest.json','/icon.svg','/logo.png'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
   if(u.pathname.startsWith('/api/'))return; // live auction data: network only

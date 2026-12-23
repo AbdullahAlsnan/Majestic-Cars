@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing, trade-in, plus live auctions for cars and Bahrain number plates.">
-<meta name="theme-color" content="#0a2540"><link rel="manifest" href="/manifest.json"><link rel="icon" type="image/png" href="/logo.png"><link rel="apple-touch-icon" href="/logo.png">
+<meta name="theme-color" content="#0a2540"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet"><link rel="manifest" href="/manifest.json"><link rel="icon" type="image/png" href="/logo.png"><link rel="apple-touch-icon" href="/logo.png">
 <style>
 :root{--navy:#0a2540;--navy2:#10365c;--red:#ce1126;
 --ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f7f8fa;--card:#fff;--ok:#14713c;--okbg:#e9f5ee;
@@ -414,6 +414,87 @@ body.sr .srCallBar a.wa{background:#1faa55;border-color:#1faa55;color:#fff}
 body.sr .srWaFloat{display:none}
 body.sr{padding-bottom:64px}}
 
+/* ===== revision 3: premium showroom design (showroom-scoped only; auction untouched) ===== */
+body.sr{font-family:'Manrope',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f5f7}
+body.sr h1,body.sr h2,body.sr .srSlide .cap h2,body.sr .detailBody h1{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.015em}
+body.sr header{background:rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 1px 0 rgba(10,37,64,.06),0 10px 34px rgba(10,37,64,.07)}
+body.sr .logo b{font-family:'Fraunces',Georgia,serif;font-size:23px}
+body.sr .modeSwitch button.on{background:linear-gradient(135deg,#0d2c4e,#081c33);box-shadow:0 6px 18px rgba(10,37,64,.28)}
+.srHero{margin-top:20px}
+.srHeroTrack{border-radius:24px;box-shadow:0 30px 60px -18px rgba(6,24,44,.45);min-height:340px}
+.srHeroBox{height:min(62vw,500px)}
+.srSlide{transition:opacity 1s ease}
+.srSlide img{transform:scale(1.001)}
+.srSlide.on img{animation:srKen 7.5s ease-out forwards}
+@keyframes srKen{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.srSlide .scrim2{background:linear-gradient(90deg,rgba(4,17,32,.88) 0%,rgba(4,17,32,.55) 52%,rgba(4,17,32,.08) 100%)}
+.srSlide .cap h2{font-size:clamp(30px,5vw,50px);line-height:1.04;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.srSlide .cap .kick{color:#e7c65a;letter-spacing:.22em}
+.srSlide .cap{animation:srCapIn 1s .15s ease both}
+@keyframes srCapIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.btn.gold{background:linear-gradient(135deg,#dcbb45,#b08d1e);border-color:#b08d1e;color:#16283f;box-shadow:0 8px 20px rgba(176,141,30,.35)}
+.btn.gold:hover{filter:brightness(1.06)}
+.btn.lineB{backdrop-filter:blur(4px)}
+.srSec{margin-top:38px}
+.srSecHead h2{font-size:clamp(23px,3vw,30px)}
+.srSecHead h2:after{content:"";display:block;width:52px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:7px}
+.srSearch .panel{background:#fff;border:1px solid rgba(10,37,64,.07);border-radius:18px;padding:16px;box-shadow:0 18px 40px -18px rgba(10,37,64,.22)}
+.srCard{border:1px solid rgba(10,37,64,.06);border-radius:18px;box-shadow:0 2px 6px rgba(10,37,64,.05),0 16px 34px -18px rgba(10,37,64,.18);transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s;animation:srFadeUp .6s ease both}
+.srCard:hover{transform:translateY(-6px);box-shadow:0 6px 12px rgba(10,37,64,.06),0 30px 48px -16px rgba(10,37,64,.30)}
+.srCard .media{overflow:hidden;position:relative}
+.srCard .media img.main{transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.srCard:hover .media img.main{transform:scale(1.07)}
+.srCard .media:after{content:"";position:absolute;inset:auto 0 0 0;height:44%;background:linear-gradient(180deg,transparent,rgba(6,24,44,.28));pointer-events:none}
+.srCard h3{font-size:16.5px}
+.srCard .body{padding:14px 16px 16px}
+.srCard .specRow span{background:#eef2f7;border:1px solid rgba(10,37,64,.05)}
+.callPrice{font-family:'Fraunces',Georgia,serif;font-size:19px;color:var(--navy)}
+.callPrice:before{content:"";display:inline-block;width:22px;height:2px;background:var(--gold);vertical-align:middle;margin-inline-end:8px}
+.badgeAvail{background:linear-gradient(135deg,#189a4c,#0f7038);box-shadow:0 4px 12px rgba(15,112,56,.35)}
+.badgeReq{position:absolute;top:10px;inset-inline-start:10px;background:linear-gradient(135deg,#dcbb45,#b08d1e);color:#16283f;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;z-index:2;box-shadow:0 4px 12px rgba(176,141,30,.4)}
+.badgeNew{background:var(--navy);color:#e7c65a}
+.srCardBtns a{border-radius:11px;padding:10px 4px;transition:all .2s}
+.srCardBtns a:hover{background:var(--navy);color:#fff}
+.srCardBtns a.wa:hover{background:#178a43;color:#fff}
+@keyframes srFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.srGrid .srCard:nth-child(3n+2){animation-delay:.06s}.srGrid .srCard:nth-child(3n){animation-delay:.12s}
+.srBrand{border-radius:18px;padding:20px 8px 15px;transition:all .3s cubic-bezier(.2,.7,.3,1);border:1px solid rgba(10,37,64,.06)}
+.srBrand:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 34px -14px rgba(10,37,64,.28)}
+.srBrand .bl{height:44px;display:grid;place-items:center}
+.srBrand .bl img{max-height:44px;max-width:82%;object-fit:contain}
+.srBrand .bl .mono{font-size:24px;font-weight:800;color:var(--navy)}
+.srLogoCard{transition:all .3s cubic-bezier(.2,.7,.3,1)}
+.srLogoCard:hover{transform:translateY(-4px);box-shadow:0 18px 34px -14px rgba(10,37,64,.28)}
+.cardLogoRow{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.cardLogoRow img{height:20px;max-width:64px;object-fit:contain}
+.cardLogoRow .cb{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.detailLogo{height:34px;max-width:110px;object-fit:contain;vertical-align:middle;margin-inline-end:10px}
+.pill.req{background:#f7ecd0;color:#7a5c00;border-color:#e3cf8f}
+.srStats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:820px){.srStats{grid-template-columns:repeat(4,1fr)}}
+.srStat{background:linear-gradient(150deg,#0d2c4e,#081c33);border:1px solid rgba(201,162,39,.35);border-radius:18px;padding:20px 16px;text-align:center;color:#fff;box-shadow:0 18px 36px -16px rgba(6,24,44,.5)}
+.srStat .num{font-family:'Fraunces',Georgia,serif;font-size:34px;font-weight:700;color:#e7c65a;line-height:1}
+.srStat .lbl{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c8d4e2;margin-top:6px}
+.srDetail{background:#eef0f3}
+.srDetail .gallery{max-width:960px;margin:14px auto 0;padding:0 16px}
+.srDetail .gallery .gMain{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;box-shadow:0 26px 50px -18px rgba(6,24,44,.4);animation:srFadeUp .5s ease both}
+.srGalThumbs img{transition:all .25s}
+.srGalThumbs img:hover{transform:translateY(-2px)}
+.srGalThumbs img.on{border-color:var(--gold);box-shadow:0 6px 16px rgba(176,141,30,.35)}
+.srPriceCard{border-radius:18px;background:linear-gradient(120deg,#fff,#fdf8e7);border:1px solid rgba(201,162,39,.4);box-shadow:0 16px 36px -16px rgba(10,37,64,.25)}
+.srFin{border-radius:24px;padding:34px 28px;box-shadow:0 26px 50px -20px rgba(6,24,44,.55)}
+.srQuote{border-radius:18px;transition:all .3s}
+.srQuote:hover{transform:translateY(-3px);box-shadow:0 18px 34px -14px rgba(10,37,64,.25)}
+.srFoot{background:linear-gradient(180deg,#0d2c4e,#06182c)}
+body.sr .srCallBar{box-shadow:0 -8px 28px rgba(10,37,64,.14);background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}
+.srDrawerWrap .srDrawer{box-shadow:24px 0 60px rgba(6,24,44,.3)}
+@media(max-width:640px){.srHeroTrack{border-radius:18px}.srHeroBox{height:360px}.srStat .num{font-size:28px}}
+/* revision 3: Arabic (RTL) showroom */
+[dir=rtl] body.sr{font-family:'Tajawal','Manrope',system-ui,sans-serif}
+[dir=rtl] body.sr h1,[dir=rtl] body.sr h2,[dir=rtl] body.sr .srSlide .cap h2,[dir=rtl] body.sr .detailBody h1,[dir=rtl] body.sr .logo b,[dir=rtl] .callPrice,[dir=rtl] .srStat .num{font-family:'Tajawal',sans-serif;font-weight:800;letter-spacing:0}
+[dir=rtl] .srSecHead h2:after{background:linear-gradient(-90deg,var(--gold),transparent)}
+[dir=rtl] .callPrice:before{margin-inline-end:8px}
+[dir=rtl] .srSlide .cap .kick{letter-spacing:.04em}
 </style></head><body class="sr">
 <header><div class="hbar">
  <button class="iconBtn srOnlyBtn" onclick="srDrawer(true)" aria-label="Menu">☰</button>
@@ -492,11 +573,11 @@ body.sr{padding-bottom:64px}}
   <div><label for="srQ">Search cars</label><input id="srQ" placeholder="Search make or model — e.g. Corolla, Patrol, T2…" oninput="srRender()"></div>
   <div><label for="srFBrand">Brand</label><select id="srFBrand" onchange="srRender()"></select></div>
   <div><label for="srFBody">Body type</label><select id="srFBody" onchange="srRender()">
-   <option value="">All types</option><option>Sedan</option><option>SUV</option><option>Pickup</option><option>Hatchback</option></select></div>
+   <option value="">All types</option><option>Sedan</option><option>SUV</option><option>Pickup</option><option>Hatchback</option><option>MPV</option><option>Coupe</option></select></div>
   <div><label for="srFDrive">Driving mode</label><select id="srFDrive" onchange="srRender()">
    <option value="">All</option><option value="FWD">Front-wheel drive</option><option value="4WD">Four-wheel drive</option><option value="AWD">All-wheel drive</option><option value="RWD">Rear-wheel drive</option></select></div>
   <div><label for="srFOrigin">Country of origin</label><select id="srFOrigin" onchange="srRender()">
-   <option value="">All origins</option><option>Japan</option><option>China</option><option>South Korea</option><option>USA</option><option>Germany</option></select></div>
+   <option value="">All origins</option><option>Japan</option><option>China</option><option>South Korea</option><option>USA</option><option>Germany</option><option>Sweden</option><option>France</option><option>Italy</option><option>United Kingdom</option></select></div>
   <div><label for="srFYear">Year</label><select id="srFYear" onchange="srRender()">
    <option value="">All years</option><option>2026</option><option>2025</option><option>2024</option></select></div>
   <button class="btn gold" onclick="srReset()">Reset</button>
@@ -513,6 +594,12 @@ body.sr{padding-bottom:64px}}
   <div class="srFilters" id="srBodyChips"></div>
   <div class="srGrid" id="srGrid"></div></div>
 
+ <div class="srSec" id="srStats"><div class="srStats">
+  <div class="srStat"><div class="num" data-count id="statBrands">0</div><div class="lbl">Brands under one roof</div></div>
+  <div class="srStat"><div class="num" data-count id="statModels">0</div><div class="lbl">Models to choose from</div></div>
+  <div class="srStat"><div class="num" data-count data-suffix=" yrs">7</div><div class="lbl">Financing up to</div></div>
+  <div class="srStat"><div class="num" data-count data-prefix="BD ">0</div><div class="lbl">Down payment to start</div></div>
+ </div></div>
  <div class="srSec" id="srWhy"><div class="srSecHead"><h2>Why Majestic Cars?</h2></div>
   <p class="muted" style="max-width:760px;margin:2px 0 0">At Majestic Cars we bring every major car brand together under one roof in Arad, with financing arranged through Bahrain's banks and finance companies, honest valuations for your trade-in, and a team that guides you from the first look to the moment you drive away. New cars with financing, quality used cars for cash — and straight answers on price when you call.</p>
   <div class="srWhy">
@@ -827,6 +914,7 @@ body.sr{padding-bottom:64px}}
 </div>
 
 <div id="toast" class="toast hidden"></div>
+<script src="/catalog.js"></script>
 <script>
 let S=null,filter='all',ar=localStorage.getItem('ma_lang')==='ar',deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1418,62 +1506,74 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false
 const SR_WA_NEW='https://wa.me/97366991113', SR_WA_USED='https://wa.me/97366995777';
 const SR_CARS=[
 {id:'corolla',brand:'Toyota',model:'Corolla',year:2026,trim:'2.0L XLI',body:'Sedan',cond:'New',featured:true,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/1/17/TOYOTA_COROLLA_SEDAN_%28E210%29_China_%289%29.jpg','https://upload.wikimedia.org/wikipedia/commons/9/93/Toyota_Corolla_%28E210%29_sedan_IMG_4190.jpg','https://upload.wikimedia.org/wikipedia/commons/c/cd/TOYOTA_COROLLA_SEDAN_HYBRID_%28E210%29_CHINA_SPECIFICATION_INTERIOR.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/1/17/TOYOTA_COROLLA_SEDAN_%28E210%29_China_%289%29.jpg','https://upload.wikimedia.org/wikipedia/commons/9/93/Toyota_Corolla_%28E210%29_sedan_IMG_4190.jpg','https://upload.wikimedia.org/wikipedia/commons/c/cd/TOYOTA_COROLLA_SEDAN_HYBRID_%28E210%29_CHINA_SPECIFICATION_INTERIOR.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/2019_Toyota_Corolla_Altis_1.6_G_%28Rear%29.jpg/1280px-2019_Toyota_Corolla_Altis_1.6_G_%28Rear%29.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/2019_Toyota_Corolla_Altis_1.6_G_%28Cockpit%29.jpg/1280px-2019_Toyota_Corolla_Altis_1.6_G_%28Cockpit%29.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2020-21_Toyota_Corolla_%28Corolla_Altis%29_1.8_Auto_interior_in_Brunei.jpg/1280px-2020-21_Toyota_Corolla_%28Corolla_Altis%29_1.8_Auto_interior_in_Brunei.jpg'],
+ caps:['Front view','Side profile','Interior — dashboard','Rear view','Interior — cockpit','Interior — seats'],
  specs:{Year:'2026',Engine:'2.0L 4-cylinder petrol',Power:'169 hp',Transmission:'CVT automatic',Drivetrain:'Front-wheel drive',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'16-inch alloy','Fuel economy':'18.3 km/L'},
  features:['Touchscreen with Apple CarPlay & Android Auto','Rear camera & parking sensors','Cruise control','Toyota Safety Sense','Keyless entry & push start','LED headlights'],
  info:['Brand-new 2026 Corolla from the Arad showroom','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'camry',brand:'Toyota',model:'Camry',year:2026,trim:'2.5L GLE Hybrid',body:'Sedan',cond:'New',featured:true,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/4/47/2025_Toyota_Camry_Hybrid_LE_in_Celestial_Silver_Metallic%2C_front_left.jpg','https://upload.wikimedia.org/wikipedia/commons/9/94/2025_Toyota_Camry_Hybrid_LE_in_Celestial_Silver_Metallic%2C_rear_left.jpg','https://upload.wikimedia.org/wikipedia/commons/9/98/2025_Toyota_Camry_Hybrid_XSE_%28United_States%29_interior.png'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/4/47/2025_Toyota_Camry_Hybrid_LE_in_Celestial_Silver_Metallic%2C_front_left.jpg','https://upload.wikimedia.org/wikipedia/commons/9/94/2025_Toyota_Camry_Hybrid_LE_in_Celestial_Silver_Metallic%2C_rear_left.jpg','https://upload.wikimedia.org/wikipedia/commons/9/98/2025_Toyota_Camry_Hybrid_XSE_%28United_States%29_interior.png','https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Toyota_Camry_E_in_Emotional_Red_01.jpg/1280px-Toyota_Camry_E_in_Emotional_Red_01.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Toyota_Camry_E_in_Emotional_Red_02.jpg/1280px-Toyota_Camry_E_in_Emotional_Red_02.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/PIMS_2024_-_All-New_Toyota_Camry_HEV_%28dashboard%29.jpg/1280px-PIMS_2024_-_All-New_Toyota_Camry_HEV_%28dashboard%29.jpg'],
+ caps:['Front view','Rear view','Interior — dashboard','Exterior angle','Exterior angle','Interior — dashboard'],
  specs:{Year:'2026',Engine:'2.5L hybrid',Power:'231 hp (combined)',Transmission:'e-CVT automatic',Drivetrain:'Front-wheel drive',Fuel:'Hybrid petrol',Mileage:'0 km',Seats:'5',Wheels:'18-inch alloy','Fuel economy':'27.7 km/L'},
  features:['Hybrid system with EV mode','Leather seats','Touchscreen with Apple CarPlay','Adaptive cruise control','Blind spot monitor','Dual-zone climate control'],
  info:['Brand-new 2026 Camry hybrid — the latest generation','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'patrol',brand:'Nissan',model:'Patrol',year:2025,trim:'3.5L V6 Twin-Turbo Platinum',body:'SUV',cond:'New',featured:true,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/4/42/Nissan_Patrol_Y63_3.5_V6T_LE_Granite_Black_-_front.jpg','https://upload.wikimedia.org/wikipedia/commons/4/44/Nissan_Patrol_Y63_3.5_V6T_LE_Granite_Black_-_rear.jpg','https://upload.wikimedia.org/wikipedia/commons/c/c1/Nissan_Patrol_Y63_3.5_V6T_LE_interior_view.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/4/42/Nissan_Patrol_Y63_3.5_V6T_LE_Granite_Black_-_front.jpg','https://upload.wikimedia.org/wikipedia/commons/4/44/Nissan_Patrol_Y63_3.5_V6T_LE_Granite_Black_-_rear.jpg','https://upload.wikimedia.org/wikipedia/commons/c/c1/Nissan_Patrol_Y63_3.5_V6T_LE_interior_view.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Nissan_Patrol_Y63_3.5_V6T_LE_Everest_White_01.jpg/1280px-Nissan_Patrol_Y63_3.5_V6T_LE_Everest_White_01.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Nissan_Patrol_Y63_3.5_V6T_LE_interior.jpg/1280px-Nissan_Patrol_Y63_3.5_V6T_LE_interior.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Nissan_VR35DDTT_engine.jpg/1280px-Nissan_VR35DDTT_engine.jpg'],
+ caps:['Front view','Rear view','Interior — dashboard','Exterior angle','Interior — seats','Engine detail'],
  specs:{Year:'2025',Engine:'3.5L V6 twin-turbo',Power:'425 hp',Transmission:'9-speed automatic',Drivetrain:'4WD',Fuel:'Petrol',Mileage:'0 km',Seats:'8',Wheels:'22-inch alloy','Fuel economy':'10.1 km/L'},
  features:['Twin-turbo V6 power','Adaptive air suspension','14.3-inch infotainment display','Klipsch premium audio','360-degree camera','Power third-row seats'],
  info:['The all-new Patrol — flagship Nissan SUV','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'xtrail',brand:'Nissan',model:'X-Trail',year:2026,trim:'2.5L SV 7-Seater',body:'SUV',cond:'New',featured:true,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/3/39/2023_Nissan_X-Trail_Ti_front.jpg','https://upload.wikimedia.org/wikipedia/commons/5/50/2023_Nissan_X-Trail_Ti_rear.jpg','https://upload.wikimedia.org/wikipedia/commons/3/35/Nissan_X-Trail_%28T33%29_1X7A7179.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/3/39/2023_Nissan_X-Trail_Ti_front.jpg','https://upload.wikimedia.org/wikipedia/commons/5/50/2023_Nissan_X-Trail_Ti_rear.jpg','https://upload.wikimedia.org/wikipedia/commons/3/35/Nissan_X-Trail_%28T33%29_1X7A7179.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/2025_Nissan_X-Trail_G_e-4ORCE.jpg/1280px-2025_Nissan_X-Trail_G_e-4ORCE.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/2025_Nissan_X-Trail_G_e-4ORCE_rear.jpg/1280px-2025_Nissan_X-Trail_G_e-4ORCE_rear.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/2024_Nissan_X-Trail_X_e-4ORCE_interior.jpg/1280px-2024_Nissan_X-Trail_X_e-4ORCE_interior.jpg'],
+ caps:['Front view','Rear view','Side profile','Exterior angle','Rear angle','Interior — dashboard'],
  specs:{Year:'2026',Engine:'2.5L 4-cylinder petrol',Power:'181 hp',Transmission:'CVT automatic',Drivetrain:'4WD',Fuel:'Petrol',Mileage:'0 km',Seats:'7',Wheels:'18-inch alloy','Fuel economy':'15.2 km/L'},
  features:['7 seats — family ready','Intelligent 4WD','ProPILOT driver assist','360-degree camera','Power tailgate','Tri-zone climate control'],
  info:['Brand-new 2026 X-Trail with 7 seats','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'sunny',brand:'Nissan',model:'Sunny',year:2024,trim:'1.6L SV',body:'Sedan',cond:'New',featured:false,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/2/2f/2023_Nissan_Versa_%28N18%29_IMG_3105.jpg','https://upload.wikimedia.org/wikipedia/commons/c/c3/2020_Nissan_Versa_SV_1.6L%2C_rear_2.29.20.jpg','https://upload.wikimedia.org/wikipedia/commons/d/d6/2024_Nissan_Versa_interior.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/2/2f/2023_Nissan_Versa_%28N18%29_IMG_3105.jpg','https://upload.wikimedia.org/wikipedia/commons/c/c3/2020_Nissan_Versa_SV_1.6L%2C_rear_2.29.20.jpg','https://upload.wikimedia.org/wikipedia/commons/d/d6/2024_Nissan_Versa_interior.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2024_Nissan_Versa_front_view.jpg/1280px-2024_Nissan_Versa_front_view.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2024_Nissan_Versa_rear_view.jpg/1280px-2024_Nissan_Versa_rear_view.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/2023_Nissan_Versa_%28N18%29_IMG_3099.jpg/1280px-2023_Nissan_Versa_%28N18%29_IMG_3099.jpg'],
+ caps:['Front view','Rear view','Interior — dashboard','Front angle','Rear angle','Exterior view'],
  specs:{Year:'2024',Engine:'1.6L 4-cylinder petrol',Power:'118 hp',Transmission:'CVT automatic',Drivetrain:'Front-wheel drive',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'16-inch alloy','Fuel economy':'19.1 km/L'},
  features:['Excellent fuel economy','Touchscreen display','Rear camera','Cruise control','Spacious boot','Bluetooth & USB'],
  info:['Brand-new Sunny — the economical daily sedan','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'havalh9',brand:'Haval',model:'H9',year:2025,trim:'2.0T Super Luxury',body:'SUV',cond:'New',featured:true,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/7/77/Haval_H9_II_001.jpg','https://upload.wikimedia.org/wikipedia/commons/3/33/Haval_H9_II_002.jpg','https://upload.wikimedia.org/wikipedia/commons/d/d5/Haval_H9_II_003.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/7/77/Haval_H9_II_001.jpg','https://upload.wikimedia.org/wikipedia/commons/3/33/Haval_H9_II_002.jpg','https://upload.wikimedia.org/wikipedia/commons/d/d5/Haval_H9_II_003.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Haval_H9_II_004.jpg/1280px-Haval_H9_II_004.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/GWM_Haval_H9_2.4_LUX_4x4_interior.jpg/1280px-GWM_Haval_H9_2.4_LUX_4x4_interior.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Moscow%2C_Haval_H9_II%2C_Aug_2025_01.jpg/1280px-Moscow%2C_Haval_H9_II%2C_Aug_2025_01.jpg'],
+ caps:['Exterior view','Exterior view','Exterior view','Exterior view','Interior — dashboard','Exterior view'],
  specs:{Year:'2025',Engine:'2.0L turbo petrol',Power:'215 hp',Transmission:'8-speed automatic',Drivetrain:'4WD with low range',Fuel:'Petrol',Mileage:'0 km',Seats:'7',Wheels:'19-inch alloy','Fuel economy':'10.5 km/L'},
  features:['True off-road 4WD with diff locks','7 seats','Panoramic sunroof','360-degree camera','Massage front seats','Tank turn mode'],
  info:['New-generation Haval H9 — luxury off-roader','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'jetourt2',brand:'Jetour',model:'T2',year:2025,trim:'2.0T Beyond XWD',body:'SUV',cond:'New',featured:true,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Jetour_T2_2.0T_Beyond_XWD_Gobi_Beige_01.jpg/1280px-Jetour_T2_2.0T_Beyond_XWD_Gobi_Beige_01.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/New_Jetour_T2_%28Rear%29_in_Constantia%2C_Cape_Town.jpg/1280px-New_Jetour_T2_%28Rear%29_in_Constantia%2C_Cape_Town.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Jetour_T2_2.0T_Beyond_XWD_interior.jpg/1280px-Jetour_T2_2.0T_Beyond_XWD_interior.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Jetour_T2_2.0T_Beyond_XWD_Gobi_Beige_01.jpg/1280px-Jetour_T2_2.0T_Beyond_XWD_Gobi_Beige_01.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/New_Jetour_T2_%28Rear%29_in_Constantia%2C_Cape_Town.jpg/1280px-New_Jetour_T2_%28Rear%29_in_Constantia%2C_Cape_Town.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Jetour_T2_2.0T_Beyond_XWD_interior.jpg/1280px-Jetour_T2_2.0T_Beyond_XWD_interior.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Jetour_T2_2.0T_Beyond_XWD_Gobi_Beige_02.jpg/1280px-Jetour_T2_2.0T_Beyond_XWD_Gobi_Beige_02.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Jetour_T2_2.0T_Beyond_XWD_Panda_White_01.jpg/1280px-Jetour_T2_2.0T_Beyond_XWD_Panda_White_01.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/New_Jetour_T2_%28Front%29_in_Constantia%2C_Cape_Town.jpg/1280px-New_Jetour_T2_%28Front%29_in_Constantia%2C_Cape_Town.jpg'],
+ caps:['Front view','Rear view','Interior — dashboard','Exterior angle','Exterior angle','Front view'],
  specs:{Year:'2025',Engine:'2.0L turbo petrol',Power:'254 hp',Transmission:'7-speed DCT automatic',Drivetrain:'XWD intelligent 4WD',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'20-inch alloy','Fuel economy':'11.9 km/L'},
  features:['Boxy off-road design','15.6-inch central display','XWD all-terrain modes','Panoramic sunroof','360-degree camera','Ventilated seats'],
  info:['Jetour T2 — the adventure SUV everyone is asking about','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'bj40',brand:'BAIC',model:'BJ40',year:2025,trim:'2.0T Flagship',body:'SUV',cond:'New',featured:false,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Beijing_BJ40_II_001.jpg/1280px-Beijing_BJ40_II_001.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Beijing_BJ40_II_012_%28cropped%29.jpg/1280px-Beijing_BJ40_II_012_%28cropped%29.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Beijing_BJ40_II_009_%28cropped%29.jpg/1280px-Beijing_BJ40_II_009_%28cropped%29.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Beijing_BJ40_II_001.jpg/1280px-Beijing_BJ40_II_001.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Beijing_BJ40_II_012_%28cropped%29.jpg/1280px-Beijing_BJ40_II_012_%28cropped%29.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Beijing_BJ40_II_009_%28cropped%29.jpg/1280px-Beijing_BJ40_II_009_%28cropped%29.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Beijing_BJ40_II_002.jpg/1280px-Beijing_BJ40_II_002.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Beijing_BJ40_II_003.jpg/1280px-Beijing_BJ40_II_003.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Beijing_BJ40_II_005.jpg/1280px-Beijing_BJ40_II_005.jpg'],
+ caps:['Exterior view','Interior view','Detail view','Exterior view','Exterior view','Exterior view'],
  specs:{Year:'2025',Engine:'2.0L turbo petrol',Power:'241 hp',Transmission:'8-speed automatic',Drivetrain:'4WD part-time',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'17-inch alloy','Fuel economy':'10.2 km/L'},
  features:['Removable roof panels','Off-road 4WD with crawl mode','Dual 12.8-inch displays','360-degree camera','Wading depth 750mm','Front & rear diff locks'],
  info:['New-generation BAIC BJ40 — built for the rough stuff','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'bj30',brand:'BAIC',model:'BJ30',year:2026,trim:'1.5T Hybrid Flagship',body:'SUV',cond:'New',featured:false,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Beijing_BJ30_II_001.jpg/1280px-Beijing_BJ30_II_001.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Beijing_BJ30_II_002.jpg/1280px-Beijing_BJ30_II_002.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Beijing_BJ30_II_003.jpg/1280px-Beijing_BJ30_II_003.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Beijing_BJ30_II_001.jpg/1280px-Beijing_BJ30_II_001.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Beijing_BJ30_II_002.jpg/1280px-Beijing_BJ30_II_002.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Beijing_BJ30_II_003.jpg/1280px-Beijing_BJ30_II_003.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Beijing_BJ30_II_004.jpg/1280px-Beijing_BJ30_II_004.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Beijing_BJ30_II_005.jpg/1280px-Beijing_BJ30_II_005.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Beijing_BJ30e_001.jpg/1280px-Beijing_BJ30e_001.jpg'],
+ caps:['Exterior view','Exterior view','Exterior view','Exterior view','Exterior view','Exterior view'],
  specs:{Year:'2026',Engine:'1.5L turbo hybrid',Power:'403 hp (combined)',Transmission:'2-speed DHT automatic',Drivetrain:'4WD',Fuel:'Hybrid petrol',Mileage:'0 km',Seats:'5',Wheels:'19-inch alloy','Fuel economy':'15.9 km/L'},
  features:['Hybrid power with serious pace','14.6-inch central display','All-terrain control system','Panoramic sunroof','360-degree camera','Level 2 driver assist'],
  info:['Brand-new 2026 BAIC BJ30 hybrid','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'mgzs',brand:'MG',model:'ZS',year:2025,trim:'1.5L Luxury',body:'SUV',cond:'New',featured:false,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_f_01012025.jpg/1280px-MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_f_01012025.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_h_01012025.jpg/1280px-MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_h_01012025.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/MG_ZS_%28crossover%2C_second_generation%29_Auto_Zuerich_2024_DSC_6684.jpg/1280px-MG_ZS_%28crossover%2C_second_generation%29_Auto_Zuerich_2024_DSC_6684.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_f_01012025.jpg/1280px-MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_f_01012025.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_h_01012025.jpg/1280px-MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_h_01012025.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/MG_ZS_%28crossover%2C_second_generation%29_Auto_Zuerich_2024_DSC_6684.jpg/1280px-MG_ZS_%28crossover%2C_second_generation%29_Auto_Zuerich_2024_DSC_6684.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Morris_Garages_MG_ZS_1.5_Luxury_Hybrid_2025.jpg/1280px-Morris_Garages_MG_ZS_1.5_Luxury_Hybrid_2025.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Morris_Garages_MG_ZS_1.5_Luxury_Hybrid_2025_%281%29.jpg/1280px-Morris_Garages_MG_ZS_1.5_Luxury_Hybrid_2025_%281%29.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Morris_Garages_MG_ZS_1.5_Luxury_Hybrid_2025_%2810%29.jpg/1280px-Morris_Garages_MG_ZS_1.5_Luxury_Hybrid_2025_%2810%29.jpg'],
+ caps:['Front view','Rear view','Side profile','Exterior angle','Exterior angle','Interior view'],
  specs:{Year:'2025',Engine:'1.5L petrol',Power:'110 hp',Transmission:'CVT automatic',Drivetrain:'Front-wheel drive',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'17-inch alloy','Fuel economy':'17.2 km/L'},
  features:['10.1-inch touchscreen','Apple CarPlay & Android Auto','Rear camera & sensors','Cruise control','Leather-style seats','Great value compact SUV'],
  info:['New-generation MG ZS — smart family value','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'sonet',brand:'Kia',model:'Sonet',year:2024,trim:'1.5L EX',body:'SUV',cond:'New',featured:false,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/2024_Kia_Sonet_Zenith_%28Colombia%29_front_view.png/1280px-2024_Kia_Sonet_Zenith_%28Colombia%29_front_view.png','https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/2024_Kia_Sonet_Zenith_%28Colombia%29_rear_view_01.png/1280px-2024_Kia_Sonet_Zenith_%28Colombia%29_rear_view_01.png','https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/2025_Kia_Sonet_1.5_EX_dashboard%2C_07-19-2024.jpg/1280px-2025_Kia_Sonet_1.5_EX_dashboard%2C_07-19-2024.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/2024_Kia_Sonet_Zenith_%28Colombia%29_front_view.png/1280px-2024_Kia_Sonet_Zenith_%28Colombia%29_front_view.png','https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/2024_Kia_Sonet_Zenith_%28Colombia%29_rear_view_01.png/1280px-2024_Kia_Sonet_Zenith_%28Colombia%29_rear_view_01.png','https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/2025_Kia_Sonet_1.5_EX_dashboard%2C_07-19-2024.jpg/1280px-2025_Kia_Sonet_1.5_EX_dashboard%2C_07-19-2024.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/2025_Kia_Sonet_1.5_EX_in_Vivid_Red%2C_front_left%2C_07-19-2024.jpg/1280px-2025_Kia_Sonet_1.5_EX_in_Vivid_Red%2C_front_left%2C_07-19-2024.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/2025_Kia_Sonet_1.5_EX_in_Vivid_Red%2C_rear_right%2C_07-19-2024.jpg/1280px-2025_Kia_Sonet_1.5_EX_in_Vivid_Red%2C_rear_right%2C_07-19-2024.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Kia_Sonet_1.5_EX_2024.jpg/1280px-Kia_Sonet_1.5_EX_2024.jpg'],
+ caps:['Front view','Rear view','Interior — dashboard','Front angle','Rear angle','Exterior view'],
  specs:{Year:'2024',Engine:'1.5L 4-cylinder petrol',Power:'113 hp',Transmission:'CVT (IVT) automatic',Drivetrain:'Front-wheel drive',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'16-inch alloy','Fuel economy':'17.5 km/L'},
  features:['Compact SUV, easy to park','Touchscreen with smartphone connectivity','Rear camera','Drive mode select','Roof rails','LED daytime running lights'],
  info:['Kia Sonet — the smart compact SUV','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
 {id:'lexuses',brand:'Lexus',model:'ES',year:2025,trim:'ES 350 Premier',body:'Sedan',cond:'New',featured:true,
- imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/2022_Lexus_ES_350_%28GSZ10%29_1X7A5794.jpg/1280px-2022_Lexus_ES_350_%28GSZ10%29_1X7A5794.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/2022_Lexus_ES_350_%28GSZ10%29_1X7A0296.jpg/1280px-2022_Lexus_ES_350_%28GSZ10%29_1X7A0296.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Lexus_ES_300h%2C_Paris_Motor_Show_2018%2C_IMG_0414.jpg/1280px-Lexus_ES_300h%2C_Paris_Motor_Show_2018%2C_IMG_0414.jpg'],
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/2022_Lexus_ES_350_%28GSZ10%29_1X7A5794.jpg/1280px-2022_Lexus_ES_350_%28GSZ10%29_1X7A5794.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/2022_Lexus_ES_350_%28GSZ10%29_1X7A0296.jpg/1280px-2022_Lexus_ES_350_%28GSZ10%29_1X7A0296.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Lexus_ES_300h%2C_Paris_Motor_Show_2018%2C_IMG_0414.jpg/1280px-Lexus_ES_300h%2C_Paris_Motor_Show_2018%2C_IMG_0414.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/2024_Lexus_ES_Sedan.jpg/1280px-2024_Lexus_ES_Sedan.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Lexus_ES_BGV-8966_right_side_on_Xinsheng_South_Road_20200809.jpg/1280px-Lexus_ES_BGV-8966_right_side_on_Xinsheng_South_Road_20200809.jpg','https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/LEXUS_ES_%28XZ10%29_TAIL_LAMP_%282%29.jpg/1280px-LEXUS_ES_%28XZ10%29_TAIL_LAMP_%282%29.jpg'],
+ caps:['Front view','Rear view','Interior — dashboard','Exterior angle','Side profile','Detail — tail lamp'],
  specs:{Year:'2025',Engine:'3.5L V6 petrol',Power:'302 hp',Transmission:'8-speed automatic',Drivetrain:'Front-wheel drive',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'18-inch alloy','Fuel economy':'13.5 km/L'},
  features:['Semi-aniline leather seats','Mark Levinson audio (trim dependent)','12.3-inch touchscreen','Lexus Safety System+','Ventilated front seats','Quiet luxury cabin'],
  info:['Lexus ES — quiet Japanese luxury','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']}
@@ -1494,6 +1594,10 @@ const SR_EXTRA={
  lexuses:{origin:'Japan',drive:'FWD',interior:'Black semi-aniline leather',colors:[['Sonic Quartz','#eceff1'],['Sonic Titanium','#aeb4ba'],['Graphite Black','#1d1f23'],['Deep Blue','#1f3a5c']]}
 };
 SR_CARS.forEach(c=>Object.assign(c,SR_EXTRA[c.id]||{origin:'',drive:'',colors:[],interior:''}));
+SR_CARS.forEach(c=>{if(!c.stock)c.stock='stock'});
+/* revision 3: full Bahrain catalog (loaded from /catalog.js) */
+if(window.SR_CATALOG){for(const c of window.SR_CATALOG){if(!SR_CARS.some(x=>x.id===c.id))SR_CARS.push(c)}}
+if(window.SR_CATALOG_BRANDS){for(const b of window.SR_CATALOG_BRANDS){if(!SR_BRANDS.includes(b))SR_BRANDS.push(b)}}
 const SR_SLIDES=[
  {car:'patrol',kick:'Now in the showroom',h:'The All-New Nissan Patrol',p:'Twin-turbo V6 flagship SUV — see it today in Arad. Call for price.'},
  {car:'camry',kick:'Zero down payment',h:'Toyota Camry 2026 Hybrid',p:'Financing up to 7 years with same-day bank approval, subject to approval.'},
@@ -1504,33 +1608,35 @@ let srIdx=0,srTimer=null,srBodyFilter='';
 function srCar(id){return SR_CARS.find(c=>c.id===id)}
 function srWaLink(c){const n=c.cond==='New'?SR_WA_NEW:SR_WA_USED;
  return n+'?text='+encodeURIComponent('Hi Majestic Cars, I am interested in the '+c.brand+' '+c.model+' '+c.year+' ('+c.trim+'). What is the price?')}
-function srCard(c){return `<article class="srCard" onclick="srOpenDetail('${c.id}')" tabindex="0">
+function srCard(c){const lg=(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img src="${esc(SR_LOGOS[c.brand])}" alt="" loading="lazy" onerror="this.remove()">`:'';return `<article class="srCard" onclick="srOpenDetail('${c.id}')" tabindex="0">
  <div class="media"><img class="main" src="${esc(c.imgs[0])}" alt="${esc(c.brand+' '+c.model)}" loading="lazy" onerror="this.style.display='none'">
- <span class="badgeAvail">Available</span>${c.cond==='New'?'<span class="badgeNew">NEW</span>':''}</div>
- <div class="body"><h3>${esc(c.brand+' '+c.model)} ${c.year}</h3>
+ ${c.stock==='request'?'<span class="badgeReq">'+B('On request','عند الطلب')+'</span>':'<span class="badgeAvail">'+B('Available','متوفرة')+'</span>'}${c.cond==='New'?'<span class="badgeNew">'+B('NEW','جديدة')+'</span>':''}</div>
+ <div class="body"><div class="cardLogoRow">${lg}<span class="cb">${esc(c.brand)}</span></div><h3>${esc(c.brand+' '+c.model)} ${c.year}</h3>
  <div class="meta"><span>${esc(c.trim)}</span>·<span>${esc(c.specs.Transmission)}</span>·<span>${esc(c.specs.Mileage)}</span></div>
- <div class="specRow"><span>⛽ ${esc(c.specs['Fuel economy']||'')}</span><span>💺 ${esc(c.specs.Seats)} seats</span><span>⚙️ ${esc(c.drive||'')}</span><span>🌍 ${esc(c.origin||'')}</span></div>
- <div style="margin-top:8px" class="callPrice">Call for Price</div>
+ <div class="specRow"><span>⛽ ${esc(c.specs['Fuel economy']||'')}</span><span>💺 ${esc(c.specs.Seats)}${B(' seats',' مقاعد')}</span><span>⚙️ ${esc(c.drive||'')}</span><span>🌍 ${esc(c.origin||'')}</span></div>
+ <div style="margin-top:8px" class="callPrice">${B('Call for Price','اتصل للسعر')}</div>
  <div class="srCardBtns"><a href="tel:+97317466663" onclick="event.stopPropagation()">☎ 17466663</a>
- <a class="wa" target="_blank" rel="noopener" href="${srWaLink(c)}" onclick="event.stopPropagation()">WhatsApp</a></div></div></article>`}
-function srRenderBrands(){$('srBrands').innerHTML=SR_BRANDS.map(b=>{const n=SR_CARS.filter(c=>c.brand===b).length;
- return `<div class="srBrand" onclick="srPickBrand('${b}')"><div class="bl">${esc(b.slice(0,2).toUpperCase())}</div><div class="bn">${esc(b)}</div><div class="bc">${n?n+' in stock':'Ask us'}</div></div>`}).join('');
- const sel=$('srFBrand');sel.innerHTML='<option value="">All brands</option>'+SR_BRANDS.map(b=>`<option>${b}</option>`).join('')}
+ <a class="wa" target="_blank" rel="noopener" href="${srWaLink(c)}" onclick="event.stopPropagation()">${B('WhatsApp','واتساب')}</a></div></div></article>`}
+function srRenderBrands(){$('srBrands').innerHTML=SR_BRANDS.map(b=>{const n=SR_CARS.filter(c=>c.brand===b).length;const lg=SR_LOGOS[b];
+ return `<div class="srBrand" onclick="srPickBrand('${b}')"><div class="bl">${lg?`<img src="${esc(lg)}" alt="${esc(b)} logo" loading="lazy" onerror="this.outerHTML='<span class=mono>${esc(b.slice(0,2).toUpperCase())}</span>'">`:`<span class="mono">${esc(b.slice(0,2).toUpperCase())}</span>`}</div><div class="bn">${esc(b)}</div><div class="bc">${n?n+B(' models',' موديل'):B('Ask us','اسألنا')}</div></div>`}).join('');
+ const sel=$('srFBrand');sel.innerHTML='<option value="">All brands</option>'+SR_BRANDS.map(b=>`<option>${b}</option>`).join('');
+ const ys=[...new Set(SR_CARS.map(c=>c.year))].sort((a,b)=>b-a);const ysel=$('srFYear');const ycur=ysel.value;
+ ysel.innerHTML='<option value="">All years</option>'+ys.map(y=>`<option>${y}</option>`).join('');ysel.value=ycur}
 function srPickBrand(b){srOpenPage('brand:'+b)}
 function srScrollTo(id){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
-function srRenderChips(){const types=['','Sedan','SUV','Pickup','Hatchback'];
- $('srBodyChips').innerHTML=types.map(t=>`<button class="chip ${srBodyFilter===t?'on':''}" onclick="srBodyFilter='${t}';srRender()">${t||'All types'}</button>`).join('')}
+function srRenderChips(){const types=['','Sedan','SUV','Pickup','Hatchback','MPV','Coupe'];
+ $('srBodyChips').innerHTML=types.map(t=>`<button class="chip ${srBodyFilter===t?'on':''}" onclick="srBodyFilter='${t}';srRender()">${t?B(t,SR_AR[t]||t):B('All types','كل الأنواع')}</button>`).join('')}
 function srRender(){srRenderChips();
  const q=($('srQ').value||'').toLowerCase(),b=$('srFBrand').value,bt=srBodyFilter||$('srFBody').value,y=$('srFYear').value,dv=$('srFDrive').value,og=$('srFOrigin').value;
  const list=SR_CARS.filter(c=>(!q||(c.brand+' '+c.model+' '+c.trim).toLowerCase().includes(q))&&(!b||c.brand===b)&&(!bt||c.body===bt)&&(!y||String(c.year)===y)&&(!dv||c.drive===dv)&&(!og||c.origin===og));
- $('srGrid').innerHTML=list.length?list.map(srCard).join(''):'<div class="emptyBox" style="grid-column:1/-1"><div class="big">🚗</div><p><b>No match in current stock</b><br><span class="muted">We sell all cars — WhatsApp us and we will source it for you.</span></p><a class="btn gold" style="text-decoration:none" href="'+SR_WA_NEW+'" target="_blank" rel="noopener">Ask on WhatsApp</a></div>';
- $('srCount').textContent=list.length+' cars';
+ $('srGrid').innerHTML=list.length?list.map(srCard).join(''):`<div class="emptyBox" style="grid-column:1/-1"><div class="big">🚗</div><p><b>${B('No match in current stock','لا توجد نتائج مطابقة')}</b><br><span class="muted">${B('We sell all cars — WhatsApp us and we will source it for you.','نبيع جميع أنواع السيارات — راسلنا واتساب وسنوفرها لك.')}</span></p><a class="btn gold" style="text-decoration:none" href="${SR_WA_NEW}" target="_blank" rel="noopener">${B('Ask on WhatsApp','اسأل عبر واتساب')}</a></div>`;
+ $('srCount').textContent=list.length+B(' cars',' سيارة');
  $('srFeat').innerHTML=SR_CARS.filter(c=>c.featured).map(srCard).join('')}
 function srReset(){$('srQ').value='';$('srFBrand').value='';$('srFBody').value='';$('srFYear').value='';$('srFDrive').value='';$('srFOrigin').value='';srBodyFilter='';srRender()}
-function srBuildSlides(){$('srSlides').innerHTML=SR_SLIDES.map((s,i)=>{const c=s.car?srCar(s.car):null;
+function srBuildSlides(){const SLD=SR_SLIDES.map((s,i)=>srLang==='ar'&&SR_SLIDES_AR[i]?{car:s.car,kick:SR_SLIDES_AR[i].kick,h:SR_SLIDES_AR[i].h,p:SR_SLIDES_AR[i].p}:s);$('srSlides').innerHTML=SLD.map((s,i)=>{const c=s.car?srCar(s.car):null;
  const img=c?`<img src="${esc(c.imgs[0])}" alt="${esc(c.brand+' '+c.model)}" onerror="this.remove()">`:'';
  return `<div class="srSlide ${i===0?'on':''}">${img}<div class="scrim2"></div><div class="cap"><div class="kick">${esc(s.kick)}</div><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>
- <div class="srBtns">${c?`<button class="btn gold" onclick="srOpenDetail('${c.id}')">View this car</button>`:''}<a class="btn lineB" style="text-decoration:none" href="${SR_WA_NEW}" target="_blank" rel="noopener">WhatsApp us</a></div></div></div>`}).join('');
+ <div class="srBtns">${c?`<button class="btn gold" onclick="srOpenDetail('${c.id}')">${B('View this car','عرض هذه السيارة')}</button>`:''}<a class="btn lineB" style="text-decoration:none" href="${SR_WA_NEW}" target="_blank" rel="noopener">${B('WhatsApp us','راسلنا واتساب')}</a></div></div></div>`}).join('');
  $('srDots').innerHTML=SR_SLIDES.map((s,i)=>`<button class="${i===0?'on':''}" onclick="srGoSlide(${i})" aria-label="Slide ${i+1}"></button>`).join('')}
 function srGoSlide(i){srIdx=(i+SR_SLIDES.length)%SR_SLIDES.length;
  document.querySelectorAll('#srSlides .srSlide').forEach((el,j)=>el.classList.toggle('on',j===srIdx));
@@ -1538,40 +1644,40 @@ function srGoSlide(i){srIdx=(i+SR_SLIDES.length)%SR_SLIDES.length;
  clearInterval(srTimer);srTimer=setInterval(()=>srSlideMove(1),6000)}
 function srSlideMove(d){srGoSlide(srIdx+d)}
 let srDetailCar=null,srGalIdx=0;
-function srGalCap(i,c){return i===c.imgs.length-1?'Interior view':'Exterior view'}
+function srGalCap(i,c){if(c.caps&&c.caps[i])return srLang==='ar'?(SR_CAP_AR[c.caps[i]]||c.caps[i]):c.caps[i];return B(i===c.imgs.length-1?'Interior view':'Exterior view',i===c.imgs.length-1?'الداخلية':'الخارجية')}
 function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=0;
- const chips=[c.specs['Fuel economy']+' fuel economy',c.specs.Seats+' seats',c.specs.Wheels,c.specs.Transmission,c.specs.Drivetrain,'Cruise control: Available','Smart entry: Available','Daytime running lights: LED','Year: '+c.year];
- const specRows=Object.entries(c.specs).map(([k,v])=>`<span>${esc(k)}</span><b>${esc(v)}</b>`).join('');
+ const chips=[B(c.specs['Fuel economy']+' fuel economy','استهلاك الوقود '+c.specs['Fuel economy']),B(c.specs.Seats+' seats',c.specs.Seats+' مقاعد'),c.specs.Wheels,c.specs.Transmission,c.specs.Drivetrain,B('Cruise control: Available','مثبت السرعة: متوفر'),B('Smart entry: Available','الدخول الذكي: متوفر'),B('Daytime running lights: LED','إضاءة نهارية: LED'),B('Year: '+c.year,'السنة: '+c.year)].filter(x=>x&&x.indexOf('undefined')!==0);
+ const specRows=Object.entries(c.specs).map(([k,v])=>`<span>${esc(srLang==='ar'?(SR_SPEC_AR[k]||k):k)}</span><b>${esc(v)}</b>`).join('');
  const others=SR_CARS.filter(x=>x.brand===c.brand&&x.id!==c.id);
  const similar=SR_CARS.filter(x=>x.body===c.body&&x.brand!==c.brand).slice(0,3);
  $('srDetailBody').innerHTML=`<div class="gallery"><img class="gMain" id="srGMain" src="${esc(c.imgs[0])}" alt="${esc(c.brand+' '+c.model)}"></div>
  <div class="srGalCap" id="srGalCap">${srGalCap(0,c)}</div>
- <div class="srGalThumbs">${c.imgs.map((im,i)=>`<img src="${esc(im)}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="">`).join('')}</div>
- <div class="detailBody"><div class="srCrumb"><a onclick="srCloseDetail()">Home</a> › <a onclick="srCloseDetail();srOpenPage('brand:${esc(c.brand)}')">${esc(c.brand)}</a> › ${esc(c.model)} ${c.year}</div>
- <h1>${esc(c.brand.toUpperCase()+' '+c.model.toUpperCase())} ${esc(c.trim)} ${c.year} <span class="pill ok">Available</span></h1>
+ <div class="srGalThumbs">${c.imgs.map((im,i)=>`<img src="${esc(im)}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="" loading="lazy">`).join('')}</div>
+ <div class="detailBody"><div class="srCrumb"><a onclick="srCloseDetail()">${B('Home','الرئيسية')}</a> › <a onclick="srCloseDetail();srOpenPage('brand:${esc(c.brand)}')">${esc(c.brand)}</a> › ${esc(c.model)} ${c.year}</div>
+ <h1>${(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img class="detailLogo" src="${esc(SR_LOGOS[c.brand])}" alt="" onerror="this.remove()">`:''}${esc(c.brand.toUpperCase()+' '+c.model.toUpperCase())} ${esc(c.trim)} ${c.year} ${c.stock==='request'?'<span class="pill req">'+B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك')+'</span>':'<span class="pill ok">'+B('Available','متوفرة')+'</span>'}</h1>
  <div class="metaRow">${chips.map(x=>`<span class="pill accent">${esc(x)}</span>`).join('')}</div>
- <div class="srPriceCard"><div><div class="priceLabel">Price</div><div class="cp">Call for Price</div>
- <div class="muted">Showroom 17466663 · Financing from zero down payment</div></div>
- <div class="srBtns"><a class="btn" style="text-decoration:none" href="tel:+97317466663">☎ Call</a>
- <a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="${srWaLink(c)}">WhatsApp</a></div></div>
- <h3>Information about this ${esc(c.model)}</h3><ul class="srInfoList">${c.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
- <h3 style="margin-top:22px">Details of the car</h3><ul class="srFeatList">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
- ${c.colors&&c.colors.length?`<h3 style="margin-top:22px">Colours</h3><div class="muted" style="font-size:13px">Choose car colour — interior: ${esc(c.interior||'')}</div>
+ <div class="srPriceCard"><div><div class="priceLabel">${B('Price','السعر')}</div><div class="cp">${B('Call for Price','اتصل للسعر')}</div>
+ <div class="muted">${B('Showroom 17466663 · Financing from zero down payment','المعرض 17466663 · تمويل بدون دفعة أولى')}</div></div>
+ <div class="srBtns"><a class="btn" style="text-decoration:none" href="tel:+97317466663">${B('☎ Call','☎ اتصال')}</a>
+ <a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="${srWaLink(c)}">${B('WhatsApp','واتساب')}</a></div></div>
+ <h3>${B('Information about this ','معلومات عن ')}${esc(c.model)}</h3><ul class="srInfoList">${c.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h3 style="margin-top:22px">${B('Details of the car','تفاصيل السيارة')}</h3><ul class="srFeatList">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ ${c.colors&&c.colors.length?`<h3 style="margin-top:22px">${B('Colours','الألوان')}</h3><div class="muted" style="font-size:13px">${B('Choose car colour — interior: ','اختر لون السيارة — الداخلية: ')}${esc(c.interior||'')}</div>
  <div class="srColors">${c.colors.map((col,i)=>`<button class="srSwatch ${i===0?'on':''}" style="background:${col[1]}" title="${esc(col[0])}" onclick="srPickColor(this,'${esc(col[0])}')"></button>`).join('')}</div>
  <div class="muted" id="srColorName" style="font-size:13.5px;font-weight:700;color:var(--navy)">${esc(c.colors[0][0])}</div>`:''}
- <div class="srVideoBox"><div style="font-size:30px">🎥</div><div style="flex:1;min-width:200px"><b>Watch a walkaround of this car</b><div style="color:#c8d4e2;font-size:13.5px">Ask us on WhatsApp and we'll send you a real video of this exact car at the showroom.</div></div>
- <a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="${srWaLink(c)}">Request video</a></div>
- <div class="srTabs"><button class="on" id="srTabSpecB" onclick="srTab('spec')">Specifications</button><button id="srTabFeatB" onclick="srTab('feat')">Features</button></div>
+ <div class="srVideoBox"><div style="font-size:30px">🎥</div><div style="flex:1;min-width:200px"><b>${B('Watch a walkaround of this car','شاهد جولة حول هذه السيارة')}</b><div style="color:#c8d4e2;font-size:13.5px">${B('Ask us on WhatsApp and we\'ll send you a real video of this exact car at the showroom.','اطلب منا عبر واتساب وسنرسل لك فيديو حقيقياً لهذه السيارة في المعرض.')}</div></div>
+ <a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="${srWaLink(c)}">${B('Request video','اطلب فيديو')}</a></div>
+ <div class="srTabs"><button class="on" id="srTabSpecB" onclick="srTab('spec')">${B('Specifications','المواصفات')}</button><button id="srTabFeatB" onclick="srTab('feat')">${B('Features','المميزات')}</button></div>
  <div id="srTabSpec"><div class="spec">${specRows}</div></div>
  <div id="srTabFeat" class="hidden"><ul class="srFeatList">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
- <h3 style="margin-top:22px">Questions</h3><div class="srFaq">
- <details><summary>Can I finance this car?</summary><p class="muted">New cars: yes — zero down payment with installments up to 7 years, subject to bank approval. WhatsApp 66991113 and we will check your eligibility.</p></details>
- <details><summary>Can I trade in my current car?</summary><p class="muted">Yes — bring it to the Arad showroom for a same-day valuation toward this car.</p></details>
- <details><summary>Why is there no price listed?</summary><p class="muted">Prices change with specs and offers — call 17466663 or WhatsApp us for today's best price.</p></details>
- <details><summary>Is this car available now?</summary><p class="muted">It is listed as available — call 17466663 to confirm and book your viewing before you come.</p></details></div>
- ${others.length?`<h3 style="margin-top:24px">More from ${esc(c.brand)}</h3><div class="srGrid">${others.map(srCard).join('')}</div>`:''}
- ${similar.length?`<h3 style="margin-top:24px">Similar cars</h3><div class="srGrid">${similar.map(srCard).join('')}</div>`:''}
- <div class="srSeeAlso"><span>See also:</span><a onclick="srCloseDetail();srOpenPage('brand:${esc(c.brand)}')">All ${esc(c.brand)} cars</a><a onclick="srCloseDetail();srScrollTo('srCalcSec')">Finance calculator</a><a onclick="srCloseDetail();srOpenPage('offers')">Current offers</a><a onclick="srCloseDetail();srScrollTo('srVisit')">Visit the showroom</a></div>
+ <h3 style="margin-top:22px">${B('Questions','أسئلة شائعة')}</h3><div class="srFaq">
+ <details><summary>${B('Can I finance this car?','هل أقدر أموّل هذه السيارة؟')}</summary><p class="muted">${B('New cars: yes — zero down payment with installments up to 7 years, subject to bank approval. WhatsApp 66991113 and we will check your eligibility.','السيارات الجديدة: نعم — بدون دفعة أولى وبأقساط حتى 7 سنوات، حسب موافقة البنك. راسلنا واتساب 66991113 وسنفحص أهليتك.')}</p></details>
+ <details><summary>${B('Can I trade in my current car?','هل أقدر أستبدل سيارتي الحالية؟')}</summary><p class="muted">${B('Yes — bring it to the Arad showroom for a same-day valuation toward this car.','نعم — أحضرها إلى معرض عراد لتقييم في نفس اليوم يُحتسب ضمن هذه السيارة.')}</p></details>
+ <details><summary>${B('Why is there no price listed?','لماذا لا يوجد سعر معروض؟')}</summary><p class="muted">${B('Prices change with specs and offers — call 17466663 or WhatsApp us for today\'s best price.','الأسعار تتغير حسب المواصفات والعروض — اتصل 17466663 أو راسلنا واتساب لأفضل سعر اليوم.')}</p></details>
+ <details><summary>${B('Is this car available now?','هل هذه السيارة متوفرة الآن؟')}</summary><p class="muted">${c.stock==='request'?B('This model is available on request — we sell all cars and can source it for you, new with financing or quality used for cash. WhatsApp us and we will confirm availability and the best price.','هذا الموديل متوفر عند الطلب — نبيع جميع أنواع السيارات ونقدر نوفرها لك، جديدة بالتمويل أو مستعملة مضمونة بالكاش. راسلنا واتساب وسنؤكد التوفر وأفضل سعر.'):B('It is listed as available — call 17466663 to confirm and book your viewing before you come.','السيارة معروضة كمتوفرة — اتصل 17466663 للتأكيد وحجز مشاهدتك قبل الحضور.')}</p></details></div>
+ ${others.length?`<h3 style="margin-top:24px">${B('More from ','المزيد من ')}${esc(c.brand)}</h3><div class="srGrid">${others.map(srCard).join('')}</div>`:''}
+ ${similar.length?`<h3 style="margin-top:24px">${B('Similar cars','سيارات مشابهة')}</h3><div class="srGrid">${similar.map(srCard).join('')}</div>`:''}
+ <div class="srSeeAlso"><span>${B('See also:','انظر أيضاً:')}</span><a onclick="srCloseDetail();srOpenPage('brand:${esc(c.brand)}')">${B('All '+esc(c.brand)+' cars','كل سيارات '+esc(c.brand))}</a><a onclick="srCloseDetail();srScrollTo('srCalcSec')">${B('Finance calculator','حاسبة التمويل')}</a><a onclick="srCloseDetail();srOpenPage('offers')">${B('Current offers','العروض الحالية')}</a><a onclick="srCloseDetail();srScrollTo('srVisit')">${B('Visit the showroom','زر المعرض')}</a></div>
  </div>`;
  $('srDetail').classList.add('on');$('srDetail').setAttribute('aria-hidden','false');
  $('srDetailScroll').scrollTop=0;document.body.style.overflow='hidden'}
@@ -1595,34 +1701,43 @@ function srDrawerGo(t){srDrawer(false);
 /* ---------- showroom sub-pages ---------- */
 const SR_BRAND_MODELS={Hyundai:['Elantra','Sonata','Tucson','Santa Fe','Creta','Accent'],Bestune:['T77','B70','T99','B70S'],Changan:['CS95','CS75 Plus','UNI-K','Alsvin','Eado'],Honda:['Accord','Civic','CR-V','Pilot','City'],Mitsubishi:['Pajero','Outlander','ASX','Xpander','L200'],GWM:['Haval H6','Haval Jolion','Tank 300','Tank 500','Poer'],Suzuki:['Swift','Baleno','Jimny','Grand Vitara','Fronx'],Ford:['Territory','Everest','Explorer','F-150','Mustang'],Chevrolet:['Captiva','Groove','Tahoe','Silverado','Corvette'],Toyota:['Yaris','RAV4','Fortuner','Land Cruiser','Hilux'],Nissan:['Altima','Pathfinder','Kicks','Magnite'],Kia:['Cerato','Sportage','Sorento','Picanto','K5'],MG:['MG 5','RX5','HS','MG One'],Lexus:['RX','LX','IS','NX'],Haval:['H6','Jolion','Dargo'],Jetour:['Dashing','X70 Plus','X90 Plus'],BAIC:['X55','U5 Plus','BJ60']};
 const SR_LOGOS={'Toyota':'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota%20logo.svg?width=240','Nissan':'https://commons.wikimedia.org/wiki/Special:FilePath/Nissan%20logo.svg?width=240','Hyundai':'https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai%20logo.svg?width=240','Kia':'https://commons.wikimedia.org/wiki/Special:FilePath/KIA%20logo3.svg?width=240','MG':'https://commons.wikimedia.org/wiki/Special:FilePath/MG%20Motor%202021%20logo.svg?width=240','Lexus':'https://commons.wikimedia.org/wiki/Special:FilePath/Lexus%20logo.jpg?width=240','Haval':'https://commons.wikimedia.org/wiki/Special:FilePath/Haval%202023%20logo.svg?width=240','Jetour':'https://commons.wikimedia.org/wiki/Special:FilePath/Jetour%20logo.svg?width=240','BAIC':'https://commons.wikimedia.org/wiki/Special:FilePath/BAIC%20logo%20(2024).png?width=240','Bestune':'https://en.wikipedia.org/wiki/Special:FilePath/Bestune%20logo.png?width=240','Changan':'https://en.wikipedia.org/wiki/Special:FilePath/Changan%20Automobile%20Logo.svg?width=240','Honda':'https://commons.wikimedia.org/wiki/Special:FilePath/Honda%20logo.svg?width=240','Mitsubishi':'https://commons.wikimedia.org/wiki/Special:FilePath/Mitsubishi%20motors%20new%20logo.svg?width=240','GWM':'https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Wall%20Motor%202025%20logo.png?width=240','Suzuki':'https://commons.wikimedia.org/wiki/Special:FilePath/Suzuki%20logo%202025.svg?width=240','Ford':'https://commons.wikimedia.org/wiki/Special:FilePath/Ford%20logo%20flat.svg?width=240','Chevrolet':'https://en.wikipedia.org/wiki/Special:FilePath/Chevrolet%20(logo).svg?width=240'};
-function srPageShow(title,html){$('srPageTitle').textContent=title;$('srPageBody').innerHTML=`<div class="srPageIn">${html}</div>`;
+function srPageShow(title,html){if(srLang==='ar'){const TM={'Brands':'العلامات التجارية','Offers':'العروض','Blog':'المدونة','Know Us':'تعرف علينا'};if(TM[title])title=TM[title];else if(/ cars$/.test(title))title='سيارات '+title.slice(0,-5)}$('srPageTitle').textContent=title;$('srPageBody').innerHTML=`<div class="srPageIn">${html}</div>`;
  $('srPage').classList.add('on');$('srPage').setAttribute('aria-hidden','false');$('srPageBody').scrollTop=0;document.body.style.overflow='hidden'}
 function srClosePage(){const p=$('srPage');if(!p.classList.contains('on'))return;p.classList.remove('on');p.setAttribute('aria-hidden','true');
  if(!$('srDetail').classList.contains('on'))document.body.style.overflow=''}
-function srOpenPage(name){if(name.indexOf('brand:')===0){srBrandPage(name.slice(6));return}
+function srOpenPage(name){srCurPage=name;if(name.indexOf('brand:')===0){srBrandPage(name.slice(6));return}
  if(name==='brands')srBrandsPage();else if(name==='offers'||name==='discounts'||name==='cashback')srOffersPage(name);
  else if(name==='blog')srBlogPage();else if(name==='about')srAboutPage();
  else if(name.indexOf('article:')===0)srArticlePage(name.slice(8))}
 function srBrandsPage(){const cards=SR_BRANDS.map(b=>{const n=SR_CARS.filter(c=>c.brand===b).length;const lg=SR_LOGOS[b];
-  return `<div class="srLogoCard" onclick="srOpenPage('brand:${b}')"><div class="lg">${lg?`<img src="${lg}" alt="${esc(b)} logo" loading="lazy" onerror="this.parentNode.innerHTML='<div class=word>${esc(b)}</div>'">`:`<div class="word">${esc(b)}</div>`}</div><div class="bn">${esc(b)}</div><div class="bc">${n?n+' in stock now':'We can source it'}</div></div>`}).join('');
- srPageShow('Brands',`<div class="crumb"><a onclick="srClosePage()">Home</a> › Brands</div>
- <div class="srBanner"><h1>All car brands under one roof</h1><p>We sell all cars — every major brand, new with financing and quality used for cash. Pick a brand to see what's in stock, and ask about our offers.</p></div>
+  return `<div class="srLogoCard" onclick="srOpenPage('brand:${b}')"><div class="lg">${lg?`<img src="${lg}" alt="${esc(b)} logo" loading="lazy" onerror="this.parentNode.innerHTML='<div class=word>${esc(b)}</div>'">`:`<div class="word">${esc(b)}</div>`}</div><div class="bn">${esc(b)}</div><div class="bc">${n?n+B(' models listed',' موديل'):B('We can source it','نقدر نوفرها')}</div></div>`}).join('');
+ srPageShow('Brands',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Brands','العلامات التجارية')}</div>
+ <div class="srBanner"><h1>${B('All car brands under one roof','كل علامات السيارات تحت سقف واحد')}</h1><p>${B('We sell all cars — every major brand, new with financing and quality used for cash. Pick a brand to see what\'s in stock, and ask about our offers.','نبيع جميع أنواع السيارات — كل العلامات الكبرى، جديدة بالتمويل ومستعملة مضمونة بالكاش. اختر علامة لتشاهد موديلاتها، واسأل عن عروضنا.')}</p></div>
  <div class="srLogoGrid">${cards}</div>
- <div class="srSeeAlso"><span>See also:</span><a onclick="srClosePage();srScrollTo('srAll')">All cars</a><a onclick="srClosePage();srScrollTo('srCalcSec')">Finance calculator</a><a onclick="srOpenPage('offers')">Current offers</a></div>`)}
+ <div class="srSeeAlso"><span>${B('See also:','انظر أيضاً:')}</span><a onclick="srClosePage();srScrollTo('srAll')">${B('All cars','كل السيارات')}</a><a onclick="srClosePage();srScrollTo('srCalcSec')">${B('Finance calculator','حاسبة التمويل')}</a><a onclick="srOpenPage('offers')">${B('Current offers','العروض الحالية')}</a></div>`)}
 function srBrandPage(b){const cars=SR_CARS.filter(c=>c.brand===b);
  const years=[...new Set(cars.map(c=>c.year))].sort().join(' & ');
  const inStock=[...new Set(cars.map(c=>c.model))];
  const models=[...new Set([...inStock,...(SR_BRAND_MODELS[b]||[])])];
- const intro=cars.length?`Majestic Cars lists ${cars.length} ${esc(b)} car${cars.length>1?'s':''} (${esc(years)} models) at the Arad showroom. Each car page shows the full specifications, features and colours — call for today's price, compare cars side by side, or visit us in Arad.`
-  :`We sell all cars — and that includes the full ${esc(b)} range. The models below can be sourced for you, new with financing or used for cash. Ask us about availability and offers.`;
- srPageShow(b+' cars',`<div class="crumb"><a onclick="srClosePage()">Home</a> › <a onclick="srOpenPage('brands')">Brands</a> › ${esc(b)}</div>
- <div class="srBanner"><h1>New ${esc(b)} cars at Majestic Cars</h1><p>${intro}</p></div>
- ${cars.length?`<div class="srGrid">${cars.map(srCard).join('')}</div>`:`<div class="srVideoBox"><div style="font-size:28px">🚗</div><div style="flex:1;min-width:200px"><b>Looking for a ${esc(b)}?</b><div style="color:#c8d4e2;font-size:13.5px">Tell us the model and year — we'll source it and confirm availability and price.</div></div><a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/97366991113?text=${encodeURIComponent('Hi Majestic Cars, I am looking for a '+b)}">Ask on WhatsApp</a></div>`}
- <h3 style="margin-top:24px">${esc(b)} models at Majestic</h3>
- <ul class="srInfoList">${models.map(m=>`<li>${esc(b)} ${esc(m)}${inStock.includes(m)?' — in stock now':''}</li>`).join('')}</ul>
- <div class="srSeeAlso"><span>See also:</span><a onclick="srOpenPage('offers')">Current offers</a><a onclick="srClosePage();srScrollTo('srCalcSec')">Finance calculator</a><a onclick="srClosePage();srScrollTo('srVisit')">Visit the showroom</a></div>`)}
-function srOfferCards(list){return `<div class="srSvc" style="margin-top:0">${list.map(o=>`<div class="srOfferCard"><span class="tag">${esc(o.tag)}</span><h3>${esc(o.h)}</h3><p class="muted">${esc(o.p)}</p><div class="srBtns"><a class="btn" style="text-decoration:none" href="tel:+97317466663">☎ 17466663</a><a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/97366991113?text=${encodeURIComponent('Hi Majestic Cars, I want details about: '+o.h)}">Ask on WhatsApp</a></div></div>`).join('')}</div>`}
-function srOffersPage(anchor){const offers=[{tag:'FINANCING OFFER',h:'Zero down payment financing',p:'Own a new car with no down payment and installments up to 7 years, with same-day bank approval — subject to bank approval and eligibility.'},
+ const intro=cars.length?B(`Majestic Cars lists ${cars.length} ${esc(b)} model${cars.length>1?'s':''} (${esc(years)}). Cars in stock are marked Available; anything else is on request — we sell all cars and can source it for you. Each car page shows photos, full specifications, features and colours — call for today's price or visit us in Arad.`,`تعرض الفخامة للسيارات ${cars.length} من موديلات ${esc(b)} (${esc(years)}). السيارات المتوفرة موسومة «متوفرة»؛ وغيرها عند الطلب — نبيع جميع أنواع السيارات ونقدر نوفرها لك. كل صفحة سيارة تعرض الصور والمواصفات الكاملة والمميزات والألوان — اتصل لسعر اليوم أو زرنا في عراد.`)
+  :B(`We sell all cars — and that includes the full ${esc(b)} range. The models below can be sourced for you, new with financing or used for cash. Ask us about availability and offers.`,`نبيع جميع أنواع السيارات — وهذا يشمل مجموعة ${esc(b)} الكاملة. الموديلات التالية يمكن توفيرها لك، جديدة بالتمويل أو مستعملة بالكاش. اسألنا عن التوفر والعروض.`);
+ srPageShow(b+' cars',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › <a onclick="srOpenPage('brands')">${B('Brands','العلامات التجارية')}</a> › ${esc(b)}</div>
+ <div class="srBanner"><h1>${B('New '+esc(b)+' cars at Majestic Cars','سيارات '+esc(b)+' الجديدة في الفخامة للسيارات')}</h1><p>${intro}</p></div>
+ ${cars.length?`<div class="srGrid">${cars.map(srCard).join('')}</div>`:`<div class="srVideoBox"><div style="font-size:28px">🚗</div><div style="flex:1;min-width:200px"><b>${B('Looking for a '+esc(b)+'?','تبحث عن '+esc(b)+'؟')}</b><div style="color:#c8d4e2;font-size:13.5px">${B('Tell us the model and year — we\'ll source it and confirm availability and price.','أخبرنا بالموديل والسنة — سنوفرها لك ونؤكد التوفر والسعر.')}</div></div><a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/97366991113?text=${encodeURIComponent('Hi Majestic Cars, I am looking for a '+b)}">${B('Ask on WhatsApp','اسأل عبر واتساب')}</a></div>`}
+ <h3 style="margin-top:24px">${B(esc(b)+' models at Majestic','موديلات '+esc(b)+' في الفخامة')}</h3>
+ <ul class="srInfoList">${models.map(m=>`<li>${esc(b)} ${esc(m)}${inStock.includes(m)?B(' — in stock now',' — متوفرة الآن'):''}</li>`).join('')}</ul>
+ <div class="srSeeAlso"><span>${B('See also:','انظر أيضاً:')}</span><a onclick="srOpenPage('offers')">${B('Current offers','العروض الحالية')}</a><a onclick="srClosePage();srScrollTo('srCalcSec')">${B('Finance calculator','حاسبة التمويل')}</a><a onclick="srClosePage();srScrollTo('srVisit')">${B('Visit the showroom','زر المعرض')}</a></div>`)}
+function srOfferCards(list){return `<div class="srSvc" style="margin-top:0">${list.map(o=>`<div class="srOfferCard"><span class="tag">${esc(o.tag)}</span><h3>${esc(o.h)}</h3><p class="muted">${esc(o.p)}</p><div class="srBtns"><a class="btn" style="text-decoration:none" href="tel:+97317466663">☎ 17466663</a><a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/97366991113?text=${encodeURIComponent('Hi Majestic Cars, I want details about: '+o.h)}">${B('Ask on WhatsApp','اسأل عبر واتساب')}</a></div></div>`).join('')}</div>`}
+function srOffersPage(anchor){if(srLang==='ar'){const offers=[{tag:'عرض تمويل',h:'تمويل بدون دفعة أولى',p:'امتلك سيارة جديدة بدون دفعة أولى وبأقساط حتى 7 سنوات، مع موافقة بنكية في نفس اليوم — حسب موافقة البنك والأهلية.'},{tag:'عرض تمويل',h:'موافقة بنكية في نفس اليوم',p:'أرسل بياناتك في الصباح، وفي أغلب الحالات المؤهلة يصلك قرار البنك في نفس اليوم.'},{tag:'عرض استبدال',h:'تقييم استبدال مجاني',p:'أحضر سيارتك الحالية إلى عراد — نقيمها فوراً ونحتسب قيمتها ضمن أي سيارة في المعرض.'}];
+ const discounts=[{tag:'تخفيضات',h:'تخفيضات على سيارات جديدة مختارة',p:'موديلات مختارة عليها تخفيضات من المعرض تتغير حسب المخزون والموسم. اتصل أو راسلنا واتساب لمعرفة التخفيض على السيارة التي تريدها — لا أسعار معروضة على الموقع.'},{tag:'تخفيضات',h:'تخفيضات الدفع الكاش',p:'تدفع كاش؟ اسأل عن تخفيض الكاش المتاح على السيارة التي تختارها عندما تتصل 17466663.'}];
+ const cashback=[{tag:'عروض كاش باك',h:'كاش باك عبر شركاء التمويل',p:'بعض حملات البنوك وشركات التمويل تشمل كاش باك على تمويل السيارات الجديدة. التوفر يتغير حسب الحملة — اسألنا عما هو متاح الآن وما إذا كان شراؤك مؤهلاً.'},{tag:'عروض كاش باك',h:'حملات كاش باك موسمية',p:'خلال الحملات الموسمية قد ينطبق كاش باك إضافي على علامات مختارة. راسلنا واتساب وسنفحص الحملات الحالية لسيارتك.'}];
+ srPageShow('Offers',`<div class="crumb"><a onclick="srClosePage()">الرئيسية</a> › العروض</div>
+ <div class="srBanner"><h1>العروض والتخفيضات والكاش باك</h1><p>عروض حقيقية وإجابات واضحة. لا أسعار على الموقع — اتصل 17466663 أو راسلنا واتساب وسنعطيك عرض اليوم على السيارة والفئة التي تريدها بالضبط.</p></div>
+ <h2 id="pgOffers" style="margin:6px 0 12px">العروض الحالية</h2>${srOfferCards(offers)}
+ <h2 id="pgDiscounts" style="margin:24px 0 12px">التخفيضات</h2>${srOfferCards(discounts)}
+ <h2 id="pgCashback" style="margin:24px 0 12px">عروض الكاش باك</h2>${srOfferCards(cashback)}`);
+ if(anchor==='discounts'||anchor==='cashback'){setTimeout(()=>{const el=$(anchor==='discounts'?'pgDiscounts':'pgCashback');if(el)el.scrollIntoView()},60)}return}
+ const offers=[{tag:'FINANCING OFFER',h:'Zero down payment financing',p:'Own a new car with no down payment and installments up to 7 years, with same-day bank approval — subject to bank approval and eligibility.'},
  {tag:'FINANCING OFFER',h:'Same-day bank approval',p:'Send your details in the morning and, in most eligible cases, the bank decision comes back the same day.'},
  {tag:'TRADE-IN OFFER',h:'Free trade-in valuation',p:'Bring your current car to Arad — we value it on the spot and put it toward any car in the showroom.'}];
  const discounts=[{tag:'DISCOUNTS',h:'Discounts on selected new cars',p:'Selected models carry showroom discounts that change with stock and season. Call or WhatsApp us for the discount on the car you want — no prices are listed online.'},
@@ -1660,16 +1775,26 @@ const SR_POSTS=[
   body:['Drive the roads you actually use: a highway stretch for noise and stability, a tight car park for visibility and turning, and a rough surface for suspension comfort.',
   'Test the tech as well as the drive: connect your phone, try the camera and sensors, adjust the seat and mirrors, and check the back seat and boot with your real passengers and bags in mind.',
   'At Majestic Cars you can compare several models back to back at the Arad showroom — that is the fastest way to feel which car fits you. Call 17466663 to book your visit.']}];
-function srBlogPage(){srPageShow('Blog',`<div class="crumb"><a onclick="srClosePage()">Home</a> › Blog</div>
- <div class="srBanner"><h1>Majestic Cars blog</h1><p>Straightforward guides on buying, financing and looking after your car in Bahrain — written by our showroom team.</p></div>
+function srBlogPage(){srPageShow('Blog',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Blog','المدونة')}</div>
+ <div class="srBanner"><h1>${B('Majestic Cars blog','مدونة الفخامة للسيارات')}</h1><p>${B('Straightforward guides on buying, financing and looking after your car in Bahrain — written by our showroom team.','أدلة واضحة حول شراء سيارتك وتمويلها والعناية بها في البحرين — من فريق معرضنا.')}</p></div>
  <div class="srBlogGrid">${SR_POSTS.map(p=>`<article class="srBlogCard" onclick="srOpenPage('article:${p.id}')"><div class="thumb" style="background:${p.bg}">${p.icon}</div><div class="body"><h3>${esc(p.h)}</h3><p class="muted" style="margin:0">${esc(p.x)}</p></div></article>`).join('')}</div>`)}
 function srArticlePage(id){const p=SR_POSTS.find(x=>x.id===id);if(!p)return;
- srPageShow('Blog',`<div class="crumb"><a onclick="srClosePage()">Home</a> › <a onclick="srOpenPage('blog')">Blog</a> › Article</div>
+ srPageShow('Blog',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › <a onclick="srOpenPage('blog')">${B('Blog','المدونة')}</a> › ${B('Article','مقال')}</div>
  <div class="thumb" style="height:150px;border-radius:16px;display:grid;place-items:center;font-size:52px;color:#fff;background:${p.bg};margin-bottom:16px">${p.icon}</div>
  <h1 style="font-size:26px;margin:0 0 12px">${esc(p.h)}</h1>
  <div class="srArticle">${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
- <div class="srSeeAlso"><span>See also:</span><a onclick="srClosePage();srScrollTo('srAll')">Browse cars</a><a onclick="srClosePage();srScrollTo('srCalcSec')">Finance calculator</a><a onclick="srOpenPage('blog')">More articles</a></div>`)}
-function srAboutPage(){srPageShow('Know Us',`<div class="crumb"><a onclick="srClosePage()">Home</a> › Know Us</div>
+ <div class="srSeeAlso"><span>${B('See also:','انظر أيضاً:')}</span><a onclick="srClosePage();srScrollTo('srAll')">${B('Browse cars','تصفح السيارات')}</a><a onclick="srClosePage();srScrollTo('srCalcSec')">${B('Finance calculator','حاسبة التمويل')}</a><a onclick="srOpenPage('blog')">${B('More articles','مقالات أكثر')}</a></div>`)}
+function srAboutPage(){if(srLang==='ar'){srPageShow('Know Us',`<div class="crumb"><a onclick="srClosePage()">الرئيسية</a> › تعرف علينا</div>
+ <div class="srBanner"><h1>تعرف على الفخامة للسيارات</h1><p>مركز الفخامة للسيارات، عراد. معرض واحد لكل العلامات، نصيحة صادقة، وتمويل يُرتَّب حولك.</p></div>
+ <div class="srArticle"><p>الفخامة للسيارات معرض سيارات في عراد، البحرين، يبيع جميع أنواع السيارات — سيارات جديدة بالتمويل، وسيارات مستعملة مضمونة بالكاش. مهما كانت العلامة التي تبحث عنها، من تويوتا ونيسان إلى لكزس وهافال وجيتور وبايك، سيساعدك فريقنا في العثور عليها وتجهيزها وتسعيرها بصدق عندما تتصل.</p>
+ <p>يُرتَّب التمويل عبر بنوك وشركات التمويل في البحرين — بما فيه خيارات بدون دفعة أولى وأقساط حتى 7 سنوات على السيارات الجديدة، حسب موافقة البنك. كما نقيم سيارتك الحالية ونشتريها، وندير مزادات مباشرة للسيارات ولوحات الأرقام البحرينية في وضع المزاد.</p></div>
+ <div class="srPartners"><span>🚗 كل العلامات تحت سقف واحد</span><span>🏦 بدون دفعة أولى*</span><span>🔄 الاستبدال ونشتري سيارتك</span><span>🔨 مزادات مباشرة للسيارات واللوحات</span></div>
+ <p class="muted" style="font-size:12.5px">*حسب موافقة البنك.</p>
+ <h3 style="margin-top:20px">زرنا</h3>
+ <p>مركز الفخامة للسيارات، مبنى 1518، طريق 4338، عراد، البحرين<br><span class="muted">السبت – الخميس 8:30 صباحاً – 8:30 مساءً · الجمعة 4:30 – 8:00 مساءً</span></p>
+ <div class="srBtns"><a class="btn" style="text-decoration:none" href="tel:+97317466663">☎ 17466663</a><a class="btn waB" style="text-decoration:none" href="https://wa.me/97366991113" target="_blank" rel="noopener">واتساب</a><a class="btn gold" style="text-decoration:none" onclick="srClosePage();setMode('auction')">زر المزاد</a></div>
+ <div class="srSeeAlso"><span>انظر أيضاً:</span><a onclick="srOpenPage('brands')">العلامات التجارية</a><a onclick="srOpenPage('offers')">العروض</a><a onclick="srOpenPage('blog')">المدونة</a><a onclick="srClosePage();srScrollTo('srVisit')">اتصل بنا</a></div>`);return}
+ srPageShow('Know Us',`<div class="crumb"><a onclick="srClosePage()">Home</a> › Know Us</div>
  <div class="srBanner"><h1>Know Majestic Cars</h1><p>الفخامة للسيارات — Majestic Car Centre, Arad. One showroom for every brand, honest advice, and financing arranged around you.</p></div>
  <div class="srArticle"><p>Majestic Cars is a car showroom in Arad, Bahrain, selling all types of cars — brand-new cars with financing, and quality used cars for cash. Whatever brand you are looking for, from Toyota and Nissan to Lexus, Haval, Jetour and BAIC, our team will find it, spec it and price it honestly when you call.</p>
  <p>Financing is arranged through Bahrain's banks and finance companies — including zero down payment options and installments up to 7 years on new cars, subject to bank approval. We also value and buy your current car, and run live auctions for cars and Bahrain number plates in Auction mode.</p></div>
@@ -1683,7 +1808,7 @@ function srAboutPage(){srPageShow('Know Us',`<div class="crumb"><a onclick="srCl
 function srFmtBD(v){return 'BD '+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function srCalc(){const P=+$('calcPrice').value,D=+$('calcDown').value,R=+$('calcRate').value,Y=+$('calcYears').value;
  $('calcPriceOut').textContent=P.toLocaleString();$('calcDownOut').textContent=D.toLocaleString();
- $('calcRateOut').textContent=R+'%';$('calcYearsOut').textContent=Y+(Y===1?' year':' years');
+ $('calcRateOut').textContent=R+'%';$('calcYearsOut').textContent=Y+(Y===1?B(' year',' سنة'):B(' years',' سنوات'));
  const fin=Math.max(0,P-D),n=Y*12,r=R/100/12;
  const m=r>0?fin*r/(1-Math.pow(1+r,-n)):fin/n,tot=m*n;
  $('calcMonthly').textContent=srFmtBD(m);$('calcTotal').textContent=srFmtBD(tot+D);
@@ -1696,21 +1821,74 @@ function srTstBuild(){const track=$('srTstTrack');if(!track)return;const total=t
  clearInterval(srTstTimer);srTstTimer=setInterval(()=>srTstGo(srTstIdx+1),5500);srTstGo(0)}
 function srTstGo(i){const track=$('srTstTrack');if(!track)return;const total=track.children.length;
  const per=window.innerWidth>=760?2:1,pages=Math.max(1,total-per+1);
- srTstIdx=((i%pages)+pages)%pages;track.style.transform=`translateX(-${srTstIdx*(100/per)}%)`;
+ srTstIdx=((i%pages)+pages)%pages;const sgn=document.documentElement.dir==='rtl'?1:-1;track.style.transform=`translateX(${sgn*srTstIdx*(100/per)}%)`;
  document.querySelectorAll('#srTstDots button').forEach((el,j)=>el.classList.toggle('on',j===srTstIdx))}
 /* ---------- contact form ---------- */
 function srContactSend(){const n=$('cfName').value.trim(),ph=$('cfPhone').value.trim(),m=$('cfMsg').value.trim();
  const txt='Hi Majestic Cars,'+(n?' I am '+n+'.':'')+(m?' '+m:' I have a question about a car.')+(ph?' My phone: '+ph:'');
  window.open('https://wa.me/97366991113?text='+encodeURIComponent(txt),'_blank')}
 /* mode switch */{$('brand').textContent='Majestic Cars';$('brandSub').textContent='الفخامة للسيارات · Showroom & Auction'}
+function srBrand(){$('brand').textContent='Majestic Cars';$('brandSub').textContent='الفخامة للسيارات · Showroom & Auction';document.title='Majestic Cars | الفخامة للسيارات — Showroom & Auction'}
+/* ================= revision 3: Arabic showroom (full RTL) ================= */
+let srLang='en';
+function B(en,ar){return srLang==='ar'?ar:en}
+const SR_AR={
+'Home':'الرئيسية','Cars':'السيارات','Brands':'العلامات التجارية','Offers':'العروض','Financing':'التمويل','Services':'خدماتنا','Blog':'المدونة','Know Us':'تعرف علينا','Contact Us':'اتصل بنا','Showroom':'المعرض','Auction':'المزاد','Search':'بحث',
+'🚗 Cars':'🚗 السيارات','Discounts':'التخفيضات','Cashback Offers':'عروض الكاش باك','🛠️ Services':'🛠️ خدماتنا','📰 Blog':'📰 المدونة','🏆 Know Us':'🏆 تعرف علينا','About Majestic Cars':'عن الفخامة للسيارات','Why choose us':'لماذا تختارنا','Our showroom':'معرضنا','📞 Contact Us':'📞 اتصل بنا','Call 17466663':'اتصل 17466663','WhatsApp — New cars':'واتساب — سيارات جديدة','WhatsApp — Used cars':'واتساب — سيارات مستعملة','Visit us / send a message':'زورنا / أرسل رسالة','Live Auction':'المزاد المباشر',
+'Search cars':'ابحث عن سيارة','Brand':'العلامة','Body type':'نوع الهيكل','Driving mode':'نظام القيادة','Country of origin':'بلد المنشأ','Year':'السنة','All types':'كل الأنواع','Sedan':'سيدان','Pickup':'بيك أب','Hatchback':'هاتشباك','MPV':'عائلية','Coupe':'كوبيه','All':'الكل','Front-wheel drive':'دفع أمامي','Four-wheel drive':'دفع رباعي','All-wheel drive':'دفع كلي','Rear-wheel drive':'دفع خلفي','All origins':'كل الدول','Japan':'اليابان','China':'الصين','South Korea':'كوريا الجنوبية','USA':'أمريكا','Germany':'ألمانيا','Sweden':'السويد','France':'فرنسا','Italy':'إيطاليا','United Kingdom':'بريطانيا','All years':'كل السنوات','Reset':'إعادة تعيين',
+'Shop by brand':'تسوق حسب العلامة','We sell all cars — every major brand':'نبيع جميع أنواع السيارات — كل العلامات الكبرى','Featured cars':'سيارات مميزة','Hand-picked at the Arad showroom':'مختارة بعناية في معرض عراد','View all cars →':'عرض كل السيارات ←','All cars':'كل السيارات',
+'Brands under one roof':'علامة تحت سقف واحد','Models to choose from':'موديل للاختيار','Financing up to':'تمويل يصل إلى','Down payment to start':'دفعة أولى للبدء',
+'Why Majestic Cars?':'لماذا الفخامة للسيارات؟','At Majestic Cars we bring every major car brand together under one roof in Arad, with financing arranged through Bahrain\'s banks and finance companies, honest valuations for your trade-in, and a team that guides you from the first look to the moment you drive away. New cars with financing, quality used cars for cash — and straight answers on price when you call.':'في الفخامة للسيارات نجمع كل علامات السيارات الكبرى تحت سقف واحد في عراد، مع تمويل يُرتَّب عبر بنوك وشركات التمويل في البحرين، وتقييم صادق لسيارتك المستعملة، وفريق يرافقك من أول نظرة حتى تستلم سيارتك. سيارات جديدة بالتمويل، وسيارات مستعملة مضمونة بالكاش — وإجابات واضحة على السعر عندما تتصل.',
+'Zero down payment':'بدون دفعة أولى','Financing with no down payment on new cars, with same-day bank approval — subject to bank approval.':'تمويل بدون دفعة أولى على السيارات الجديدة، مع موافقة بنكية في نفس اليوم — حسب موافقة البنك.','All brands, one roof':'كل العلامات تحت سقف واحد','Toyota to Lexus, Haval to Honda — we sell all cars. If it is not in stock, we will source it for you.':'من تويوتا إلى لكزس، ومن هافال إلى هوندا — نبيع جميع أنواع السيارات. وإذا لم تكن متوفرة، نوفرها لك.','Trade-in welcome':'الاستبدال مرحب به','Bring your current car — we value it on the spot at the showroom and put it toward your next one.':'أحضر سيارتك الحالية — نقيمها فوراً في المعرض ونحتسب قيمتها ضمن سيارتك القادمة.','We buy your car':'نشتري سيارتك','Selling only? We buy cars directly for cash with a fast, fair valuation in Arad.':'تبيع فقط؟ نشتري السيارات مباشرة بالكاش مع تقييم سريع وعادل في عراد.','Checked & covered':'مفحوصة ومضمونة','Inspected cars with agency warranty options and after-sales support from our own team.':'سيارات مفحوصة مع خيارات ضمان الوكالة ودعم ما بعد البيع من فريقنا.','Guidance you can trust':'إرشاد تثق به','We help you compare trims, specs and financing options before you decide — no pressure, no surprises.':'نساعدك في مقارنة الفئات والمواصفات وخيارات التمويل قبل ما تقرر — بدون ضغط وبدون مفاجآت.',
+'Financing made easy —':'التمويل صار سهل —','zero down payment':'بدون دفعة أولى','Own your new car with installments up to':'امتلك سيارتك الجديدة بأقساط تصل إلى','7 years':'7 سنوات','and same-day bank approval, subject to bank approval. Send us your details on WhatsApp and our financing team will check your eligibility and arrange the best available option.':'وموافقة بنكية في نفس اليوم، حسب موافقة البنك. أرسل بياناتك عبر واتساب وسيفحص فريق التمويل أهليتك ويرتب لك أفضل خيار متاح.','Apply on WhatsApp':'قدّم عبر واتساب','Call 17466663':'اتصل 17466663',
+'How financing works':'كيف يعمل التمويل','Choose your car':'اختر سيارتك','Pick any new car in the showroom — every brand is available with financing.':'اختر أي سيارة جديدة في المعرض — كل العلامات متاحة بالتمويل.','Send your details':'أرسل بياناتك','WhatsApp us your details and our team checks your eligibility right away.':'راسلنا بياناتك عبر واتساب وسيفحص فريقنا أهليتك فوراً.','Bank review':'مراجعة البنك','The bank or finance company reviews your request — approvals are often same-day.':'يراجع البنك أو شركة التمويل طلبك — والموافقات غالباً في نفس اليوم.','Drive away':'انطلق بسيارتك','Sign, register and drive your new car home — installments up to 7 years.':'وقّع وسجّل وانطلق بسيارتك الجديدة — أقساط حتى 7 سنوات.',
+'Ways to buy your car':'طرق شراء سيارتك','🏦 Instalments (financing)':'🏦 الأقساط (التمويل)','Through an approved bank or finance company, subject to its terms and credit approval. Zero down payment available on new cars.':'عبر بنك أو شركة تمويل معتمدة، حسب شروطها والموافقة الائتمانية. بدون دفعة أولى متاح على السيارات الجديدة.','💵 Cash':'💵 كاش','Full payment for used cars, and always an option on new cars too — ask about today\'s cash offers.':'دفع كامل للسيارات المستعملة، وخيار متاح دائماً للجديدة أيضاً — اسأل عن عروض الكاش اليوم.','🔄 Part-exchange':'🔄 الاستبدال','Your current car covers part of the price — we value it at the showroom and finance or settle the rest.':'سيارتك الحالية تغطي جزءاً من السعر — نقيمها في المعرض ونموّل أو نسدد الباقي.',
+'Financing partners':'شركاء التمويل','We work with Bahrain\'s banks & finance companies':'نتعامل مع بنوك وشركات التمويل في البحرين','All major Bahrain banks':'كل بنوك البحرين الكبرى','Same-day approval*':'موافقة في نفس اليوم*','Zero down payment*':'بدون دفعة أولى*','Up to 7 years':'حتى 7 سنوات','*Subject to bank approval and eligibility. Financing is provided by the bank or finance company, not by Majestic Cars — our team helps you compare the options that suit you.':'*حسب موافقة البنك والأهلية. التمويل يقدَّم من البنك أو شركة التمويل وليس من الفخامة للسيارات — فريقنا يساعدك في مقارنة الخيارات المناسبة لك.',
+'Finance calculator':'حاسبة التمويل','Estimate your monthly instalment':'قدّر قسطك الشهري','Car price (BD)':'سعر السيارة (د.ب.)','Down payment (BD)':'الدفعة الأولى (د.ب.)','Profit rate (%)':'نسبة الربح (٪)','Period (years)':'المدة (سنوات)','Estimated monthly instalment':'القسط الشهري التقديري','Total amount payable':'إجمالي المبلغ المستحق','Total profit':'إجمالي الربح','Amount financed':'مبلغ التمويل','Estimate only — the final instalment, rate and terms are set by the bank or finance company after approval.':'تقدير فقط — القسط النهائي والنسبة والشروط يحددها البنك أو شركة التمويل بعد الموافقة.',
+'Our services':'خدماتنا','🚗 New & used cars':'🚗 سيارات جديدة ومستعملة','All types and brands — brand-new cars with financing, and quality used cars for cash.':'كل الأنواع والعلامات — سيارات جديدة بالتمويل، وسيارات مستعملة مضمونة بالكاش.','🏦 Car financing':'🏦 تمويل السيارات','Zero down payment, installments up to 7 years, same-day bank approval (subject to bank approval).':'بدون دفعة أولى، أقساط حتى 7 سنوات، موافقة بنكية في نفس اليوم (حسب موافقة البنك).','🔄 Trade-in':'🔄 الاستبدال','Swap your old car toward any car in the showroom — valuation while you wait.':'استبدل سيارتك القديمة بأي سيارة في المعرض — تقييم وأنت تنتظر.','Instant valuation and cash purchase. WhatsApp us your car details and photos.':'تقييم فوري وشراء بالكاش. راسلنا بيانات سيارتك وصورها عبر واتساب.','🔑 Rent-to-own':'🔑 الإيجار المنتهي بالتملك','Rent-to-own is available through National Finance (التمويل الوطني) — ask us for details.':'الإيجار المنتهي بالتملك متاح عبر التمويل الوطني — اسألنا عن التفاصيل.','🏆 Majestic Auction':'🏆 مزاد الفخامة','Cars and Bahrain number plates by live auction — switch to Auction mode above to bid.':'سيارات ولوحات أرقام بحرينية بمزاد مباشر — بدّل إلى وضع المزاد أعلاه للمزايدة.',
+'What our customers say':'ماذا يقول عملاؤنا','Real experiences at the Arad showroom':'تجارب حقيقية في معرض عراد','Our customers are at the heart of everything we do — from the first visit to the moment they drive off, we keep every step clear, quick and honest.':'عملاؤنا هم قلب كل ما نقوم به — من أول زيارة حتى لحظة الانطلاق، نجعل كل خطوة واضحة وسريعة وصادقة.',
+'"Got my new car with zero down payment — the financing was arranged the same day. Smooth from start to finish."':'"حصلت على سيارتي الجديدة بدون دفعة أولى — التمويل ترتب في نفس اليوم. تجربة سلسة من البداية للنهاية."','— Showroom customer, Arad':'— عميل المعرض، عراد','"Traded in my old car and drove out in the new one the same evening. Fair price and no hassle."':'"استبدلت سيارتي القديمة وطلعت بالجديدة في نفس المساء. سعر عادل وبدون تعقيد."','— Trade-in customer':'— عميل استبدال','"Sold them my car for cash — valuation was quick and the money was sorted the same day."':'"بعت لهم سيارتي بالكاش — التقييم كان سريعاً والمبلغ ترتب في نفس اليوم."','— Sold his car to Majestic':'— باع سيارته للفخامة','"They sourced the exact trim I wanted even though it wasn\'t in stock. Kept me updated the whole way."':'"وفروا لي الفئة التي أريدها بالضبط رغم أنها لم تكن متوفرة. وكانوا يطلعونني على المستجدات طوال الوقت."','— New car buyer':'— مشتري سيارة جديدة','"Clear answers on WhatsApp, no pressure in the showroom, and the car was ready when promised."':'"إجابات واضحة على واتساب، بدون ضغط في المعرض، والسيارة كانت جاهزة في الموعد."','— Family car buyer':'— مشتري سيارة عائلية','"Second car I\'ve bought from Majestic. The team remembers you — that says everything."':'"ثاني سيارة أشتريها من الفخامة. الفريق يتذكرك — وهذا يقول كل شيء."','— Returning customer':'— عميل دائم',
+'Visit the showroom':'زر المعرض','Majestic Car Centre — Arad':'مركز الفخامة للسيارات — عراد','Our branch':'فرعنا','Majestic Car Centre':'مركز الفخامة للسيارات','Building 1518, Road 4338, Arad, Bahrain':'مبنى 1518، طريق 4338، عراد، البحرين','Saturday – Thursday':'السبت – الخميس','8:30 AM – 8:30 PM':'8:30 صباحاً – 8:30 مساءً','Friday':'الجمعة','4:30 PM – 8:00 PM':'4:30 – 8:00 مساءً','Contact information':'معلومات التواصل','Showroom:':'المعرض:','New cars & financing (WhatsApp):':'سيارات جديدة وتمويل (واتساب):','Used cars (WhatsApp):':'سيارات مستعملة (واتساب):','☎ Call the showroom':'☎ اتصل بالمعرض','WhatsApp us':'راسلنا واتساب','Send us a message':'أرسل لنا رسالة','Tell us what you\'re looking for — we reply on WhatsApp.':'أخبرنا بما تبحث عنه — نرد عليك عبر واتساب.','Send via WhatsApp':'إرسال عبر واتساب','This opens WhatsApp with your message ready — nothing is sent until you press send there.':'يفتح واتساب ورسالتك جاهزة — لا يُرسل شيء حتى تضغط إرسال هناك.',
+'Contact':'تواصل معنا','New cars & financing:':'سيارات جديدة وتمويل:','Used cars:':'سيارات مستعملة:','Auction:':'المزاد:','Opening hours':'ساعات العمل','Saturday – Thursday':'السبت – الخميس','8:30am – 8:30pm':'8:30 صباحاً – 8:30 مساءً','4:30pm – 8:00pm':'4:30 – 8:00 مساءً','Explore':'استكشف','Majestic Car Centre, Building 1518, Road 4338, Arad, Bahrain.':'مركز الفخامة للسيارات، مبنى 1518، طريق 4338، عراد، البحرين.','New & used cars, financing, trade-in — and live auctions for cars and Bahrain number plates.':'سيارات جديدة ومستعملة وتمويل واستبدال — ومزادات مباشرة للسيارات ولوحات الأرقام البحرينية.','☎ Call 17466663':'☎ اتصل 17466663','WhatsApp':'واتساب'};
+const SR_AR_REV={};for(const k in SR_AR)SR_AR_REV[SR_AR[k]]=k;
+const SR_SPEC_AR={'Year':'السنة','Engine':'المحرك','Power':'القوة','Transmission':'ناقل الحركة','Drivetrain':'نظام الدفع','Fuel':'الوقود','Mileage':'الممشى','Seats':'المقاعد','Wheels':'العجلات','Fuel economy':'استهلاك الوقود','Range':'المدى','Battery':'البطارية'};
+const SR_CAP_AR={'Front view':'الواجهة الأمامية','Rear view':'الخلفية','Side profile':'الجانب','Interior — dashboard':'الداخلية — لوحة القيادة','Interior — seats':'الداخلية — المقاعد','Interior — cockpit':'الداخلية — المقصورة','Interior view':'الداخلية','Exterior view':'الخارجية','Exterior angle':'زاوية خارجية','Front angle':'زاوية أمامية','Rear angle':'زاوية خلفية','Engine detail':'تفاصيل المحرك','Detail view':'تفصيل','Detail — tail lamp':'تفصيل — المصباح الخلفي','Boot / detail':'الصندوق / تفصيل','Dashboard':'لوحة القيادة'};
+const SR_SLIDES_AR=[
+ {kick:'وصل حديثاً إلى المعرض',h:'نيسان باترول الجديدة كلياً',p:'سفينة الصحراء بمحرك V6 توين تيربو — شوفها اليوم في عراد. اتصل للسعر.'},
+ {kick:'بدون دفعة أولى',h:'تويوتا كامري 2026 هايبرد',p:'تمويل حتى 7 سنوات مع موافقة بنكية في نفس اليوم، حسب الموافقة.'},
+ {kick:'جاهزة للمغامرة',h:'جيتور T2',p:'سيارة الطرق الوعرة التي يطلبها الجميع — متوفرة الآن. اتصل للسعر.'},
+ {kick:'فخامة',h:'لكزس ES',p:'هادئة وراقية وسلسة. احجز مشاهدتك في المعرض.'},
+ {kick:'نبيع جميع أنواع السيارات',h:'ما لقيت سيارتك؟ نوفرها لك.',p:'كل العلامات الكبرى — جديدة بالتمويل ومستعملة بالكاش. الاستبدال مرحب به.'}];
+const SR_PH_AR={srQ:'ابحث بالعلامة أو الموديل — مثال: Corolla، Patrol، T2…',cfName:'اسمك',cfPhone:'رقم الهاتف',cfMsg:'رسالتك — مثال: أبحث عن تويوتا كامري 2026 مع تمويل'};
+const SR_PH_EN={srQ:'Search make or model — e.g. Corolla, Patrol, T2…',cfName:'Your name',cfPhone:'Phone number',cfMsg:"Message — e.g. I'm looking for a Toyota Camry 2026 with financing"};
+let srCurPage='';
+function srWalkText(root,map){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];let n;while(n=w.nextNode())ns.push(n);
+ for(const node of ns){const t=node.nodeValue.trim();if(!t)continue;const rep=map[t];if(rep!==undefined)node.nodeValue=node.nodeValue.replace(t,rep)}}
+function srSetLang(l){srLang=l;const sr=document.body.classList.contains('sr');
+ if(sr){document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}
+ const suf=document.querySelector('#srStats [data-suffix]');if(suf)suf.dataset.suffix=l==='ar'?' سنوات':' yrs';
+ srRenderBrands();srBuildSlides();srRender();srCalc();
+ const map=l==='ar'?SR_AR:SR_AR_REV;
+ [document.querySelector('header .srNav'),$('srDrawerWrap'),$('view-showroom'),document.querySelector('.modeSwitch')].forEach(r=>srWalkText(r,map));
+ const ph=l==='ar'?SR_PH_AR:SR_PH_EN;for(const id in ph){const el=$(id);if(el)el.placeholder=ph[id]}
+ if(srDetailCar)srOpenDetail(srDetailCar.id);
+ if(srCurPage&&$('srPage').classList.contains('on'))srOpenPage(srCurPage)}
+(function(){const _tl=window.toggleLang;if(typeof _tl==='function'){window.toggleLang=function(){_tl();if(document.body.classList.contains('sr'))srSetLang(ar?'ar':'en')}}})();
 function setMode(m){const sr=m==='showroom';
  document.body.classList.toggle('sr',sr);
  $('modeSr').classList.toggle('on',sr);$('modeAuc').classList.toggle('on',!sr);
  try{localStorage.setItem('majestic_mode',m)}catch(e){}
  srCloseDetail();srClosePage();srDrawer(false);
- if(sr){srBrand();window.scrollTo({top:0})}else{if(typeof applyLang==='function')applyLang();window.scrollTo({top:0})}}
+ if(sr){srBrand();srSetLang(ar?'ar':'en');window.scrollTo({top:0})}else{if(typeof applyLang==='function')applyLang();document.title='Majestic Auction | مزاد الفخامة للسيارات';window.scrollTo({top:0})}}
 (function(){const _al=window.applyLang;if(typeof _al==='function'){window.applyLang=function(){_al();if(document.body.classList.contains('sr'))srBrand()}}})();
+if(window.SR_CATALOG_LOGOS)Object.assign(SR_LOGOS,window.SR_CATALOG_LOGOS);
 srRenderBrands();srBuildSlides();srRender();srCalc();srTstBuild();srTimer=setInterval(()=>srSlideMove(1),6000);
+/* animated counters (showroom stats strip) */
+(function(){const sb=$('statBrands'),sm=$('statModels');if(sb)sb.dataset.target=SR_BRANDS.length;if(sm)sm.dataset.target=SR_CARS.length;
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  document.querySelectorAll('[data-count]').forEach(el=>{const t=+(el.dataset.target||el.textContent)||0;const pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';const t0=performance.now();
+   (function tick(now){const p=Math.min(1,(now-t0)/1200);el.textContent=pre+Math.round(t*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(tick)})(t0)})})},{threshold:.3});
+ const st=$('srStats');if(st)io.observe(st)})();
 let srSaved='showroom';try{srSaved=localStorage.getItem('majestic_mode')||'showroom'}catch(e){}
 setMode(srSaved==='auction'?'auction':'showroom');
 
