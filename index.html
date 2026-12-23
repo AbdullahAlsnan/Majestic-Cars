@@ -532,6 +532,78 @@ body.sr #srCmpBar.on{display:flex}
 .srCmpTable td.cc img{width:100%;height:130px;object-fit:cover;border-radius:10px;margin-bottom:8px}
 .srGoogle{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .srGoogle .gStars{font-size:30px;color:#f5a623;letter-spacing:3px}
+/* ================= revision 5 ================= */
+body.sr .srSearch{position:sticky;top:var(--hdrH,108px);z-index:45}
+body.sr .srSearch .panel{box-shadow:0 12px 30px rgba(10,37,64,.12)}
+.srQWrap{position:relative}
+.srSuggest{position:absolute;top:calc(100% + 6px);inset-inline-start:0;inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 50px -12px rgba(6,24,44,.35);overflow:hidden;display:none;z-index:60}
+.srSuggest.on{display:block}
+.srSuggest button{display:flex;gap:10px;align-items:center;width:100%;text-align:start;background:#fff;border:0;border-bottom:1px solid #eef1f4;padding:8px 10px;cursor:pointer;font:inherit}
+.srSuggest button:last-child{border-bottom:0}
+.srSuggest button:hover{background:#f4f7fb}
+.srSuggest img{width:64px;height:44px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.srSuggest .sn{font-weight:800;color:var(--navy);font-size:14px}
+.srSuggest .sm{font-size:12px;color:#66788c}
+.srSuggest .sb{margin-inline-start:auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#e8f6ee;color:#12703a;white-space:nowrap}
+.srSuggest .sb.req{background:#fdf3e3;color:#8a5a00}
+.srBodyPick{display:flex;gap:10px;flex-wrap:wrap;padding:14px 0 2px}
+.srBodyBtn{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:86px;padding:10px 12px 8px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font:inherit;font-weight:700;font-size:12.5px;color:var(--navy);transition:transform .2s,border-color .2s,box-shadow .2s}
+.srBodyBtn svg{width:56px;height:26px;stroke:var(--navy);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.srBodyBtn:hover{border-color:#c9a227;transform:translateY(-1px)}
+.srBodyBtn.on{border-color:#c9a227;background:linear-gradient(180deg,#fffaf0,#fff);box-shadow:0 8px 20px -8px rgba(160,120,20,.45)}
+.srCols{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 0 8px}
+@media(min-width:760px){.srCols{grid-template-columns:repeat(3,1fr);gap:16px}}
+.srColCard{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;min-height:132px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 16px 34px -18px rgba(10,37,64,.35);background:var(--navy)}
+.srColCard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.srColCard .sc{position:absolute;inset:0;background:linear-gradient(200deg,rgba(6,24,44,.04) 30%,rgba(6,24,44,.84))}
+.srColCard .ct{position:relative;padding:14px}
+.srColCard .ct b{font-size:17px;display:block}
+.srColCard .ct span{font-size:12.5px;opacity:.88}
+.srRowScroll{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.srRowScroll .srCard{flex:0 0 min(78vw,320px);scroll-snap-align:start}
+.srFsBtn{position:absolute;bottom:12px;inset-inline-end:12px;background:rgba(6,24,44,.74);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;z-index:3}
+.srLb{position:fixed;inset:0;z-index:120;background:rgba(4,12,22,.96);display:none;flex-direction:column}
+.srLb.on{display:flex}
+.srLbTop{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;color:#fff;font-weight:700}
+.srLbStage{flex:1;display:grid;place-items:center;overflow:hidden;position:relative}
+.srLbStage img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s;touch-action:none}
+.srLbNav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:24px;cursor:pointer;z-index:2;line-height:1}
+.srLbNav.prev{inset-inline-start:10px}
+.srLbNav.next{inset-inline-end:10px}
+.srLbCap{color:#c8d4e2;text-align:center;padding:10px;font-size:13.5px}
+.srLbBtns{display:flex;gap:8px}
+.srLbBtns button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit;font-weight:700}
+.srTrade{border:1.5px dashed rgba(10,37,64,.25);border-radius:16px;padding:14px;margin-top:22px;background:#fbfcfe}
+.srTrade .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:640px){.srTrade .row{grid-template-columns:1fr}}
+.srTrade input{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;box-sizing:border-box}
+.srStepsMini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:640px){.srStepsMini{grid-template-columns:repeat(2,1fr)}}
+.srStepsMini .ms{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px;color:#43536a}
+.srStepsMini .ms b{display:block;color:var(--navy);font-size:13px}
+.srStepsMini .ms .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;margin-bottom:5px}
+.srTopBtn{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));inset-inline-end:14px;z-index:64;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:19px;cursor:pointer;box-shadow:0 10px 24px rgba(6,24,44,.3);opacity:0;pointer-events:none;transition:opacity .25s;display:none}
+body.sr .srTopBtn{display:block}
+.srTopBtn.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){.srTopBtn{bottom:calc(152px + env(safe-area-inset-bottom))}}
+.srA2HS{position:fixed;left:50%;transform:translateX(-50%) translateY(16px);bottom:calc(86px + env(safe-area-inset-bottom));z-index:66;background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 18px 40px -10px rgba(6,24,44,.5);max-width:min(94vw,440px);font-size:13.5px;opacity:0;transition:opacity .3s,transform .3s}
+.srA2HS.on{display:flex;opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){.srA2HS{bottom:calc(148px + env(safe-area-inset-bottom))}}
+.srA2HS button{border:0;border-radius:9px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer}
+.srA2HS .go{background:#c9a227;color:#231a00}
+.srA2HS .x{background:transparent;color:#fff;font-size:16px;padding:4px 6px}
+#srPrintSheet{display:none}
+@media print{
+ @page{margin:13mm}
+ body.srPrint>*{display:none!important}
+ body.srPrint>#srPrintSheet{display:block!important;color:#111}
+}
+.srPsHead{display:flex;align-items:center;gap:14px;border-bottom:3px solid #0a2540;padding-bottom:12px}
+.srPsHead img{height:54px}
+.srPsGrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;margin-top:10px}
+.srPsGrid div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ddd;padding:5px 0;font-size:13px}
+.srPsPhotos{display:flex;gap:8px;margin-top:12px}
+.srPsPhotos img{width:24%;height:110px;object-fit:cover;border-radius:6px}
 </style></head><body class="sr">
 <header><div class="hbar">
  <button class="iconBtn srOnlyBtn" onclick="srDrawer(true)" aria-label="Menu">☰</button>
@@ -553,6 +625,7 @@ body.sr #srCmpBar.on{display:flex}
  <a onclick="srNavGo('top')">Home</a>
  <a onclick="srNavGo('srAll')">Cars</a>
  <a onclick="srOpenPage('brands')">Brands</a>
+ <a onclick="srNavGo('srColsSec')">Collections</a>
  <a onclick="srOpenPage('offers')">Offers</a>
  <a onclick="srNavGo('srFinSec')">Financing</a>
  <a onclick="srNavGo('srServices')">Services</a>
@@ -574,9 +647,18 @@ body.sr #srCmpBar.on{display:flex}
     <div class="srSub">
      <a onclick="srDrawerGo('cars')">Cars</a>
      <a onclick="srDrawerGo('brands')">Brands</a>
+     <a onclick="srDrawerGo('collections')">Collections</a>
      <a onclick="srDrawerGo('offers')">Offers</a>
      <a onclick="srDrawerGo('discounts')">Discounts</a>
      <a onclick="srDrawerGo('cashback')">Cashback Offers</a>
+    </div></div>
+   <div class="srMenuItem" id="dmCols"><button class="mi" onclick="srMenuToggle('dmCols')">✨ Collections <span class="car">▾</span></button>
+    <div class="srSub">
+     <a onclick="srDrawerGo('col:ev')">Electric &amp; Hybrid</a>
+     <a onclick="srDrawerGo('col:pickup')">Pickup Trucks</a>
+     <a onclick="srDrawerGo('col:luxury')">Luxury</a>
+     <a onclick="srDrawerGo('col:family7')">Family 7-Seaters</a>
+     <a onclick="srDrawerGo('col:y2027')">New 2027 Models</a>
     </div></div>
    <a onclick="srDrawerGo('services')">🛠️ Services</a>
    <a onclick="srDrawerGo('blog')">📰 Blog</a>
@@ -612,9 +694,9 @@ body.sr #srCmpBar.on{display:flex}
   <div class="srDots" id="srDots"></div></div></div>
 
  <div class="srSearch"><div class="panel">
-  <div><label for="srQ">Search cars</label><input id="srQ" placeholder="Search make or model — e.g. Corolla, Patrol, T2…" oninput="srRender()"></div>
+  <div class="srQWrap"><label for="srQ">Search cars</label><input id="srQ" placeholder="Search make or model — e.g. Corolla, Patrol, T2…" oninput="srSearchInput()" onfocus="srSuggest()" autocomplete="off"><div class="srSuggest" id="srSuggest"></div></div>
   <div><label for="srFBrand">Brand</label><select id="srFBrand" onchange="srRender()"></select></div>
-  <div><label for="srFBody">Body type</label><select id="srFBody" onchange="srRender()">
+  <div><label for="srFBody">Body type</label><select id="srFBody" onchange="srBodyFilter='';srRender()">
    <option value="">All types</option><option>Sedan</option><option>SUV</option><option>Pickup</option><option>Hatchback</option><option>MPV</option><option>Coupe</option></select></div>
   <div><label for="srFDrive">Driving mode</label><select id="srFDrive" onchange="srRender()">
    <option value="">All</option><option value="FWD">Front-wheel drive</option><option value="4WD">Four-wheel drive</option><option value="AWD">All-wheel drive</option><option value="RWD">Rear-wheel drive</option></select></div>
@@ -625,12 +707,21 @@ body.sr #srCmpBar.on{display:flex}
   <button class="btn gold" onclick="srReset()">Reset</button>
  </div></div>
 
+ <div class="srSec" id="srSpotSec"><div class="srSecHead"><h2>In our showroom now</h2><span class="muted">Available today in Arad — come and see them in person</span></div>
+  <div class="srRowScroll" id="srSpot"></div></div>
+
+ <div class="srSec" id="srRecentSec" style="display:none"><div class="srSecHead"><h2>Recently viewed</h2><span class="muted">Cars you looked at</span></div>
+  <div class="srRowScroll" id="srRecent"></div></div>
+
  <div class="srBrands"><div class="srSecHead"><h2>Shop by brand</h2><span class="muted">We sell all cars — every major brand</span></div>
   <div class="srBrandGrid" id="srBrands"></div></div>
 
  <div class="srSec"><div class="srSecHead"><h2>Featured cars</h2><span class="muted">Hand-picked at the Arad showroom</span>
   <a onclick="srScrollTo('srAll')">View all cars →</a></div>
   <div class="srFeat" id="srFeat"></div></div>
+
+ <div class="srSec" id="srColsSec"><div class="srSecHead"><h2>Collections</h2><span class="muted">Curated picks from our full range</span></div>
+  <div class="srCols" id="srCols"></div></div>
 
  <div class="srSec" id="srAll"><div class="srSecHead"><h2>All cars</h2><span class="muted" id="srCount"></span></div>
   <div class="srFilters" id="srBodyChips"></div>
@@ -739,7 +830,8 @@ body.sr #srCmpBar.on{display:flex}
     Used cars (WhatsApp): <a href="https://wa.me/97366995777" target="_blank" rel="noopener">66995777</a><br>
     Instagram: <a href="https://www.instagram.com/majesticcar.bh" target="_blank" rel="noopener">@majesticcar.bh</a></p>
     <div class="srBtns" style="margin-top:14px"><a class="btn" style="text-decoration:none" href="tel:+97317466663">☎ Call the showroom</a>
-    <a class="btn waB" style="text-decoration:none" href="https://wa.me/97366991113" target="_blank" rel="noopener">WhatsApp us</a></div>
+    <a class="btn waB" style="text-decoration:none" href="https://wa.me/97366991113" target="_blank" rel="noopener">WhatsApp us</a>
+    <a class="btn lineB" style="text-decoration:none" href="https://www.google.com/maps/dir/?api=1&destination=Majestic+Car+Centre+Arad+Bahrain" target="_blank" rel="noopener">📍 Get directions</a></div>
     <iframe class="srMap" style="margin-top:14px;height:220px" title="Majestic Car Centre map" loading="lazy" src="https://maps.google.com/maps?q=Majestic%20Car%20Centre%20Arad%20Bahrain&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
    </div>
    <div class="panel srForm" style="margin:0"><h3 style="margin-top:0">Send us a message</h3>
@@ -759,7 +851,8 @@ body.sr #srCmpBar.on{display:flex}
    <p>Showroom: <a href="tel:+97317466663">17466663</a><br>
    New cars &amp; financing: <a href="https://wa.me/97366991113" target="_blank" rel="noopener">66991113</a><br>
    Used cars: <a href="https://wa.me/97366995777" target="_blank" rel="noopener">66995777</a><br>
-   Auction: <a href="https://wa.me/97336709990" target="_blank" rel="noopener">36709990</a></p></div>
+   Auction: <a href="https://wa.me/97336709990" target="_blank" rel="noopener">36709990</a><br>
+   📍 <a href="https://www.google.com/maps/dir/?api=1&destination=Majestic+Car+Centre+Arad+Bahrain" target="_blank" rel="noopener">Get directions</a></p></div>
   <div><h3>Opening hours</h3>
    <p>Saturday – Thursday<br>8:30am – 8:30pm<br><br>Friday<br>4:30pm – 8:00pm</p></div>
   <div><h3>Explore</h3>
@@ -774,6 +867,15 @@ body.sr #srCmpBar.on{display:flex}
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a><a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button><button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
 </section>
+
+<!-- revision 5: lightbox / install hint / back-to-top -->
+<div class="srLb" id="srLb" aria-hidden="true">
+ <div class="srLbTop"><span id="srLbCount"></span><div class="srLbBtns"><button id="srLbZoomBtn" onclick="srLbZoom()">🔍 Zoom</button><button id="srLbCloseBtn" onclick="srLbClose()">✕ Close</button></div></div>
+ <div class="srLbStage" id="srLbStage"><img id="srLbImg" alt=""><button class="srLbNav prev" onclick="srLbNav(-1)" aria-label="Previous">‹</button><button class="srLbNav next" onclick="srLbNav(1)" aria-label="Next">›</button></div>
+ <div class="srLbCap" id="srLbCap"></div>
+</div>
+<div class="srA2HS" id="srA2HS"><span id="srA2HSTxt"></span><button class="go" id="srA2HSGo" onclick="srA2HSInstall()">Add</button><button class="x" onclick="srA2HSOff()" aria-label="Dismiss">✕</button></div>
+<button class="srTopBtn" id="srTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 
 <!-- showroom sub-pages (Brands / Brand / Offers / Blog / Article / Know Us) -->
 <div class="srPage" id="srPage" aria-hidden="true">
@@ -790,6 +892,7 @@ body.sr #srCmpBar.on{display:flex}
  <div class="detailScroll" id="srDetailScroll"><div id="srDetailBody"></div></div>
 </div>
 
+<div id="srPrintSheet"></div>
 <section id="view-home">
  <main>
   <div class="searchBox"><span class="sIcon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span>
@@ -1607,10 +1710,11 @@ function srRenderBrands(){$('srBrands').innerHTML=SR_BRANDS.map(b=>{const n=SR_C
 function srPickBrand(b){srOpenPage('brand:'+b)}
 function srScrollTo(id){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function srRenderChips(){const types=['','Sedan','SUV','Pickup','Hatchback','MPV','Coupe'];
- $('srBodyChips').innerHTML=types.map(t=>`<button class="chip ${srBodyFilter===t?'on':''}" onclick="srBodyFilter='${t}';srRender()">${t?B(t,SR_AR[t]||t):B('All types','كل الأنواع')}</button>`).join('')}
+ $('srBodyChips').className='srBodyPick';
+ $('srBodyChips').innerHTML=types.map(t=>`<button class="srBodyBtn ${srBodyFilter===t?'on':''}" onclick="srSetBody('${t}')"><svg viewBox="0 0 64 28">${SR_BODY_SVG[t]||SR_BODY_SVG['']}</svg>${t?B(t,SR_AR[t]||t):B('All types','كل الأنواع')}</button>`).join('')}
 function srRender(){srRenderChips();
  const q=($('srQ').value||'').toLowerCase(),b=$('srFBrand').value,bt=srBodyFilter||$('srFBody').value,y=$('srFYear').value,dv=$('srFDrive').value,og=$('srFOrigin').value;
- const list=SR_CARS.filter(c=>(!q||(c.brand+' '+c.model+' '+c.trim).toLowerCase().includes(q))&&(!b||c.brand===b)&&(!bt||c.body===bt)&&(!y||String(c.year)===y)&&(!dv||c.drive===dv)&&(!og||c.origin===og));
+ const list=SR_CARS.filter(c=>(!q||srMatchQ(c,q))&&(!b||c.brand===b)&&(!bt||c.body===bt)&&(!y||String(c.year)===y)&&(!dv||c.drive===dv)&&(!og||c.origin===og));
  $('srGrid').innerHTML=list.length?list.map(srCard).join(''):`<div class="emptyBox" style="grid-column:1/-1"><div class="big">🚗</div><p><b>${B('No match in current stock','لا توجد نتائج مطابقة')}</b><br><span class="muted">${B('We sell all cars — WhatsApp us and we will source it for you.','نبيع جميع أنواع السيارات — راسلنا واتساب وسنوفرها لك.')}</span></p><a class="btn gold" style="text-decoration:none" href="${SR_WA_NEW}" target="_blank" rel="noopener">${B('Ask on WhatsApp','اسأل عبر واتساب')}</a></div>`;
  $('srCount').textContent=list.length+B(' cars',' سيارة');
  $('srFeat').innerHTML=SR_CARS.filter(c=>c.featured).map(srCard).join('')}
@@ -1636,7 +1740,7 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  const specRows=Object.entries(c.specs).map(([k,v])=>`<span>${esc(srLang==='ar'?(SR_SPEC_AR[k]||k):k)}</span><b>${esc(v)}</b>`).join('');
  const others=SR_CARS.filter(x=>x.brand===c.brand&&x.id!==c.id);
  const similar=SR_CARS.filter(x=>x.body===c.body&&x.brand!==c.brand).slice(0,3);
- $('srDetailBody').innerHTML=`<div class="gallery"><img class="gMain" id="srGMain" src="${esc(c.imgs[0])}" alt="${esc(c.brand+' '+c.model)}"></div>
+ $('srDetailBody').innerHTML=`<div class="gallery"><img class="gMain" id="srGMain" src="${esc(c.imgs[0])}" alt="${esc(c.brand+' '+c.model)}" onclick="srLbOpen(srGalIdx)"><button class="srFsBtn" onclick="srLbOpen(srGalIdx)">${B('⤢ Fullscreen','⤢ ملء الشاشة')}</button></div>
  <div class="srGalCap" id="srGalCap">${srGalCap(0,c)}</div>
  <div class="srGalThumbs">${srGalImgs.map((im,i)=>`<img src="${esc(im)}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="" loading="lazy">`).join('')}</div>
  <div class="detailBody"><div class="srCrumb"><a onclick="srCloseDetail();srClosePage()">${B('Home','الرئيسية')}</a> › <a onclick="srCloseDetail();srOpenPage('brand:${esc(c.brand)}')">${esc(c.brand)}</a> › ${esc(c.model)} ${c.year}</div>
@@ -1648,6 +1752,8 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  <a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="${srWaLink(c)}">${B('WhatsApp','واتساب')}</a></div></div>
  <div class="srBtns" style="margin:0 0 6px;flex-wrap:wrap"><button class="btn lineB" data-favlabel="${c.id}" onclick="srToggleFav('${c.id}')">${srFavs.includes(c.id)?'❤️':'🤍'} ${B('Save','حفظ')}</button>
  <button class="btn lineB" data-cmp="${c.id}" onclick="srToggleCompare('${c.id}')">${B('⇄ Compare','⇄ قارن')}</button>
+ <a class="btn lineB" style="text-decoration:none" target="_blank" rel="noopener" href="${srShareWa(c)}">${B('↗ Share','↗ مشاركة')}</a>
+ <button class="btn lineB" onclick="srPrintSpec()">${B('⬇ Spec sheet','⬇ ورقة المواصفات')}</button>
  <button class="btn lineB" onclick="srFinancePreset='${esc(c.brand+' '+c.model+' '+c.year)}';srCloseDetail();srOpenPage('finance')">${B('Apply for financing','قدّم على التمويل')}</button>
  ${c.stock==='request'?`<a class="btn gold" style="text-decoration:none" target="_blank" rel="noopener" href="${srNotifyLink(c)}">${B('🔔 Notify me','🔔 أعلمني عند التوفر')}</a>`:''}</div>
  <h3>${B('Information about this ','معلومات عن ')}${esc(c.model)}</h3><ul class="srInfoList">${c.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
@@ -1667,17 +1773,21 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  <div class="srTabs"><button class="on" id="srTabSpecB" onclick="srTab('spec')">${B('Specifications','المواصفات')}</button><button id="srTabFeatB" onclick="srTab('feat')">${B('Features','المميزات')}</button></div>
  <div id="srTabSpec"><div class="spec">${specRows}</div></div>
  <div id="srTabFeat" class="hidden"><ul class="srFeatList">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="srTrade"><h3 style="margin:0 0 4px">${B('Trade in your car toward this one','استبدل سيارتك الحالية بهذه')}</h3><p class="muted" style="margin:0 0 10px;font-size:13px">${B('Tell us about your current car — we value it at the showroom and put its value toward this car.','حدثنا عن سيارتك الحالية — نقيمها في المعرض ونحتسب قيمتها ضمن هذه السيارة.')}</p>
+ <div class="row"><input id="tiModel" placeholder="${B('Your car — make & model','سيارتك — النوع والموديل')}"><input id="tiYear" inputmode="numeric" placeholder="${B('Year','سنة الصنع')}"><input id="tiMiles" inputmode="numeric" placeholder="${B('Mileage (km)','الممشى (كم)')}"></div>
+ <button class="btn gold" style="margin-top:10px" onclick="srTradeSend()">${B('Get my valuation on WhatsApp','احصل على تقييمي عبر واتساب')}</button></div>
  <h3 style="margin-top:22px">${B('Questions','أسئلة شائعة')}</h3><div class="srFaq">
  <details><summary>${B('Can I finance this car?','هل أقدر أموّل هذه السيارة؟')}</summary><p class="muted">${B('New cars: yes — zero down payment with installments up to 7 years, subject to bank approval. WhatsApp 66991113 and we will check your eligibility.','السيارات الجديدة: نعم — بدون دفعة أولى وبأقساط حتى 7 سنوات، حسب موافقة البنك. راسلنا واتساب 66991113 وسنفحص أهليتك.')}</p></details>
  <details><summary>${B('Can I trade in my current car?','هل أقدر أستبدل سيارتي الحالية؟')}</summary><p class="muted">${B('Yes — bring it to the Arad showroom for a same-day valuation toward this car.','نعم — أحضرها إلى معرض عراد لتقييم في نفس اليوم يُحتسب ضمن هذه السيارة.')}</p></details>
  <details><summary>${B('Why is there no price listed?','لماذا لا يوجد سعر معروض؟')}</summary><p class="muted">${B('Prices change with specs and offers — call 17466663 or WhatsApp us for today\'s best price.','الأسعار تتغير حسب المواصفات والعروض — اتصل 17466663 أو راسلنا واتساب لأفضل سعر اليوم.')}</p></details>
  <details><summary>${B('Is this car available now?','هل هذه السيارة متوفرة الآن؟')}</summary><p class="muted">${c.stock==='request'?B('This model is available on request — we sell all cars and can source it for you, new with financing or quality used for cash. WhatsApp us and we will confirm availability and the best price.','هذا الموديل متوفر عند الطلب — نبيع جميع أنواع السيارات ونقدر نوفرها لك، جديدة بالتمويل أو مستعملة مضمونة بالكاش. راسلنا واتساب وسنؤكد التوفر وأفضل سعر.'):B('It is listed as available — call 17466663 to confirm and book your viewing before you come.','السيارة معروضة كمتوفرة — اتصل 17466663 للتأكيد وحجز مشاهدتك قبل الحضور.')}</p></details></div>
+ ${c.stock==='request'?`<h3 style="margin-top:22px">${B('How sourcing works','كيف نوفرها لك')}</h3>${srSourceSteps(false)}`:''}
  ${others.length?`<h3 style="margin-top:24px">${B('More from ','المزيد من ')}${esc(c.brand)}</h3><div class="srGrid">${others.map(srCard).join('')}</div>`:''}
  ${similar.length?`<h3 style="margin-top:24px">${B('Similar cars','سيارات مشابهة')}</h3><div class="srGrid">${similar.map(srCard).join('')}</div>`:''}
  <div class="srSeeAlso"><span>${B('See also:','انظر أيضاً:')}</span><a onclick="srCloseDetail();srOpenPage('brand:${esc(c.brand)}')">${B('All '+esc(c.brand)+' cars','كل سيارات '+esc(c.brand))}</a><a onclick="srCloseDetail();srScrollTo('srCalcSec')">${B('Finance calculator','حاسبة التمويل')}</a><a onclick="srCloseDetail();srOpenPage('offers')">${B('Current offers','العروض الحالية')}</a><a onclick="srCloseDetail();srScrollTo('srVisit')">${B('Visit the showroom','زر المعرض')}</a></div>
  </div>`;
  $('srDetail').classList.add('on');$('srDetail').setAttribute('aria-hidden','false');
- $('srDetailScroll').scrollTop=0;document.body.style.overflow='hidden'}
+ $('srDetailScroll').scrollTop=0;document.body.style.overflow='hidden';srRecentPush(c.id);srBuildPrint(c)}
 function srTab(t){const s=t==='spec';$('srTabSpec').classList.toggle('hidden',!s);$('srTabFeat').classList.toggle('hidden',s);
  $('srTabSpecB').classList.toggle('on',s);$('srTabFeatB').classList.toggle('on',!s)}
 function srColorFamily(name){const t=String(name).toLowerCase();const F=[['White',['white','pearl','ivory']],['Black',['black','noir','onyx']],['Silver',['silver']],['Grey',['grey','gray','graphite','anthracite','charcoal','titanium']],['Red',['red','rosso','crimson','burgundy','maroon']],['Blue',['blue','bleu','azure']],['Green',['green','verde','vert']],['Orange',['orange']],['Yellow',['yellow']],['Bronze',['bronze','copper']],['Gold',['gold','champagne']],['Beige',['beige','sand']],['Brown',['brown','coffee','mocha']],['Purple',['purple','violet']]];
@@ -1699,12 +1809,12 @@ function srDrawer(on){const w=$('srDrawerWrap');w.classList.toggle('on',on);w.se
  if(on&&document.body.classList.contains('sr'))document.body.style.overflow='hidden';else if(!$('srDetail').classList.contains('on'))document.body.style.overflow=''}
 function srMenuToggle(id){const el=$(id);if(el)el.classList.toggle('open')}
 function srDrawerGo(t){srDrawer(false);
- if(t==='cars')srNavGo('srAll');else if(t==='services')srNavGo('srServices');else if(t==='why')srNavGo('srWhy');
+ if(t==='cars')srNavGo('srAll');else if(t==='collections')srNavGo('srColsSec');else if(t==='services')srNavGo('srServices');else if(t==='why')srNavGo('srWhy');
  else if(t==='visit')srNavGo('srVisit');else srOpenPage(t)}
 /* ---------- showroom sub-pages ---------- */
 const SR_BRAND_MODELS={Hyundai:['Elantra','Sonata','Tucson','Santa Fe','Creta','Accent'],Bestune:['T77','B70','T99','B70S'],Changan:['CS95','CS75 Plus','UNI-K','Alsvin','Eado'],Honda:['Accord','Civic','CR-V','Pilot','City'],Mitsubishi:['Pajero','Outlander','ASX','Xpander','L200'],GWM:['Haval H6','Haval Jolion','Tank 300','Tank 500','Poer'],Suzuki:['Swift','Baleno','Jimny','Grand Vitara','Fronx'],Ford:['Territory','Everest','Explorer','F-150','Mustang'],Chevrolet:['Captiva','Groove','Tahoe','Silverado','Corvette'],Toyota:['Yaris','RAV4','Fortuner','Land Cruiser','Hilux'],Nissan:['Altima','Pathfinder','Kicks','Magnite'],Kia:['Cerato','Sportage','Sorento','Picanto','K5'],MG:['MG 5','RX5','HS','MG One'],Lexus:['RX','LX','IS','NX'],Haval:['H6','Jolion','Dargo'],Jetour:['Dashing','X70 Plus','X90 Plus'],BAIC:['X55','U5 Plus','BJ60']};
 const SR_LOGOS={'Toyota':'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota%20logo.svg?width=240','Nissan':'https://commons.wikimedia.org/wiki/Special:FilePath/Nissan%20logo.svg?width=240','Hyundai':'https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai%20logo.svg?width=240','Kia':'https://commons.wikimedia.org/wiki/Special:FilePath/KIA%20logo3.svg?width=240','MG':'https://commons.wikimedia.org/wiki/Special:FilePath/MG%20Motor%202021%20logo.svg?width=240','Lexus':'https://commons.wikimedia.org/wiki/Special:FilePath/Lexus%20logo.jpg?width=240','Haval':'https://commons.wikimedia.org/wiki/Special:FilePath/Haval%202023%20logo.svg?width=240','Jetour':'https://commons.wikimedia.org/wiki/Special:FilePath/Jetour%20logo.svg?width=240','BAIC':'https://commons.wikimedia.org/wiki/Special:FilePath/BAIC%20logo%20(2024).png?width=240','Bestune':'https://en.wikipedia.org/wiki/Special:FilePath/Bestune%20logo.png?width=240','Changan':'https://en.wikipedia.org/wiki/Special:FilePath/Changan%20Automobile%20Logo.svg?width=240','Honda':'https://commons.wikimedia.org/wiki/Special:FilePath/Honda%20logo.svg?width=240','Mitsubishi':'https://commons.wikimedia.org/wiki/Special:FilePath/Mitsubishi%20motors%20new%20logo.svg?width=240','GWM':'https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Wall%20Motor%202025%20logo.png?width=240','Suzuki':'https://commons.wikimedia.org/wiki/Special:FilePath/Suzuki%20logo%202025.svg?width=240','Ford':'https://commons.wikimedia.org/wiki/Special:FilePath/Ford%20logo%20flat.svg?width=240','Chevrolet':'https://en.wikipedia.org/wiki/Special:FilePath/Chevrolet%20(logo).svg?width=240'};
-function srPageShow(title,html){if(srLang==='ar'){const TM={'Brands':'العلامات التجارية','Offers':'العروض','Blog':'المدونة','Know Us':'تعرف علينا','Favourites':'المفضلة','Compare cars':'مقارنة السيارات','Finance application':'طلب التمويل','Sell your car':'بع سيارتك'};if(TM[title])title=TM[title];else if(/ cars$/.test(title))title='سيارات '+title.slice(0,-5)}$('srPageTitle').textContent=title;$('srPageBody').innerHTML=`<div class="srPageIn">${html}</div>`;
+function srPageShow(title,html){if(srLang==='ar'){const TM={'Brands':'العلامات التجارية','Offers':'العروض','Blog':'المدونة','Know Us':'تعرف علينا','Favourites':'المفضلة','Compare cars':'مقارنة السيارات','Finance application':'طلب التمويل','Sell your car':'بع سيارتك','Electric & Hybrid':'كهربائية وهجينة','Pickup Trucks':'شاحنات بيك أب','Luxury':'فاخرة','Family 7-Seaters':'عائلية 7 مقاعد','New 2027 Models':'موديلات 2027 الجديدة'};if(TM[title])title=TM[title];else if(/ cars$/.test(title))title='سيارات '+title.slice(0,-5)}$('srPageTitle').textContent=title;$('srPageBody').innerHTML=`<div class="srPageIn">${html}</div>`;
  $('srPage').classList.add('on');$('srPage').setAttribute('aria-hidden','false');$('srPageBody').scrollTop=0;document.body.style.overflow='hidden'}
 function srClosePage(){const p=$('srPage');if(!p.classList.contains('on'))return;p.classList.remove('on');p.setAttribute('aria-hidden','true');
  if(!$('srDetail').classList.contains('on'))document.body.style.overflow=''}
@@ -1712,7 +1822,7 @@ function srOpenPage(name){srCurPage=name;if(name.indexOf('brand:')===0){srBrandP
  if(name==='brands')srBrandsPage();else if(name==='offers'||name==='discounts'||name==='cashback')srOffersPage(name);
  else if(name==='blog')srBlogPage();else if(name==='about')srAboutPage();
  else if(name==='favs')srFavsPage();else if(name==='compare')srComparePage();
- else if(name==='finance')srFinancePage();else if(name==='sell')srSellPage();
+ else if(name==='finance')srFinancePage();else if(name==='sell')srSellPage();else if(name.indexOf('col:')===0)srColPage(name.slice(4));
  else if(name.indexOf('article:')===0)srArticlePage(name.slice(8))}
 function srBrandsPage(){const cards=SR_BRANDS.map(b=>{const n=SR_CARS.filter(c=>c.brand===b).length;const lg=SR_LOGOS[b];
   return `<div class="srLogoCard" onclick="srOpenPage('brand:${b}')"><div class="lg">${lg?`<img src="${lg}" alt="${esc(b)} logo" loading="lazy" onerror="this.parentNode.innerHTML='<div class=word>${esc(b)}</div>'">`:`<div class="word">${esc(b)}</div>`}</div><div class="bn">${esc(b)}</div><div class="bc">${n?n+B(' models listed',' موديل'):B('We can source it','نقدر نوفرها')}</div></div>`}).join('');
@@ -1838,6 +1948,110 @@ function srSellSend(){const g=id=>{const el=$(id);return el?el.value.trim():''};
   (ar?'الممشى (كم): ':'Mileage (km): ')+g('sfMiles'),(ar?'الحالة: ':'Condition: ')+g('sfCond'),
   (ar?'روابط الصور: ':'Photo links: ')+g('sfPhotos')].join('\n');
  window.open('https://wa.me/97366995777?text='+encodeURIComponent(msg),'_blank')}
+/* ---------- revision 5: spotlight / smart search / collections / lightbox / share+spec / trade-in / sourcing / recent / pwa ---------- */
+const SR_DIR_URL='https://www.google.com/maps/dir/?api=1&destination=Majestic+Car+Centre+Arad+Bahrain';
+/* --- 1. In-showroom spotlight (the 12 Available stock cars) --- */
+function srRenderSpot(){const el=$('srSpot');if(!el)return;el.innerHTML=SR_CARS.filter(c=>c.stock!=='request').map(srCard).join('')}
+/* --- 9. Recently viewed (localStorage) --- */
+let srRecent=[];try{srRecent=JSON.parse(localStorage.getItem('sr_recent')||'[]')}catch(e){}
+function srRecentPush(id){srRecent=[id,...srRecent.filter(x=>x!==id)].slice(0,10);try{localStorage.setItem('sr_recent',JSON.stringify(srRecent))}catch(e){}srRenderRecent()}
+function srRenderRecent(){const sec=$('srRecentSec'),el=$('srRecent');if(!sec||!el)return;const cars=srRecent.map(srCar).filter(Boolean);sec.style.display=cars.length?'':'none';el.innerHTML=cars.map(srCard).join('')}
+/* --- 2. Smart search: Arabic aliases + autocomplete --- */
+const SR_BRAND_AR={'Toyota':'تويوتا','Nissan':'نيسان','Hyundai':'هيونداي','Kia':'كيا','MG':'إم جي ام جي','Lexus':'لكزس','Haval':'هافال','Jetour':'جيتور','BAIC':'بايك','Bestune':'بيستون','Changan':'شانجان','Honda':'هوندا','Mitsubishi':'ميتسوبيشي','GWM':'جريت وول','Suzuki':'سوزوكي','Ford':'فورد','Chevrolet':'شيفروليه','Mazda':'مازدا','Subaru':'سوبارو','Isuzu':'ايسوزو','Infiniti':'انفينيتي','Geely':'جيلي','Chery':'شيري','Omoda':'أومودا','Jaecoo':'جايكو','Exeed':'إكسيد','Tank':'تانك','Hongqi':'هونشي','Soueast':'ساوإيست','JAC':'جاك','Maxus':'ماكسوس','Audi':'أودي','BMW':'بي إم دبليو بي ام دبليو','Mercedes-Benz':'مرسيدس','Porsche':'بورش بورشه','Land Rover':'لاند روفر','Jaguar':'جاكوار','Volvo':'فولفو','Genesis':'جينيسيس جنسس','Cadillac':'كاديلاك','GMC':'جي إم سي','Jeep':'جيب','Dodge':'دودج','Ram':'رام','Lincoln':'لينكون','Peugeot':'بيجو','Renault':'رينو','Alfa Romeo':'ألفا روميو','Mini':'ميني','Maserati':'مازيراتي','Bentley':'بنتلي','Aston Martin':'أستون مارتن','Ferrari':'فيراري','Lamborghini':'لامبورغيني','McLaren':'ماكلارين','Rolls-Royce':'رولز رويس','Volkswagen':'فولكس واجن','Lotus':'لوتس'};
+const SR_MODEL_AR={'Corolla':'كورولا','Camry':'كامري','Patrol':'باترول','Sunny':'صني','Altima':'التيما','Maxima':'ماكسيما','Kicks':'كيكس','Magnite':'ماجنايت','Pathfinder':'باثفايندر','Armada':'ارمادا','Terra':'تيرا','Land Cruiser':'لاند كروزر','Prado':'برادو','RAV4':'راف فور','Fortuner':'فورتشنر','Hilux':'هايلكس','Yaris':'ياريس','Corolla Cross':'كورولا كروس','Raize':'رايز','Rush':'راش','Innova':'اينوفا','Elantra':'النترا','Sonata':'سوناتا','Accent':'اكسنت','Tucson':'توسان','Santa Fe':'سانتا في','Creta':'كريتا','Venue':'فينيو','Palisade':'باليسيد','Azera':'ازيرا','Sportage':'سبورتاج','Sorento':'سورينتو','Picanto':'بيكانتو','Pegas':'بيجاس','Cerato':'سيراتو','K5':'كي فايف','K8':'كي ايت','K4':'كي فور','Carnival':'كرنفال','Seltos':'سيلتوس','Sonet':'سونيت','RX5':'ار اكس','HS':'اتش اس','ES':'اي اس','RX':'ار اكس','LX':'ال اكس','NX':'ان اكس','H6':'اتش','H9':'اتش','Jolion':'جوليون','Dargo':'دارجو','T2':'تي تو','Dashing':'داشينج','BJ40':'بي جي','BJ30':'بي جي','X55':'اكس','T77':'تي','B70':'بي','T99':'تي','Accord':'اكورد','Civic':'سيفيك','CR-V':'سي ار في','Pilot':'بايلوت','City':'سيتي','Pajero':'باجيرو','Outlander':'اوتلاندر','ASX':'اي اس اكس','Xpander':'اكسباندر','L200':'ال','Tank 300':'تانك','Tank 500':'تانك','Tank 700':'تانك','Poer':'باور','Swift':'سويفت','Baleno':'بالينو','Jimny':'جيمني','Grand Vitara':'جراند فيتارا','Fronx':'فرونكس','Territory':'تيريتوري','Everest':'ايفرست','Explorer':'اكسبلورر','F-150':'اف','Mustang':'موستانج','Captiva':'كابتيفا','Groove':'جروف','Tahoe':'تاهو','Silverado':'سيلفرادو','Corvette':'كورفيت','Defender':'ديفندر','Discovery':'ديسكفري','Range Rover':'رينج روفر','Evoque':'ايفوك','Velar':'فيلار'};
+function srNorm(s){return String(s||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ة/g,'ه').replace(/[ً-ٰ]/g,'').replace(/\s+/g,' ').trim()}
+function srHay(c){return srNorm(c.brand+' '+c.model+' '+c.trim+' '+(SR_BRAND_AR[c.brand]||'')+' '+(SR_MODEL_AR[c.model]||''))}
+function srMatchQ(c,q){const toks=srNorm(q).split(' ').filter(Boolean);if(!toks.length)return true;const hay=srHay(c),lat=(c.brand+' '+c.model+' '+c.trim).toLowerCase();return toks.every(t=>hay.indexOf(t)>=0||lat.indexOf(t)>=0)}
+function srSearchInput(){srRender();srSuggest()}
+function srSuggest(){const box=$('srSuggest');if(!box)return;const q=($('srQ').value||'').trim();
+ if(q.length<2){box.classList.remove('on');box.innerHTML='';return}
+ const list=SR_CARS.filter(c=>srMatchQ(c,q)).slice(0,8);
+ if(!list.length){box.classList.remove('on');box.innerHTML='';return}
+ box.innerHTML=list.map(c=>`<button type="button" onmousedown="srSuggestGo('${c.id}')"><img src="${esc(c.imgs[0])}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><span class="sn">${esc(c.brand+' '+c.model)} ${c.year}</span><br><span class="sm">${esc(c.trim)}</span></span><span class="sb ${c.stock==='request'?'req':''}">${c.stock==='request'?B('On request','عند الطلب'):B('Available','متوفرة')}</span></button>`).join('');
+ box.classList.add('on')}
+function srSuggestGo(id){const box=$('srSuggest');if(box){box.classList.remove('on');box.innerHTML=''}srOpenDetail(id)}
+document.addEventListener('click',e=>{const box=$('srSuggest');if(box&&box.classList.contains('on')&&!e.target.closest('.srQWrap'))box.classList.remove('on')});
+/* --- 2b. Visual body-type picker --- */
+const SR_BODY_SVG={'':'<path d="M3 19 L9 18 L14 11 Q16 8 24 8 L36 8 Q43 8 48 12 L54 17 L61 18 L61 21 L3 21 Z"/><circle cx="17" cy="21" r="3.4"/><circle cx="47" cy="21" r="3.4"/>',
+'Sedan':'<path d="M3 19 L9 18 L14 11 Q16 8 24 8 L36 8 Q43 8 48 12 L54 17 L61 18 L61 21 L3 21 Z"/><circle cx="17" cy="21" r="3.4"/><circle cx="47" cy="21" r="3.4"/>',
+'SUV':'<path d="M4 21 L4 11 Q4 7 9 7 L44 7 Q50 7 54 10 L60 14 L60 21"/><path d="M11 7 L11 14 L53 14"/><circle cx="17" cy="21" r="3.4"/><circle cx="47" cy="21" r="3.4"/>',
+'Pickup':'<path d="M3 21 L3 13 L20 13 L26 7 L42 7 L42 21"/><path d="M42 12 L61 12 L61 21"/><circle cx="15" cy="21" r="3.4"/><circle cx="50" cy="21" r="3.4"/>',
+'Hatchback':'<path d="M4 21 L9 13 Q12 8 22 8 L36 8 Q47 8 53 13 L58 18 L60 21"/><circle cx="17" cy="21" r="3.4"/><circle cx="46" cy="21" r="3.4"/>',
+'Coupe':'<path d="M3 21 L11 16 Q22 8 37 9 Q50 10 59 16 L61 21"/><circle cx="17" cy="21" r="3.4"/><circle cx="47" cy="21" r="3.4"/>',
+'MPV':'<path d="M4 21 L6 10 Q7 6 13 6 L42 6 Q51 6 56 11 L60 15 L60 21"/><path d="M12 6 L12 13 L54 13"/><circle cx="17" cy="21" r="3.4"/><circle cx="47" cy="21" r="3.4"/>'};
+function srSetBody(t){srBodyFilter=t;const s=$('srFBody');if(s)s.value=t;srRender()}
+/* --- 3. Collections --- */
+const SR_LUX=['Lexus','Mercedes-Benz','BMW','Audi','Porsche','Land Rover','Jaguar','Genesis','Cadillac','Infiniti','Maserati','Bentley','Aston Martin','Ferrari','Lamborghini','McLaren','Rolls-Royce','Lotus','Lincoln','Volvo','Hongqi','Alfa Romeo'];
+const SR_COLS=[
+ {id:'ev',icon:'⚡',en:'Electric & Hybrid',ar:'كهربائية وهجينة',descEn:'Electric cars and hybrids — lower running costs, smooth and quiet.',descAr:'سيارات كهربائية وهجينة — تكلفة تشغيل أقل وقيادة سلسة وهادئة.',test:c=>/electric|hybrid/i.test((c.specs&&c.specs.Fuel)||'')},
+ {id:'pickup',icon:'🛻',en:'Pickup Trucks',ar:'شاحنات بيك أب',descEn:'Work-ready pickups for business, sites and weekend adventures.',descAr:'بيك أب جاهزة للعمل والمشاريع ومغامرات نهاية الأسبوع.',test:c=>c.body==='Pickup'},
+ {id:'luxury',icon:'💎',en:'Luxury',ar:'فاخرة',descEn:'Premium and luxury brands — flagship comfort, tech and presence.',descAr:'علامات فاخرة ومميزة — راحة وتقنية وحضور من الطراز الأول.',test:c=>SR_LUX.indexOf(c.brand)>=0},
+ {id:'family7',icon:'👨‍👩‍👧‍👦',en:'Family 7-Seaters',ar:'عائلية 7 مقاعد',descEn:'Seven seats and more — room for the whole family and everything they bring.',descAr:'سبعة مقاعد وأكثر — مساحة لكل العائلة وكل ما تحملونه.',test:c=>parseInt((c.specs&&c.specs.Seats)||'0',10)>=7},
+ {id:'y2027',icon:'✨',en:'New 2027 Models',ar:'موديلات 2027 الجديدة',descEn:'The newest 2027 models, added as they are released.',descAr:'أحدث موديلات 2027، تُضاف فور صدورها.',test:c=>c.year===2027}];
+function srColCars(col){return SR_CARS.filter(col.test)}
+function srRenderCols(){const el=$('srCols');if(!el)return;el.innerHTML=SR_COLS.map(col=>{const cars=srColCars(col);const img=cars.length?cars[0].imgs[0]:'';return `<div class="srColCard" onclick="srOpenPage('col:${col.id}')">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="sc"></div><div class="ct"><b>${col.icon} ${B(col.en,col.ar)}</b><span>${cars.length} ${B('cars','سيارة')}</span></div></div>`}).join('')}
+function srColPage(id){const col=SR_COLS.find(x=>x.id===id);if(!col)return;const cars=srColCars(col);
+ srPageShow(col.en,`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Collections','المجموعات')} › ${B(col.en,col.ar)}</div>
+ <div class="srBanner"><h1>${col.icon} ${B(col.en,col.ar)}</h1><p>${B(col.descEn,col.descAr)}</p></div>
+ ${cars.length?`<div class="srGrid">${cars.map(srCard).join('')}</div>`:`<div class="emptyBox"><div class="big">${col.icon}</div><p><b>${B('Nothing here yet','لا شيء هنا بعد')}</b><br><span class="muted">${B('Ask us — we sell all cars and can source it for you.','اسألنا — نبيع جميع أنواع السيارات ونقدر نوفرها لك.')}</span></p></div>`}
+ <div class="srSeeAlso"><span>${B('More collections:','مجموعات أخرى:')}</span>${SR_COLS.filter(x=>x.id!==id).map(x=>`<a onclick="srOpenPage('col:${x.id}')">${B(x.en,x.ar)}</a>`).join('')}</div>`)}
+/* --- 4. Gallery lightbox --- */
+let srLbIdx=0,srLbScale=1;
+function srLbOpen(i){if(!srDetailCar||!srGalImgs.length)return;srLbIdx=(typeof i==='number'&&i>=0&&i<srGalImgs.length)?i:0;srLbScale=1;const lb=$('srLb');if(!lb)return;lb.classList.add('on');lb.setAttribute('aria-hidden','false');const zb=$('srLbZoomBtn');if(zb)zb.textContent=B('🔍 Zoom','🔍 تكبير');const cb=$('srLbCloseBtn');if(cb)cb.textContent=B('✕ Close','✕ إغلاق');srLbShow()}
+function srLbShow(){const img=$('srLbImg');if(!img)return;img.src=srGalImgs[srLbIdx];img.style.transform='scale('+srLbScale+')';const n=$('srLbCount');if(n)n.textContent=(srLbIdx+1)+' / '+srGalImgs.length;const cap=$('srLbCap');if(cap)cap.textContent=srDetailCar?srGalCap(srLbIdx,srDetailCar):''}
+function srLbNav(d){if(!srGalImgs.length)return;srLbIdx=(srLbIdx+d+srGalImgs.length)%srGalImgs.length;srLbScale=1;srLbShow();srGal(srLbIdx)}
+function srLbClose(){const lb=$('srLb');if(lb){lb.classList.remove('on');lb.setAttribute('aria-hidden','true')}}
+function srLbZoom(){srLbScale=srLbScale>1?1:2.2;const img=$('srLbImg');if(img)img.style.transform='scale('+srLbScale+')'}
+(function(){const st=$('srLbStage');if(!st)return;let tx=null;
+ st.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+ st.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(srLbScale<=1&&Math.abs(dx)>42)srLbNav(dx<0?1:-1)},{passive:true});
+ st.addEventListener('wheel',e=>{e.preventDefault();srLbScale=Math.min(3,Math.max(1,srLbScale+(e.deltaY<0?0.2:-0.2)));const img=$('srLbImg');if(img)img.style.transform='scale('+srLbScale+')'},{passive:false});
+ st.addEventListener('dblclick',()=>srLbZoom())})();
+document.addEventListener('keydown',e=>{const lb=$('srLb');
+ if(lb&&lb.classList.contains('on')){const rtl=document.documentElement.dir==='rtl';
+  if(e.key==='Escape')srLbClose();else if(e.key==='ArrowRight')srLbNav(rtl?-1:1);else if(e.key==='ArrowLeft')srLbNav(rtl?1:-1);return}
+ if(e.key==='Escape'&&document.body.classList.contains('sr')&&$('srDetail')&&$('srDetail').classList.contains('on'))srCloseDetail()});
+/* --- 5. Share + printable spec sheet --- */
+function srShareWa(c){const url=location.origin+location.pathname+'#car-'+c.id;const msg=B('Check out this ','شاهد هذه السيارة: ')+c.brand+' '+c.model+' '+c.year+' ('+c.trim+') '+B('at Majestic Cars, Arad — Call for Price: ','في الفخامة للسيارات، عراد — اتصل للسعر: ')+url;return 'https://wa.me/?text='+encodeURIComponent(msg)}
+function srDeepLink(){try{const m=(location.hash||'').match(/^#car-(.+)$/);if(m&&document.body.classList.contains('sr')&&srCar(m[1]))srOpenDetail(m[1])}catch(e){}}
+window.addEventListener('load',()=>setTimeout(srDeepLink,80));
+function srBuildPrint(c){const el=$('srPrintSheet');if(!el||!c)return;const rows=Object.entries(c.specs).map(([k,v])=>`<div><span>${esc(srLang==='ar'?(SR_SPEC_AR[k]||k):k)}</span><b>${esc(v)}</b></div>`).join('');
+ el.innerHTML=`<div class="srPsHead"><img src="/logo.png" alt=""><div><div style="font-size:22px;font-weight:800;color:#0a2540">Majestic Cars | الفخامة للسيارات</div><div style="font-size:12.5px;color:#555">${B('Majestic Car Centre · Building 1518, Road 4338, Arad, Bahrain','مركز الفخامة للسيارات · مبنى 1518، طريق 4338، عراد، البحرين')}</div></div></div>
+ <h1 style="font-size:24px;margin:16px 0 2px;color:#0a2540">${esc(c.brand+' '+c.model)} ${esc(c.trim)} — ${c.year}</h1>
+ <div style="font-size:13px;color:#555">${c.stock==='request'?B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك'):B('Available at the showroom','متوفرة في المعرض')} · ${B('Call for Price','اتصل للسعر')}</div>
+ <div class="srPsPhotos">${c.imgs.slice(0,4).map(u=>`<img src="${esc(u)}" alt="">`).join('')}</div>
+ <h3 style="margin:16px 0 4px;color:#0a2540">${B('Specifications','المواصفات')}</h3><div class="srPsGrid">${rows}</div>
+ <h3 style="margin:16px 0 4px;color:#0a2540">${B('Features','المميزات')}</h3><div style="font-size:13px">${c.features.map(f=>esc(f)).join(' · ')}</div>
+ ${c.colors&&c.colors.length?`<h3 style="margin:16px 0 4px;color:#0a2540">${B('Available colours','الألوان المتوفرة')}</h3><div style="font-size:13px">${c.colors.map(x=>esc(x[0])).join(' · ')}</div>`:''}
+ <div style="margin-top:18px;border-top:3px solid #0a2540;padding-top:10px;font-size:13.5px"><b>${B('Call for Price','اتصل للسعر')}</b> — ${B('Showroom','المعرض')} 17466663 · ${B('New cars & financing (WhatsApp)','سيارات جديدة وتمويل (واتساب)')} 66991113 · ${B('Used cars (WhatsApp)','سيارات مستعملة (واتساب)')} 66995777<br><span style="color:#555;font-size:12px">${B('Zero down payment financing available on new cars — up to 7 years, subject to bank approval. Prices are confirmed on call.','تمويل بدون دفعة أولى متاح على السيارات الجديدة — حتى 7 سنوات، حسب موافقة البنك. الأسعار تُؤكد عند الاتصال.')}</span></div>`}
+function srPrintSpec(){if(!srDetailCar)return;srBuildPrint(srDetailCar);document.body.classList.add('srPrint');const done=()=>{document.body.classList.remove('srPrint')};window.addEventListener('afterprint',done,{once:true});setTimeout(done,2000);window.print()}
+/* --- 7. Trade-in valuation (inside car detail) --- */
+function srTradeSend(){const c=srDetailCar;if(!c)return;const g=id=>{const el=$(id);return el?el.value.trim():''};
+ if(!g('tiModel')){toast(B('Please add your car model','فضلاً أضف نوع سيارتك'));return}
+ const ar=srLang==='ar';
+ const msg=[ar?('أرغب باستبدال سيارتي مقابل '+c.brand+' '+c.model+' '+c.year+' ('+c.trim+')'):('I want to trade in my car towards the '+c.brand+' '+c.model+' '+c.year+' ('+c.trim+')'),
+  (ar?'سيارتي: ':'My car: ')+g('tiModel'),(ar?'السنة: ':'Year: ')+g('tiYear'),(ar?'الممشى (كم): ':'Mileage (km): ')+g('tiMiles')].join('\n');
+ window.open('https://wa.me/97366995777?text='+encodeURIComponent(msg),'_blank')}
+/* --- 8. How sourcing works --- */
+function srSourceSteps(full){const steps=[[B('Ask us','اسألنا'),B('WhatsApp the car you want — model, year and trim.','راسلنا واتساب بالسيارة التي تريدها — الموديل والسنة والفئة.')],[B('We source it','نوفرها لك'),B('We find it through our network of agents and dealers.','نجدها عبر شبكتنا من الوكلاء والموزعين.')],[B('Inspection & paperwork','الفحص والأوراق'),B('The car is checked, and all paperwork and registration is handled.','تُفحص السيارة وتُجهَّز كل الأوراق والتسجيل.')],[B('Delivery','التسليم'),B('Collect from Arad — financing arranged first if it is a new car.','استلمها من عراد — والتمويل يُرتَّب مسبقاً إذا كانت جديدة.')]];
+ if(full)return `<div class="srSteps">${steps.map((s,i)=>`<div class="st"><div class="n">${i+1}</div><b>${s[0]}</b><p class="muted" style="margin:4px 0 0">${s[1]}</p></div>`).join('')}</div>`;
+ return `<div class="srStepsMini">${steps.map((s,i)=>`<div class="ms"><span class="n">${i+1}</span><b>${s[0]}</b>${s[1]}</div>`).join('')}</div>`}
+/* --- 10. PWA hint / back-to-top / sticky offset --- */
+let srDefPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();srDefPrompt=e;srA2HSCheck()});
+function srA2HSCheck(){try{if(localStorage.getItem('sr_a2hs_off'))return}catch(e){}
+ if(!document.body.classList.contains('sr'))return;
+ const b=$('srA2HS');if(!b)return;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent||'')&&!window.navigator.standalone;
+ if(srDefPrompt||ios){const sp=$('srA2HSTxt');if(sp)sp.innerHTML=srDefPrompt?B('📲 <b>Majestic Cars</b> — install our app for faster access.','📲 <b>الفخامة للسيارات</b> — ثبّت التطبيق لوصول أسرع.'):B('📲 <b>Majestic Cars</b> — tap Share, then “Add to Home Screen”.','📲 <b>الفخامة للسيارات</b> — اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».');
+  const go=$('srA2HSGo');if(go)go.style.display=srDefPrompt?'':'none';b.classList.add('on')}}
+function srA2HSInstall(){if(!srDefPrompt)return;srDefPrompt.prompt();srDefPrompt.userChoice.then(()=>{srDefPrompt=null;srA2HSOff()})}
+function srA2HSOff(){const b=$('srA2HS');if(b)b.classList.remove('on');try{localStorage.setItem('sr_a2hs_off','1')}catch(e){}}
+function srHdrVar(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdrH',h.offsetHeight+'px')}
+window.addEventListener('resize',srHdrVar);
+window.addEventListener('load',()=>{srHdrVar();setTimeout(srHdrVar,400);setTimeout(srA2HSCheck,1200)});
+window.addEventListener('scroll',()=>{const b=$('srTopBtn');if(b)b.classList.toggle('on',document.body.classList.contains('sr')&&window.scrollY>650)},{passive:true});
+
 function srOpenInfo(){try{
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Bahrain',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
  const g={};parts.forEach(p=>g[p.type]=p.value);
@@ -1892,6 +2106,9 @@ function srAboutPage(){if(srLang==='ar'){srPageShow('Know Us',`<div class="crumb
  <p>يُرتَّب التمويل عبر بنوك وشركات التمويل في البحرين — بما فيه خيارات بدون دفعة أولى وأقساط حتى 7 سنوات على السيارات الجديدة، حسب موافقة البنك. كما نقيم سيارتك الحالية ونشتريها، وندير مزادات مباشرة للسيارات ولوحات الأرقام البحرينية في وضع المزاد.</p></div>
  <div class="srPartners"><span>🚗 كل العلامات تحت سقف واحد</span><span>🏦 بدون دفعة أولى*</span><span>🔄 الاستبدال ونشتري سيارتك</span><span>🔨 مزادات مباشرة للسيارات واللوحات</span></div>
  <p class="muted" style="font-size:12.5px">*حسب موافقة البنك.</p>
+ <h3 style="margin-top:20px">كيف نوفر سيارتك</h3>
+ <p class="muted">تبحث عن سيارة غير متوفرة في المعرض؟ نبيع جميع أنواع السيارات — وهذه خطوات توفيرها لك:</p>
+ ${srSourceSteps(true)}
  <h3 style="margin-top:20px">زرنا</h3>
  <p>مركز الفخامة للسيارات، مبنى 1518، طريق 4338، عراد، البحرين<br><span class="muted">السبت – الخميس 8:30 صباحاً – 8:30 مساءً · الجمعة 4:30 – 8:00 مساءً</span></p>
  <div class="srBtns"><a class="btn" style="text-decoration:none" href="tel:+97317466663">☎ 17466663</a><a class="btn waB" style="text-decoration:none" href="https://wa.me/97366991113" target="_blank" rel="noopener">واتساب</a><a class="btn gold" style="text-decoration:none" onclick="srClosePage();setMode('auction')">زر المزاد</a></div>
@@ -1902,6 +2119,9 @@ function srAboutPage(){if(srLang==='ar'){srPageShow('Know Us',`<div class="crumb
  <p>Financing is arranged through Bahrain's banks and finance companies — including zero down payment options and installments up to 7 years on new cars, subject to bank approval. We also value and buy your current car, and run live auctions for cars and Bahrain number plates in Auction mode.</p></div>
  <div class="srPartners"><span>🚗 All brands under one roof</span><span>🏦 Zero down payment*</span><span>🔄 Trade-in &amp; we buy your car</span><span>🔨 Live car &amp; plate auctions</span></div>
  <p class="muted" style="font-size:12.5px">*Subject to bank approval.</p>
+ <h3 style="margin-top:20px">How sourcing works</h3>
+ <p class="muted">Looking for a car that is not in stock? We sell all cars — here is how we get it for you:</p>
+ ${srSourceSteps(true)}
  <h3 style="margin-top:20px">Visit us</h3>
  <p>Majestic Car Centre, Building 1518, Road 4338, Arad, Bahrain<br><span class="muted">Saturday–Thursday 8:30am–8:30pm · Friday 4:30pm–8:00pm</span></p>
  <div class="srBtns"><a class="btn" style="text-decoration:none" href="tel:+97317466663">☎ 17466663</a><a class="btn waB" style="text-decoration:none" href="https://wa.me/97366991113" target="_blank" rel="noopener">WhatsApp</a><a class="btn gold" style="text-decoration:none" onclick="srClosePage();setMode('auction')">Visit the Auction</a></div>
@@ -1956,7 +2176,8 @@ const SR_AR={
 'Rated by our customers':'تقييم عملائنا','Google rating':'تقييم Google','rating on Google':'التقييم على Google',
 'Majestic Car Centre is rated 4.8 out of 5 by customers on Google.':'مركز الفخامة للسيارات حاصل على تقييم 4.8 من 5 من عملائنا على Google.',
 'Read our Google reviews':'اقرأ تقييمنا على Google',
-'Majestic Cars — New & Used Cars, Car Financing & Live Auctions in Arad, Bahrain':'الفخامة للسيارات — سيارات جديدة ومستعملة وتمويل ومزادات مباشرة في عراد، البحرين'};
+'Majestic Cars — New & Used Cars, Car Financing & Live Auctions in Arad, Bahrain':'الفخامة للسيارات — سيارات جديدة ومستعملة وتمويل ومزادات مباشرة في عراد، البحرين',
+'In our showroom now':'الآن في معرضنا','Available today in Arad — come and see them in person':'متوفرة اليوم في عراد — تعال وشاهدها بنفسك','Recently viewed':'شاهدت مؤخراً','Cars you looked at':'سيارات اطلعت عليها','Collections':'المجموعات','Curated picks from our full range':'مختارات من مجموعتنا الكاملة','✨ Collections':'✨ المجموعات','Electric & Hybrid':'كهربائية وهجينة','Pickup Trucks':'شاحنات بيك أب','Luxury':'فاخرة','Family 7-Seaters':'عائلية 7 مقاعد','New 2027 Models':'موديلات 2027 الجديدة','📍 Get directions':'📍 الاتجاهات','Get directions':'الاتجاهات'};
 const SR_AR_REV={};for(const k in SR_AR)SR_AR_REV[SR_AR[k]]=k;
 const SR_SPEC_AR={'Year':'السنة','Engine':'المحرك','Power':'القوة','Transmission':'ناقل الحركة','Drivetrain':'نظام الدفع','Fuel':'الوقود','Mileage':'الممشى','Seats':'المقاعد','Wheels':'العجلات','Fuel economy':'استهلاك الوقود','Range':'المدى','Battery':'البطارية'};
 const SR_CAP_AR={'Front view':'الواجهة الأمامية','Rear view':'الخلفية','Side profile':'الجانب','Interior — dashboard':'الداخلية — لوحة القيادة','Interior — seats':'الداخلية — المقاعد','Interior — cockpit':'الداخلية — المقصورة','Interior view':'الداخلية','Exterior view':'الخارجية','Exterior angle':'زاوية خارجية','Front angle':'زاوية أمامية','Rear angle':'زاوية خلفية','Engine detail':'تفاصيل المحرك','Detail view':'تفصيل','Detail — tail lamp':'تفصيل — المصباح الخلفي','Boot / detail':'الصندوق / تفصيل','Dashboard':'لوحة القيادة'};
@@ -1974,7 +2195,7 @@ function srWalkText(root,map){if(!root)return;const w=document.createTreeWalker(
 function srSetLang(l){srLang=l;const sr=document.body.classList.contains('sr');
  if(sr){document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}
  const suf=document.querySelector('#srStats [data-suffix]');if(suf)suf.dataset.suffix=l==='ar'?' سنوات':' yrs';
- srRenderBrands();srBuildSlides();srRender();srCalc();
+ srRenderBrands();srBuildSlides();srRender();srRenderSpot();srRenderCols();srRenderRecent();srCalc();srA2HSCheck();
  const map=l==='ar'?SR_AR:SR_AR_REV;
  [document.querySelector('header .srNav'),$('srDrawerWrap'),$('view-showroom'),document.querySelector('.modeSwitch')].forEach(r=>srWalkText(r,map));
  const ph=l==='ar'?SR_PH_AR:SR_PH_EN;for(const id in ph){const el=$(id);if(el)el.placeholder=ph[id]}
