@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Majestic Auction | مزاد الفخامة للسيارات</title>
-<meta name="description" content="Majestic Auction — Bahrain cars and number plates by Majestic Cars, Arad. Customers bid and buy; only Majestic Cars sells.">
+<title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
+<meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing, trade-in, plus live auctions for cars and Bahrain number plates.">
 <meta name="theme-color" content="#0a2540"><link rel="manifest" href="/manifest.json"><link rel="icon" type="image/png" href="/logo.png"><link rel="apple-touch-icon" href="/logo.png">
 <style>
 :root{--navy:#0a2540;--navy2:#10365c;--red:#ce1126;
@@ -179,10 +179,116 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:28px}
 .toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:120;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.25);max-width:92vw;text-align:center}
 @media(max-width:640px){.logo b{font-size:18px}.hbtns .ghost{padding:7px 10px}.detailBody h1{font-size:22px}.priceCard .price{font-size:26px}}
 .bottomNav button i{font-style:normal}
-</style></head><body>
+/* ================= SHOWROOM ================= */
+:root{--gold:#c9a227;--gold2:#b08d1e}
+.modeSwitch{max-width:1100px;margin:0 auto;padding:0 16px 12px;display:flex}
+.modeSwitch .segWrap{display:flex;background:#eef0f3;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;width:100%}
+@media(min-width:640px){.modeSwitch .segWrap{width:auto}}
+.modeSwitch button{flex:1;border:0;background:transparent;padding:10px 26px;border-radius:999px;font-weight:800;font-size:15px;color:var(--mut);white-space:nowrap}
+.modeSwitch button.on{background:var(--navy);color:#fff;box-shadow:var(--shadow)}
+@media(min-width:640px){.modeSwitch button{flex:0 0 auto}}
+body.sr #view-home,body.sr #subMain,body.sr footer,body.sr .bottomNav,body.sr .waFloat{display:none!important}
+#view-showroom{display:none}
+body.sr #view-showroom{display:block}
+.srHero{position:relative;max-width:1100px;margin:16px auto 0;padding:0 16px}
+.srHeroTrack{position:relative;border-radius:18px;overflow:hidden;background:var(--navy);min-height:300px}
+.srSlide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.srSlide.on{opacity:1;pointer-events:auto}
+.srSlide img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.srSlide .scrim2{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,24,44,.82) 0%,rgba(6,24,44,.45) 55%,rgba(6,24,44,.05) 100%)}
+[dir=rtl] .srSlide .scrim2{background:linear-gradient(-90deg,rgba(6,24,44,.82) 0%,rgba(6,24,44,.45) 55%,rgba(6,24,44,.05) 100%)}
+.srSlide .cap{position:absolute;inset-inline-start:26px;bottom:30px;color:#fff;max-width:560px;z-index:2;padding-inline-end:20px}
+.srSlide .cap .kick{color:var(--gold);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.srSlide .cap h2{font-size:clamp(26px,4.5vw,42px);margin:.15em 0 .25em;line-height:1.08}
+.srSlide .cap p{margin:0 0 14px;color:#dbe4ee;font-size:clamp(14px,2vw,16.5px)}
+.srHeroBox{position:relative;height:min(58vw,440px)}
+@media(max-width:640px){.srHeroBox{height:340px}.srSlide .cap{bottom:20px;inset-inline-start:18px}}
+.srDots{position:absolute;bottom:14px;inset-inline-end:18px;display:flex;gap:7px;z-index:3}
+.srDots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.45);padding:0}
+.srDots button.on{background:var(--gold);width:26px;border-radius:99px}
+.srArrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(6,24,44,.45);color:#fff;font-size:17px;display:grid;place-items:center}
+.srArrow.prev{inset-inline-start:14px}.srArrow.next{inset-inline-end:14px}
+.srBtns{display:flex;gap:9px;flex-wrap:wrap}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#12233a}
+.btn.waB{background:#1faa55;border-color:#1faa55;color:#fff}
+.btn.lineB{background:transparent;border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.srSearch{max-width:1100px;margin:16px auto 0;padding:0 16px}
+.srSearch .panel{margin:0;display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:820px){.srSearch .panel{grid-template-columns:2fr 1fr 1fr 1fr auto;align-items:end}}
+.srSearch label{margin:0}
+.srBrands{max-width:1100px;margin:8px auto 0;padding:0 16px}
+.srBrandGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:640px){.srBrandGrid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:960px){.srBrandGrid{grid-template-columns:repeat(6,1fr)}}
+.srBrand{border:1px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px 13px;text-align:center;cursor:pointer;box-shadow:var(--shadow)}
+.srBrand:hover{border-color:var(--gold)}
+.srBrand .bl{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:.02em;line-height:1}
+.srBrand .bn{font-size:13px;font-weight:700;margin-top:6px}
+.srBrand .bc{font-size:11.5px;color:var(--mut)}
+.srSec{max-width:1100px;margin:26px auto 0;padding:0 16px}
+.srSecHead{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.srSecHead h2{font-size:21px;margin:0}
+.srSecHead .muted{font-size:13px}
+.srSecHead a{margin-inline-start:auto;font-weight:700;font-size:13.5px;cursor:pointer}
+.srFeat{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.srFeat .srCard{flex:0 0 min(78vw,320px);scroll-snap-align:start}
+.srGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 0 8px}
+@media(min-width:760px){.srGrid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.srCard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.srCard:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(16,24,40,.06),0 14px 32px rgba(16,24,40,.07)}
+.srCard .media{aspect-ratio:16/10}
+.srCard .body{padding:12px 14px 14px}
+.srCard h3{font-size:15.5px;margin:2px 0 4px;line-height:1.3}
+.badgeAvail{position:absolute;top:10px;inset-inline-start:10px;background:var(--ok);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;z-index:2}
+.badgeNew{position:absolute;top:10px;inset-inline-end:10px;background:var(--gold);color:#12233a;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;z-index:2}
+.callPrice{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.srCardBtns{display:flex;gap:7px;margin-top:10px}
+.srCardBtns a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 4px;border-radius:9px;border:1px solid var(--navy);color:var(--navy);background:#fff}
+.srCardBtns a.wa{border-color:#1faa55;background:#1faa55;color:#fff}
+.srFilters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 2px}
+.srWhy{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:12px}
+.srWhy .step .ic{font-size:22px;margin-bottom:6px}
+.srFin{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 70%);border-radius:18px;color:#fff;padding:28px 24px;margin-top:14px;position:relative;overflow:hidden}
+.srFin:after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:rgba(201,162,39,.16)}
+.srFin h2{margin-top:0;font-size:23px}
+.srFin p{color:#dbe4ee;max-width:640px}
+.srFin .gold{color:var(--gold);font-weight:800}
+.srSvc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
+.srSvc .panel{margin:0}
+.srSvc h3{margin-top:4px}
+.srQuote{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;box-shadow:var(--shadow)}
+.srQuote p{font-size:15px;margin:4px 0 10px}
+.srQuote .who{font-weight:800;color:var(--navy)}
+.srQuote .stars{color:var(--gold);letter-spacing:2px}
+.srFoot{background:var(--navy);color:#cdd8e4;margin-top:34px}
+.srFootIn{max-width:1100px;margin:auto;padding:30px 16px;display:grid;gap:24px;grid-template-columns:1fr}
+@media(min-width:820px){.srFootIn{grid-template-columns:1.4fr 1fr 1fr}}
+.srFoot h3{color:#fff;margin-top:0}
+.srFoot a{color:#fff;font-weight:600;text-decoration:none}
+.srFoot .fb{color:#fff;font-size:18px;font-weight:800}
+.srFoot .gold{color:var(--gold)}
+.srWaFloat{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline-end:14px;z-index:60;background:#1faa55;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;box-shadow:0 8px 22px rgba(16,24,40,.22);font-size:14px;display:none}
+body.sr .srWaFloat{display:block}
+/* showroom detail */
+.srDetail{position:fixed;inset:0;z-index:85;background:var(--bg);display:none;flex-direction:column}
+.srDetail.on{display:flex}
+.srGalThumbs{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;max-width:860px;margin:auto}
+.srGalThumbs img{width:84px;height:60px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer}
+.srGalThumbs img.on{border-color:var(--gold)}
+.srPriceCard{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.srPriceCard .cp{font-size:24px;font-weight:800;color:var(--navy)}
+.srInfoList{margin:6px 0 0;padding-inline-start:20px}
+.srInfoList li{margin:5px 0}
+.srFeatList{columns:2;column-gap:26px;margin:6px 0 0;padding-inline-start:20px}
+@media(max-width:560px){.srFeatList{columns:1}}
+.srFeatList li{margin:5px 0;break-inside:avoid}
+.srFaq details{border-bottom:1px solid var(--line);padding:12px 0}
+.srFaq summary{font-weight:700;cursor:pointer}
+
+</style></head><body class="sr">
 <header><div class="hbar">
  <button class="logo" onclick="go('home')" aria-label="Majestic Auction">
-  <img src="/logo.png" alt="Majestic Cars logo"><span><b id="brand">Majestic Auction</b><small id="brandSub">Cars &amp; Bahrain number plates only</small></span>
+  <img src="/logo.png" alt="Majestic Cars logo"><span><b id="brand">Majestic Cars</b><small id="brandSub">الفخامة للسيارات · Showroom &amp; Auction</small></span>
  </button>
  <div class="hbtns">
   <button class="ghost" onclick="openHow()" id="howBtn" aria-label="How to deposit and bid" title="How to deposit &amp; bid">How it works</button>
@@ -190,7 +296,98 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:28px}
   <button class="btn small" onclick="go('account')" id="authBtn">Sign up / Log in</button>
   <button class="ghost" onclick="go('owner')" id="ownerBtn">Owner</button>
  </div>
-</div></header>
+</div><div class="modeSwitch"><div class="segWrap">
+ <button id="modeSr" class="on" onclick="setMode('showroom')">Showroom</button>
+ <button id="modeAuc" onclick="setMode('auction')">Auction</button>
+</div></div>
+</header>
+<!-- ================= SHOWROOM ================= -->
+<section id="view-showroom">
+ <div class="srHero"><div class="srHeroTrack"><div class="srHeroBox" id="srSlides"></div>
+  <button class="srArrow prev" onclick="srSlideMove(-1)" aria-label="Previous">‹</button>
+  <button class="srArrow next" onclick="srSlideMove(1)" aria-label="Next">›</button>
+  <div class="srDots" id="srDots"></div></div></div>
+
+ <div class="srSearch"><div class="panel">
+  <div><label for="srQ">Search cars</label><input id="srQ" placeholder="Search make or model — e.g. Corolla, Patrol, T2…" oninput="srRender()"></div>
+  <div><label for="srFBrand">Brand</label><select id="srFBrand" onchange="srRender()"></select></div>
+  <div><label for="srFBody">Body type</label><select id="srFBody" onchange="srRender()">
+   <option value="">All types</option><option>Sedan</option><option>SUV</option><option>Pickup</option><option>Hatchback</option></select></div>
+  <div><label for="srFYear">Year</label><select id="srFYear" onchange="srRender()">
+   <option value="">All years</option><option>2026</option><option>2025</option><option>2024</option></select></div>
+  <button class="btn gold" onclick="srReset()">Reset</button>
+ </div></div>
+
+ <div class="srBrands"><div class="srSecHead"><h2>Shop by brand</h2><span class="muted">We sell all cars — every major brand</span></div>
+  <div class="srBrandGrid" id="srBrands"></div></div>
+
+ <div class="srSec"><div class="srSecHead"><h2>Featured cars</h2><span class="muted">Hand-picked at the Arad showroom</span>
+  <a onclick="srScrollTo('srAll')">View all cars →</a></div>
+  <div class="srFeat" id="srFeat"></div></div>
+
+ <div class="srSec" id="srAll"><div class="srSecHead"><h2>All cars</h2><span class="muted" id="srCount"></span></div>
+  <div class="srFilters" id="srBodyChips"></div>
+  <div class="srGrid" id="srGrid"></div></div>
+
+ <div class="srSec"><div class="srSecHead"><h2>Why Majestic Cars?</h2></div>
+  <div class="srWhy">
+   <div class="step"><div class="ic">🏷️</div><b>Zero down payment</b><p>Financing with no down payment on new cars, with same-day bank approval — subject to bank approval.</p></div>
+   <div class="step"><div class="ic">🔄</div><b>Trade-in welcome</b><p>Bring your current car — we value it on the spot at the showroom and put it toward your next one.</p></div>
+   <div class="step"><div class="ic">💵</div><b>We buy your car</b><p>Selling only? We buy cars directly for cash with a fast, fair valuation in Arad.</p></div>
+   <div class="step"><div class="ic">🛡️</div><b>Checked &amp; covered</b><p>Inspected cars with agency warranty options and after-sales support from our own team.</p></div>
+  </div></div>
+
+ <div class="srSec"><div class="srFin"><h2>Financing made easy — <span class="gold">zero down payment</span></h2>
+  <p>Own your new car with installments up to <b>7 years</b> and same-day bank approval, subject to bank approval. Send us your details on WhatsApp and our financing team will check your eligibility and arrange the best available option.</p>
+  <div class="srBtns"><a class="btn gold" style="text-decoration:none" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars%2C%20I%20want%20financing%20details" target="_blank" rel="noopener">Apply on WhatsApp</a>
+  <a class="btn lineB" style="text-decoration:none" href="tel:+97317466663">Call 17466663</a></div></div></div>
+
+ <div class="srSec"><div class="srSecHead"><h2>Our services</h2></div>
+  <div class="srSvc">
+   <div class="panel"><h3>🚗 New &amp; used cars</h3><p class="muted">All types and brands — brand-new cars with financing, and quality used cars for cash.</p></div>
+   <div class="panel"><h3>🏦 Car financing</h3><p class="muted">Zero down payment, installments up to 7 years, same-day bank approval (subject to bank approval).</p></div>
+   <div class="panel"><h3>🔄 Trade-in</h3><p class="muted">Swap your old car toward any car in the showroom — valuation while you wait.</p></div>
+   <div class="panel"><h3>💵 We buy your car</h3><p class="muted">Instant valuation and cash purchase. WhatsApp us your car details and photos.</p></div>
+   <div class="panel"><h3>🔑 Rent-to-own</h3><p class="muted">Rent-to-own is available through National Finance (التمويل الوطني) — ask us for details.</p></div>
+   <div class="panel"><h3>🏆 Majestic Auction</h3><p class="muted">Cars and Bahrain number plates by live auction — switch to Auction mode above to bid.</p></div>
+  </div></div>
+
+ <div class="srSec"><div class="srSecHead"><h2>What our customers say</h2></div>
+  <div class="srSvc">
+   <div class="srQuote"><div class="stars">★★★★★</div><p>"Got my new car with zero down payment — the financing was arranged the same day. Smooth from start to finish."</p><div class="who">— Showroom customer, Arad</div></div>
+   <div class="srQuote"><div class="stars">★★★★★</div><p>"Traded in my old car and drove out in the new one the same evening. Fair price and no hassle."</p><div class="who">— Trade-in customer</div></div>
+   <div class="srQuote"><div class="stars">★★★★★</div><p>"Sold them my car for cash — valuation was quick and the money was sorted the same day."</p><div class="who">— Sold his car to Majestic</div></div>
+  </div></div>
+
+ <div class="srSec"><div class="panel"><h2>Visit the showroom</h2>
+  <p><b>Majestic Car Centre</b>, Building 1518, Road 4338, Arad, Bahrain<br>
+  <span class="muted">Open Saturday–Thursday 8:30am–8:30pm · Friday 4:30pm–8:00pm</span></p>
+  <div class="srBtns"><a class="btn" style="text-decoration:none" href="tel:+97317466663">☎ Showroom 17466663</a>
+  <a class="btn waB" style="text-decoration:none" href="https://wa.me/97366991113" target="_blank" rel="noopener">WhatsApp — New cars &amp; financing</a>
+  <a class="ghostd" style="text-decoration:none;display:grid;place-items:center" href="https://wa.me/97366995777" target="_blank" rel="noopener">WhatsApp — Used cars</a></div></div></div>
+
+ <div class="srFoot"><div class="srFootIn">
+  <div><div class="fb">Majestic Cars <span class="gold">|</span> الفخامة للسيارات</div>
+   <p>Majestic Car Centre, Building 1518, Road 4338, Arad, Bahrain.<br>New &amp; used cars, financing, trade-in — and live auctions for cars and Bahrain number plates.</p></div>
+  <div><h3>Contact</h3>
+   <p>Showroom: <a href="tel:+97317466663">17466663</a><br>
+   New cars &amp; financing: <a href="https://wa.me/97366991113" target="_blank" rel="noopener">66991113</a><br>
+   Used cars: <a href="https://wa.me/97366995777" target="_blank" rel="noopener">66995777</a><br>
+   Auction: <a href="https://wa.me/97336709990" target="_blank" rel="noopener">36709990</a></p></div>
+  <div><h3>Opening hours</h3>
+   <p>Saturday – Thursday<br>8:30am – 8:30pm<br><br>Friday<br>4:30pm – 8:00pm</p></div>
+ </div></div>
+ <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
+</section>
+
+<!-- showroom car detail -->
+<div class="srDetail" id="srDetail" aria-hidden="true">
+ <div class="detailTop">
+  <button onclick="srCloseDetail()" aria-label="Back">✕</button>
+  <span></span>
+ </div>
+ <div class="detailScroll" id="srDetailScroll"><div id="srDetailBody"></div></div>
+</div>
 
 <section id="view-home">
  <main>
@@ -954,4 +1151,151 @@ connectLive();
 setInterval(()=>{if(document.hidden)return;
   if(!es||es.readyState!==1)load(false,true)},2000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false,true)});
+
+/* ================= SHOWROOM ================= */
+const SR_WA_NEW='https://wa.me/97366991113', SR_WA_USED='https://wa.me/97366995777';
+const SR_CARS=[
+{id:'corolla',brand:'Toyota',model:'Corolla',year:2026,trim:'2.0L XLI',body:'Sedan',cond:'New',featured:true,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/1/17/TOYOTA_COROLLA_SEDAN_%28E210%29_China_%289%29.jpg','https://upload.wikimedia.org/wikipedia/commons/9/93/Toyota_Corolla_%28E210%29_sedan_IMG_4190.jpg','https://upload.wikimedia.org/wikipedia/commons/c/cd/TOYOTA_COROLLA_SEDAN_HYBRID_%28E210%29_CHINA_SPECIFICATION_INTERIOR.jpg'],
+ specs:{Year:'2026',Engine:'2.0L 4-cylinder petrol',Power:'169 hp',Transmission:'CVT automatic',Drivetrain:'Front-wheel drive',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'16-inch alloy','Fuel economy':'18.3 km/L'},
+ features:['Touchscreen with Apple CarPlay & Android Auto','Rear camera & parking sensors','Cruise control','Toyota Safety Sense','Keyless entry & push start','LED headlights'],
+ info:['Brand-new 2026 Corolla from the Arad showroom','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'camry',brand:'Toyota',model:'Camry',year:2026,trim:'2.5L GLE Hybrid',body:'Sedan',cond:'New',featured:true,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/4/47/2025_Toyota_Camry_Hybrid_LE_in_Celestial_Silver_Metallic%2C_front_left.jpg','https://upload.wikimedia.org/wikipedia/commons/9/94/2025_Toyota_Camry_Hybrid_LE_in_Celestial_Silver_Metallic%2C_rear_left.jpg','https://upload.wikimedia.org/wikipedia/commons/9/98/2025_Toyota_Camry_Hybrid_XSE_%28United_States%29_interior.png'],
+ specs:{Year:'2026',Engine:'2.5L hybrid',Power:'231 hp (combined)',Transmission:'e-CVT automatic',Drivetrain:'Front-wheel drive',Fuel:'Hybrid petrol',Mileage:'0 km',Seats:'5',Wheels:'18-inch alloy','Fuel economy':'27.7 km/L'},
+ features:['Hybrid system with EV mode','Leather seats','Touchscreen with Apple CarPlay','Adaptive cruise control','Blind spot monitor','Dual-zone climate control'],
+ info:['Brand-new 2026 Camry hybrid — the latest generation','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'patrol',brand:'Nissan',model:'Patrol',year:2025,trim:'3.5L V6 Twin-Turbo Platinum',body:'SUV',cond:'New',featured:true,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/4/42/Nissan_Patrol_Y63_3.5_V6T_LE_Granite_Black_-_front.jpg','https://upload.wikimedia.org/wikipedia/commons/4/44/Nissan_Patrol_Y63_3.5_V6T_LE_Granite_Black_-_rear.jpg','https://upload.wikimedia.org/wikipedia/commons/c/c1/Nissan_Patrol_Y63_3.5_V6T_LE_interior_view.jpg'],
+ specs:{Year:'2025',Engine:'3.5L V6 twin-turbo',Power:'425 hp',Transmission:'9-speed automatic',Drivetrain:'4WD',Fuel:'Petrol',Mileage:'0 km',Seats:'8',Wheels:'22-inch alloy','Fuel economy':'10.1 km/L'},
+ features:['Twin-turbo V6 power','Adaptive air suspension','14.3-inch infotainment display','Klipsch premium audio','360-degree camera','Power third-row seats'],
+ info:['The all-new Patrol — flagship Nissan SUV','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'xtrail',brand:'Nissan',model:'X-Trail',year:2026,trim:'2.5L SV 7-Seater',body:'SUV',cond:'New',featured:true,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/3/39/2023_Nissan_X-Trail_Ti_front.jpg','https://upload.wikimedia.org/wikipedia/commons/5/50/2023_Nissan_X-Trail_Ti_rear.jpg','https://upload.wikimedia.org/wikipedia/commons/3/35/Nissan_X-Trail_%28T33%29_1X7A7179.jpg'],
+ specs:{Year:'2026',Engine:'2.5L 4-cylinder petrol',Power:'181 hp',Transmission:'CVT automatic',Drivetrain:'4WD',Fuel:'Petrol',Mileage:'0 km',Seats:'7',Wheels:'18-inch alloy','Fuel economy':'15.2 km/L'},
+ features:['7 seats — family ready','Intelligent 4WD','ProPILOT driver assist','360-degree camera','Power tailgate','Tri-zone climate control'],
+ info:['Brand-new 2026 X-Trail with 7 seats','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'sunny',brand:'Nissan',model:'Sunny',year:2024,trim:'1.6L SV',body:'Sedan',cond:'New',featured:false,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/2/2f/2023_Nissan_Versa_%28N18%29_IMG_3105.jpg','https://upload.wikimedia.org/wikipedia/commons/c/c3/2020_Nissan_Versa_SV_1.6L%2C_rear_2.29.20.jpg','https://upload.wikimedia.org/wikipedia/commons/d/d6/2024_Nissan_Versa_interior.jpg'],
+ specs:{Year:'2024',Engine:'1.6L 4-cylinder petrol',Power:'118 hp',Transmission:'CVT automatic',Drivetrain:'Front-wheel drive',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'16-inch alloy','Fuel economy':'19.1 km/L'},
+ features:['Excellent fuel economy','Touchscreen display','Rear camera','Cruise control','Spacious boot','Bluetooth & USB'],
+ info:['Brand-new Sunny — the economical daily sedan','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'havalh9',brand:'Haval',model:'H9',year:2025,trim:'2.0T Super Luxury',body:'SUV',cond:'New',featured:true,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/7/77/Haval_H9_II_001.jpg','https://upload.wikimedia.org/wikipedia/commons/3/33/Haval_H9_II_002.jpg','https://upload.wikimedia.org/wikipedia/commons/d/d5/Haval_H9_II_003.jpg'],
+ specs:{Year:'2025',Engine:'2.0L turbo petrol',Power:'215 hp',Transmission:'8-speed automatic',Drivetrain:'4WD with low range',Fuel:'Petrol',Mileage:'0 km',Seats:'7',Wheels:'19-inch alloy','Fuel economy':'10.5 km/L'},
+ features:['True off-road 4WD with diff locks','7 seats','Panoramic sunroof','360-degree camera','Massage front seats','Tank turn mode'],
+ info:['New-generation Haval H9 — luxury off-roader','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'jetourt2',brand:'Jetour',model:'T2',year:2025,trim:'2.0T Beyond XWD',body:'SUV',cond:'New',featured:true,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Jetour_T2_2.0T_Beyond_XWD_Gobi_Beige_01.jpg/1280px-Jetour_T2_2.0T_Beyond_XWD_Gobi_Beige_01.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/New_Jetour_T2_%28Rear%29_in_Constantia%2C_Cape_Town.jpg/1280px-New_Jetour_T2_%28Rear%29_in_Constantia%2C_Cape_Town.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Jetour_T2_2.0T_Beyond_XWD_interior.jpg/1280px-Jetour_T2_2.0T_Beyond_XWD_interior.jpg'],
+ specs:{Year:'2025',Engine:'2.0L turbo petrol',Power:'254 hp',Transmission:'7-speed DCT automatic',Drivetrain:'XWD intelligent 4WD',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'20-inch alloy','Fuel economy':'11.9 km/L'},
+ features:['Boxy off-road design','15.6-inch central display','XWD all-terrain modes','Panoramic sunroof','360-degree camera','Ventilated seats'],
+ info:['Jetour T2 — the adventure SUV everyone is asking about','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'bj40',brand:'BAIC',model:'BJ40',year:2025,trim:'2.0T Flagship',body:'SUV',cond:'New',featured:false,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Beijing_BJ40_II_001.jpg/1280px-Beijing_BJ40_II_001.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Beijing_BJ40_II_012_%28cropped%29.jpg/1280px-Beijing_BJ40_II_012_%28cropped%29.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Beijing_BJ40_II_009_%28cropped%29.jpg/1280px-Beijing_BJ40_II_009_%28cropped%29.jpg'],
+ specs:{Year:'2025',Engine:'2.0L turbo petrol',Power:'241 hp',Transmission:'8-speed automatic',Drivetrain:'4WD part-time',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'17-inch alloy','Fuel economy':'10.2 km/L'},
+ features:['Removable roof panels','Off-road 4WD with crawl mode','Dual 12.8-inch displays','360-degree camera','Wading depth 750mm','Front & rear diff locks'],
+ info:['New-generation BAIC BJ40 — built for the rough stuff','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'bj30',brand:'BAIC',model:'BJ30',year:2026,trim:'1.5T Hybrid Flagship',body:'SUV',cond:'New',featured:false,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Beijing_BJ30_II_001.jpg/1280px-Beijing_BJ30_II_001.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Beijing_BJ30_II_002.jpg/1280px-Beijing_BJ30_II_002.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Beijing_BJ30_II_003.jpg/1280px-Beijing_BJ30_II_003.jpg'],
+ specs:{Year:'2026',Engine:'1.5L turbo hybrid',Power:'403 hp (combined)',Transmission:'2-speed DHT automatic',Drivetrain:'4WD',Fuel:'Hybrid petrol',Mileage:'0 km',Seats:'5',Wheels:'19-inch alloy','Fuel economy':'15.9 km/L'},
+ features:['Hybrid power with serious pace','14.6-inch central display','All-terrain control system','Panoramic sunroof','360-degree camera','Level 2 driver assist'],
+ info:['Brand-new 2026 BAIC BJ30 hybrid','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'mgzs',brand:'MG',model:'ZS',year:2025,trim:'1.5L Luxury',body:'SUV',cond:'New',featured:false,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_f_01012025.jpg/1280px-MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_f_01012025.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_h_01012025.jpg/1280px-MG_ZS_Hybrid%2B_Luxury_%28II%29_%E2%80%93_h_01012025.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/MG_ZS_%28crossover%2C_second_generation%29_Auto_Zuerich_2024_DSC_6684.jpg/1280px-MG_ZS_%28crossover%2C_second_generation%29_Auto_Zuerich_2024_DSC_6684.jpg'],
+ specs:{Year:'2025',Engine:'1.5L petrol',Power:'110 hp',Transmission:'CVT automatic',Drivetrain:'Front-wheel drive',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'17-inch alloy','Fuel economy':'17.2 km/L'},
+ features:['10.1-inch touchscreen','Apple CarPlay & Android Auto','Rear camera & sensors','Cruise control','Leather-style seats','Great value compact SUV'],
+ info:['New-generation MG ZS — smart family value','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'sonet',brand:'Kia',model:'Sonet',year:2024,trim:'1.5L EX',body:'SUV',cond:'New',featured:false,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/2024_Kia_Sonet_Zenith_%28Colombia%29_front_view.png/1280px-2024_Kia_Sonet_Zenith_%28Colombia%29_front_view.png','https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/2024_Kia_Sonet_Zenith_%28Colombia%29_rear_view_01.png/1280px-2024_Kia_Sonet_Zenith_%28Colombia%29_rear_view_01.png','https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/2025_Kia_Sonet_1.5_EX_dashboard%2C_07-19-2024.jpg/1280px-2025_Kia_Sonet_1.5_EX_dashboard%2C_07-19-2024.jpg'],
+ specs:{Year:'2024',Engine:'1.5L 4-cylinder petrol',Power:'113 hp',Transmission:'CVT (IVT) automatic',Drivetrain:'Front-wheel drive',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'16-inch alloy','Fuel economy':'17.5 km/L'},
+ features:['Compact SUV, easy to park','Touchscreen with smartphone connectivity','Rear camera','Drive mode select','Roof rails','LED daytime running lights'],
+ info:['Kia Sonet — the smart compact SUV','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']},
+{id:'lexuses',brand:'Lexus',model:'ES',year:2025,trim:'ES 350 Premier',body:'Sedan',cond:'New',featured:true,
+ imgs:['https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/2022_Lexus_ES_350_%28GSZ10%29_1X7A5794.jpg/1280px-2022_Lexus_ES_350_%28GSZ10%29_1X7A5794.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/2022_Lexus_ES_350_%28GSZ10%29_1X7A0296.jpg/1280px-2022_Lexus_ES_350_%28GSZ10%29_1X7A0296.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Lexus_ES_300h%2C_Paris_Motor_Show_2018%2C_IMG_0414.jpg/1280px-Lexus_ES_300h%2C_Paris_Motor_Show_2018%2C_IMG_0414.jpg'],
+ specs:{Year:'2025',Engine:'3.5L V6 petrol',Power:'302 hp',Transmission:'8-speed automatic',Drivetrain:'Front-wheel drive',Fuel:'Petrol',Mileage:'0 km',Seats:'5',Wheels:'18-inch alloy','Fuel economy':'13.5 km/L'},
+ features:['Semi-aniline leather seats','Mark Levinson audio (trim dependent)','12.3-inch touchscreen','Lexus Safety System+','Ventilated front seats','Quiet luxury cabin'],
+ info:['Lexus ES — quiet Japanese luxury','Zero down payment financing available — up to 7 years, subject to bank approval','Agency warranty included']}
+];
+const SR_BRANDS=['Toyota','Nissan','Hyundai','Kia','MG','Lexus','Haval','Jetour','BAIC','Bestune','Honda','Mitsubishi'];
+const SR_SLIDES=[
+ {car:'patrol',kick:'Now in the showroom',h:'The All-New Nissan Patrol',p:'Twin-turbo V6 flagship SUV — see it today in Arad. Call for price.'},
+ {car:'camry',kick:'Zero down payment',h:'Toyota Camry 2026 Hybrid',p:'Financing up to 7 years with same-day bank approval, subject to approval.'},
+ {car:'jetourt2',kick:'Adventure ready',h:'Jetour T2',p:'The boxy off-roader everyone wants — in stock now. Call for price.'},
+ {car:'lexuses',kick:'Luxury',h:'Lexus ES',p:'Quiet, refined, effortless. Book your viewing at the showroom.'},
+ {car:null,kick:'We sell all cars',h:'Can’t find your car? We’ll get it.',p:'Every major brand — new with financing, used for cash. Trade-ins welcome.'}];
+let srIdx=0,srTimer=null,srBodyFilter='';
+function srCar(id){return SR_CARS.find(c=>c.id===id)}
+function srWaLink(c){const n=c.cond==='New'?SR_WA_NEW:SR_WA_USED;
+ return n+'?text='+encodeURIComponent('Hi Majestic Cars, I am interested in the '+c.brand+' '+c.model+' '+c.year+' ('+c.trim+'). What is the price?')}
+function srCard(c){return `<article class="srCard" onclick="srOpenDetail('${c.id}')" tabindex="0">
+ <div class="media"><img class="main" src="${esc(c.imgs[0])}" alt="${esc(c.brand+' '+c.model)}" loading="lazy" onerror="this.style.display='none'">
+ <span class="badgeAvail">Available</span>${c.cond==='New'?'<span class="badgeNew">NEW</span>':''}</div>
+ <div class="body"><h3>${esc(c.brand+' '+c.model)} ${c.year}</h3>
+ <div class="meta"><span>${esc(c.trim)}</span>·<span>${esc(c.specs.Transmission)}</span>·<span>${esc(c.specs.Mileage)}</span></div>
+ <div style="margin-top:8px" class="callPrice">Call for Price</div>
+ <div class="srCardBtns"><a href="tel:+97317466663" onclick="event.stopPropagation()">☎ 17466663</a>
+ <a class="wa" target="_blank" rel="noopener" href="${srWaLink(c)}" onclick="event.stopPropagation()">WhatsApp</a></div></div></article>`}
+function srRenderBrands(){$('srBrands').innerHTML=SR_BRANDS.map(b=>{const n=SR_CARS.filter(c=>c.brand===b).length;
+ return `<div class="srBrand" onclick="srPickBrand('${b}')"><div class="bl">${esc(b.slice(0,2).toUpperCase())}</div><div class="bn">${esc(b)}</div><div class="bc">${n?n+' in stock':'Ask us'}</div></div>`}).join('');
+ const sel=$('srFBrand');sel.innerHTML='<option value="">All brands</option>'+SR_BRANDS.map(b=>`<option>${b}</option>`).join('')}
+function srPickBrand(b){$('srFBrand').value=b;srRender();srScrollTo('srAll')}
+function srScrollTo(id){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function srRenderChips(){const types=['','Sedan','SUV','Pickup','Hatchback'];
+ $('srBodyChips').innerHTML=types.map(t=>`<button class="chip ${srBodyFilter===t?'on':''}" onclick="srBodyFilter='${t}';srRender()">${t||'All types'}</button>`).join('')}
+function srRender(){srRenderChips();
+ const q=($('srQ').value||'').toLowerCase(),b=$('srFBrand').value,bt=srBodyFilter||$('srFBody').value,y=$('srFYear').value;
+ const list=SR_CARS.filter(c=>(!q||(c.brand+' '+c.model+' '+c.trim).toLowerCase().includes(q))&&(!b||c.brand===b)&&(!bt||c.body===bt)&&(!y||String(c.year)===y));
+ $('srGrid').innerHTML=list.length?list.map(srCard).join(''):'<div class="emptyBox" style="grid-column:1/-1"><div class="big">🚗</div><p><b>No match in current stock</b><br><span class="muted">We sell all cars — WhatsApp us and we will source it for you.</span></p><a class="btn gold" style="text-decoration:none" href="'+SR_WA_NEW+'" target="_blank" rel="noopener">Ask on WhatsApp</a></div>';
+ $('srCount').textContent=list.length+' cars';
+ $('srFeat').innerHTML=SR_CARS.filter(c=>c.featured).map(srCard).join('')}
+function srReset(){$('srQ').value='';$('srFBrand').value='';$('srFBody').value='';$('srFYear').value='';srBodyFilter='';srRender()}
+function srBuildSlides(){$('srSlides').innerHTML=SR_SLIDES.map((s,i)=>{const c=s.car?srCar(s.car):null;
+ const img=c?`<img src="${esc(c.imgs[0])}" alt="${esc(c.brand+' '+c.model)}" onerror="this.remove()">`:'';
+ return `<div class="srSlide ${i===0?'on':''}">${img}<div class="scrim2"></div><div class="cap"><div class="kick">${esc(s.kick)}</div><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>
+ <div class="srBtns">${c?`<button class="btn gold" onclick="srOpenDetail('${c.id}')">View this car</button>`:''}<a class="btn lineB" style="text-decoration:none" href="${SR_WA_NEW}" target="_blank" rel="noopener">WhatsApp us</a></div></div></div>`}).join('');
+ $('srDots').innerHTML=SR_SLIDES.map((s,i)=>`<button class="${i===0?'on':''}" onclick="srGoSlide(${i})" aria-label="Slide ${i+1}"></button>`).join('')}
+function srGoSlide(i){srIdx=(i+SR_SLIDES.length)%SR_SLIDES.length;
+ document.querySelectorAll('#srSlides .srSlide').forEach((el,j)=>el.classList.toggle('on',j===srIdx));
+ document.querySelectorAll('#srDots button').forEach((el,j)=>el.classList.toggle('on',j===srIdx));
+ clearInterval(srTimer);srTimer=setInterval(()=>srSlideMove(1),6000)}
+function srSlideMove(d){srGoSlide(srIdx+d)}
+let srDetailCar=null,srGalIdx=0;
+function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=0;
+ const chips=[c.specs['Fuel economy']+' fuel economy',c.specs.Seats+' seats',c.specs.Wheels,c.specs.Transmission,c.specs.Drivetrain,c.year];
+ const specRows=Object.entries(c.specs).map(([k,v])=>`<span>${esc(k)}</span><b>${esc(v)}</b>`).join('');
+ const others=SR_CARS.filter(x=>x.brand===c.brand&&x.id!==c.id);
+ $('srDetailBody').innerHTML=`<div class="gallery"><img class="gMain" id="srGMain" src="${esc(c.imgs[0])}" alt="${esc(c.brand+' '+c.model)}"></div>
+ <div class="srGalThumbs">${c.imgs.map((im,i)=>`<img src="${esc(im)}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="">`).join('')}</div>
+ <div class="detailBody"><h1>${esc(c.brand+' '+c.model)} ${esc(c.trim)} <span class="pill ok">Available</span></h1>
+ <div class="metaRow">${chips.map(x=>`<span class="pill accent">${esc(x)}</span>`).join('')}</div>
+ <div class="srPriceCard"><div><div class="priceLabel">Price</div><div class="cp">Call for Price</div>
+ <div class="muted">Showroom 17466663 · Financing from zero down payment</div></div>
+ <div class="srBtns"><a class="btn" style="text-decoration:none" href="tel:+97317466663">☎ Call</a>
+ <a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="${srWaLink(c)}">WhatsApp</a></div></div>
+ <h3>About this ${esc(c.model)}</h3><ul class="srInfoList">${c.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h3 style="margin-top:22px">Full specifications</h3><div class="spec">${specRows}</div>
+ <h3 style="margin-top:22px">Features</h3><ul class="srFeatList">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h3 style="margin-top:22px">Questions</h3><div class="srFaq">
+ <details><summary>Can I finance this car?</summary><p class="muted">New cars: yes — zero down payment with installments up to 7 years, subject to bank approval. WhatsApp 66991113 and we will check your eligibility.</p></details>
+ <details><summary>Can I trade in my current car?</summary><p class="muted">Yes — bring it to the Arad showroom for a same-day valuation toward this car.</p></details>
+ <details><summary>Why is there no price listed?</summary><p class="muted">Prices change with specs and offers — call 17466663 or WhatsApp us for today's best price.</p></details></div>
+ ${others.length?`<h3 style="margin-top:24px">More from ${esc(c.brand)}</h3><div class="srGrid">${others.map(srCard).join('')}</div>`:''}
+ </div>`;
+ $('srDetail').classList.add('on');$('srDetail').setAttribute('aria-hidden','false');
+ $('srDetailScroll').scrollTop=0;document.body.style.overflow='hidden'}
+function srGal(i){if(!srDetailCar)return;srGalIdx=i;$('srGMain').src=srDetailCar.imgs[i];
+ document.querySelectorAll('.srGalThumbs img').forEach((el,j)=>el.classList.toggle('on',j===i))}
+function srCloseDetail(){$('srDetail').classList.remove('on');$('srDetail').setAttribute('aria-hidden','true');document.body.style.overflow='';srDetailCar=null}
+/* mode switch */
+function srBrand(){$('brand').textContent='Majestic Cars';$('brandSub').textContent='الفخامة للسيارات · Showroom & Auction'}
+function setMode(m){const sr=m==='showroom';
+ document.body.classList.toggle('sr',sr);
+ $('modeSr').classList.toggle('on',sr);$('modeAuc').classList.toggle('on',!sr);
+ try{localStorage.setItem('majestic_mode',m)}catch(e){}
+ if(sr){srBrand();window.scrollTo({top:0})}else{if(typeof applyLang==='function')applyLang();window.scrollTo({top:0})}}
+(function(){const _al=window.applyLang;if(typeof _al==='function'){window.applyLang=function(){_al();if(document.body.classList.contains('sr'))srBrand()}}})();
+srRenderBrands();srBuildSlides();srRender();srTimer=setInterval(()=>srSlideMove(1),6000);
+let srSaved='showroom';try{srSaved=localStorage.getItem('majestic_mode')||'showroom'}catch(e){}
+setMode(srSaved==='auction'?'auction':'showroom');
+
 </script></body></html>

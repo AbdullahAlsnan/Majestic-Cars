@@ -1,4 +1,4 @@
-const C='majestic-auction-v8';
+const C='majestic-cars-v9';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/manifest.json','/icon.svg','/logo.png'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
