@@ -3,6 +3,7 @@
   <url><loc>https://majestic-auction.onrender.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://majestic-auction.onrender.com/privacy/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://majestic-auction.onrender.com/terms/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/brands/212/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://majestic-auction.onrender.com/brands/alfa-romeo/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://majestic-auction.onrender.com/brands/aston-martin/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://majestic-auction.onrender.com/brands/audi/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -18,6 +19,7 @@
   <url><loc>https://majestic-auction.onrender.com/brands/exeed/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://majestic-auction.onrender.com/brands/ferrari/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://majestic-auction.onrender.com/brands/ford/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/brands/gac/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://majestic-auction.onrender.com/brands/gmc/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://majestic-auction.onrender.com/brands/gwm/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://majestic-auction.onrender.com/brands/geely/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -70,7 +72,7 @@
   <url><loc>https://majestic-auction.onrender.com/cars/baic-bj40-2025/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/baic-bj30-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/mg-zs-2025/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/kia-sonet-2024/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/kia-sonet-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/lexus-es-2025/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/land-rover-defender-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/land-rover-discovery-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -127,7 +129,7 @@
   <url><loc>https://majestic-auction.onrender.com/cars/lincoln-navigator-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/mg-5-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/mg-gt-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/mg-7-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/mg-7-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/mg-rx5-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/mg-rx8-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/mg-hs-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -141,7 +143,7 @@
   <url><loc>https://majestic-auction.onrender.com/cars/geely-tugella-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/geely-monjaro-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/geely-okavango-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/chery-arrizo-5-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/chery-arrizo-5-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/chery-arrizo-8-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/chery-tiggo-4-pro-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/chery-tiggo-7-pro-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -158,10 +160,10 @@
   <url><loc>https://majestic-auction.onrender.com/cars/haval-jolion-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/haval-dargo-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/tank-300-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/tank-500-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/tank-500-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/tank-700-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/gwm-poer-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/jetour-dashing-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/jetour-dashing-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/jetour-x70-plus-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/jetour-x90-plus-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/jetour-t1-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -174,12 +176,12 @@
   <url><loc>https://majestic-auction.onrender.com/cars/bestune-b70s-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/changan-alsvin-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/changan-eado-plus-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/changan-cs35-plus-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/changan-cs35-plus-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/changan-cs75-plus-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/changan-cs95-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/changan-uni-k-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/changan-uni-k-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/changan-uni-t-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/changan-uni-v-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/changan-uni-v-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/changan-hunter-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/hongqi-ousado-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/hongqi-h5-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -254,15 +256,15 @@
   <url><loc>https://majestic-auction.onrender.com/cars/mini-countryman-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-yaris-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-corolla-cross-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/toyota-rav4-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/toyota-rav4-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-fortuner-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-land-cruiser-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-land-cruiser-prado-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-hilux-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-rush-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/toyota-veloz-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/toyota-veloz-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-raize-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/toyota-urban-cruiser-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/toyota-urban-cruiser-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-innova-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/honda-city-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/honda-civic-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -280,10 +282,10 @@
   <url><loc>https://majestic-auction.onrender.com/cars/mitsubishi-l200-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/suzuki-dzire-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/suzuki-swift-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/suzuki-baleno-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/suzuki-baleno-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/suzuki-fronx-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/suzuki-ertiga-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/suzuki-jimny-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/suzuki-jimny-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/suzuki-grand-vitara-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/mazda-mazda-3-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/mazda-mazda-6-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -295,7 +297,7 @@
   <url><loc>https://majestic-auction.onrender.com/cars/nissan-altima-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/nissan-maxima-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/nissan-kicks-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/nissan-magnite-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/nissan-magnite-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/nissan-pathfinder-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/nissan-armada-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/nissan-terra-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -323,7 +325,7 @@
   <url><loc>https://majestic-auction.onrender.com/cars/hyundai-palisade-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/hyundai-staria-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/kia-picanto-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://majestic-auction.onrender.com/cars/kia-pegas-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/kia-pegas-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/kia-k4-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/kia-k5-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/kia-k8-2026/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -375,4 +377,18 @@
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-corolla-cross-full-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-camry-le-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://majestic-auction.onrender.com/cars/toyota-corolla-grey-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/toyota-raize-turbo-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/toyota-corolla-16-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/212-t01-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/nissan-patrol-xe-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/toyota-camry-e-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/toyota-yaris-full-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/toyota-land-cruiser-gxr2-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/nissan-x-trail-low-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/changan-eado-full-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/lexus-nx350-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/mg-3-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/gac-gs8-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/suzuki-jimny-4door-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://majestic-auction.onrender.com/cars/toyota-urban-cruiser-glx-2026/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
