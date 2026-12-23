@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="v2026.12.23-8">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars (subject to bank approval), trade-in, plus live auctions for cars and Bahrain number plates.">
 <meta name="theme-color" content="#0a2540">
@@ -684,6 +685,19 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
 @media(hover:none){.srCard:hover{transform:none;box-shadow:0 2px 6px rgba(10,37,64,.05),0 10px 22px -14px rgba(10,37,64,.16)}.srCard:hover .media img.main{transform:none}.srBrand:hover,.srLogoCard:hover{transform:none;box-shadow:none}}
 .srHeroPaused .srSlide.on img{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.srSlide.on img{animation:none}.srSlide .cap{animation:none}.srSlide{transition:none}.srCard,.srCard .media img.main,.srBrand,.srLogoCard{transition:none}html{scroll-behavior:auto}}
+
+/* ================= revision 8: scroll hardening ================= */
+.srCard{content-visibility:visible;contain-intrinsic-size:auto}
+.srMoreWrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:22px 0 4px}
+.srMoreBtn{min-width:min(260px,80vw)}
+.srBuildBar{background:#06182c;color:#7e97ad;text-align:center;font-size:11px;letter-spacing:.16em;padding:9px 12px}
+@media(max-width:899px){
+ body.sr .srSearch{position:static}
+ body.sr header{box-shadow:0 1px 0 rgba(10,37,64,.08)}
+ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
+ .srSlide.on img{animation:none}
+ .srHeroTrack{box-shadow:0 14px 30px -14px rgba(6,24,44,.35)}
+}
 </style></head><body class="sr">
 <header><div class="hbar">
  <button class="iconBtn srOnlyBtn" onclick="srDrawer(true)" aria-label="Menu">☰</button>
@@ -780,14 +794,14 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
 
  <div class="srSearch"><div class="panel">
   <div class="srQWrap"><label for="srQ">Search cars</label><input id="srQ" placeholder="Search make or model — e.g. Corolla, Patrol, T2…" oninput="srSearchInput()" onfocus="srSuggest()" autocomplete="off"><div class="srSuggest" id="srSuggest"></div></div>
-  <div><label for="srFBrand">Brand</label><select id="srFBrand" onchange="srRender()"></select></div>
-  <div><label for="srFBody">Body type</label><select id="srFBody" onchange="srBodyFilter='';srRender()">
+  <div><label for="srFBrand">Brand</label><select id="srFBrand" onchange="srRenderSoon()"></select></div>
+  <div><label for="srFBody">Body type</label><select id="srFBody" onchange="srBodyFilter='';srRenderSoon()">
    <option value="">All types</option><option>Sedan</option><option>SUV</option><option>Pickup</option><option>Hatchback</option><option>MPV</option><option>Coupe</option></select></div>
-  <div><label for="srFDrive">Driving mode</label><select id="srFDrive" onchange="srRender()">
+  <div><label for="srFDrive">Driving mode</label><select id="srFDrive" onchange="srRenderSoon()">
    <option value="">All</option><option value="FWD">Front-wheel drive</option><option value="4WD">Four-wheel drive</option><option value="AWD">All-wheel drive</option><option value="RWD">Rear-wheel drive</option></select></div>
-  <div><label for="srFOrigin">Country of origin</label><select id="srFOrigin" onchange="srRender()">
+  <div><label for="srFOrigin">Country of origin</label><select id="srFOrigin" onchange="srRenderSoon()">
    <option value="">All origins</option><option>Japan</option><option>China</option><option>South Korea</option><option>USA</option><option>Germany</option><option>Sweden</option><option>France</option><option>Italy</option><option>United Kingdom</option></select></div>
-  <div><label for="srFYear">Year</label><select id="srFYear" onchange="srRender()">
+  <div><label for="srFYear">Year</label><select id="srFYear" onchange="srRenderSoon()">
    <option value="">All years</option><option>2026</option><option>2025</option><option>2024</option></select></div>
   <button class="btn gold" onclick="srReset()">Reset</button>
  </div></div>
@@ -964,6 +978,7 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
    <a href="/privacy/">Privacy Policy</a><br>
    <a href="/terms/">Terms &amp; Conditions</a></p></div>
  </div></div>
+ <div class="srBuildBar">BUILD v2026.12.23-8</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a><a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button><button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
@@ -1821,22 +1836,41 @@ function srScrollTo(id){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth
 function srRenderChips(){const types=['','Sedan','SUV','Pickup','Hatchback','MPV','Coupe'];
  $('srBodyChips').className='srBodyPick';
  $('srBodyChips').innerHTML=types.map(t=>`<button class="srBodyBtn ${srBodyFilter===t?'on':''}" onclick="srSetBody('${t}')"><svg viewBox="0 0 64 28">${SR_BODY_SVG[t]||SR_BODY_SVG['']}</svg>${t?B(t,SR_AR[t]||t):B('All types','كل الأنواع')}</button>`).join('')}
-function srRender(){srRenderChips();
- const q=($('srQ').value||'').toLowerCase(),b=$('srFBrand').value,bt=srBodyFilter||$('srFBody').value,y=$('srFYear').value,dv=$('srFDrive').value,og=$('srFOrigin').value;
- const list=SR_CARS.filter(c=>(!q||srMatchQ(c,q))&&(!b||c.brand===b)&&(!bt||c.body===bt)&&(!y||String(c.year)===y)&&(!dv||c.drive===dv)&&(!og||c.origin===og));
- $('srGrid').innerHTML=list.length?list.map(srCard).join(''):`<div class="emptyBox" style="grid-column:1/-1"><div class="big">🚗</div><p><b>${B('No match in current stock','لا توجد نتائج مطابقة')}</b><br><span class="muted">${B('We sell all cars — WhatsApp us and we will source it for you.','نبيع جميع أنواع السيارات — راسلنا واتساب وسنوفرها لك.')}</span></p><a class="btn gold" style="text-decoration:none" href="${SR_WA_NEW}" target="_blank" rel="noopener">${B('Ask on WhatsApp','اسأل عبر واتساب')}</a></div>`;
- $('srCount').textContent=list.length+B(' cars',' سيارة');
+/* revision 8: paginated grid — the DOM never holds more than SR_PAGE cards per chunk */
+const SR_PAGE=24;let srList=[],srShown=0,srSoonRaf=0,srSentIO=null;
+function srRenderSoon(){if(srSoonRaf)return;srSoonRaf=requestAnimationFrame(()=>{srSoonRaf=0;srRender()})}
+function srFiltered(){const q=($('srQ').value||'').toLowerCase(),b=$('srFBrand').value,bt=srBodyFilter||$('srFBody').value,y=$('srFYear').value,dv=$('srFDrive').value,og=$('srFOrigin').value;
+ return SR_CARS.filter(c=>(!q||srMatchQ(c,q))&&(!b||c.brand===b)&&(!bt||c.body===bt)&&(!y||String(c.year)===y)&&(!dv||c.drive===dv)&&(!og||c.origin===og))}
+function srRender(){srRenderChips();srList=srFiltered();srShown=0;const g=$('srGrid');
+ if(!srList.length){g.innerHTML=`<div class="emptyBox" style="grid-column:1/-1"><div class="big">🚗</div><p><b>${B('No match in current stock','لا توجد نتائج مطابقة')}</b><br><span class="muted">${B('We sell all cars — WhatsApp us and we will source it for you.','نبيع جميع أنواع السيارات — راسلنا واتساب وسنوفرها لك.')}</span></p><a class="btn gold" style="text-decoration:none" href="${SR_WA_NEW}" target="_blank" rel="noopener">${B('Ask on WhatsApp','اسأل عبر واتساب')}</a></div>`;srMoreUI()}
+ else{g.innerHTML='';srAppendCards()}
+ $('srCount').textContent=srList.length+B(' cars',' سيارة');
  $('srFeat').innerHTML=SR_CARS.filter(c=>c.featured).map(srCard).join('')}
+function srAppendCards(){const g=$('srGrid');if(!g)return;const chunk=srList.slice(srShown,srShown+SR_PAGE);
+ if(chunk.length){g.insertAdjacentHTML('beforeend',chunk.map(srCard).join(''));srShown+=chunk.length}
+ srMoreUI()}
+function srMoreUI(){const sec=$('srAll');if(!sec)return;let w=$('srMoreWrap');
+ if(!w){w=document.createElement('div');w.id='srMoreWrap';w.className='srMoreWrap';sec.appendChild(w)}
+ const left=srList.length-srShown;
+ w.innerHTML=left>0?`<button class="btn gold srMoreBtn" onclick="srAppendCards()">${B('Show more cars','عرض المزيد من السيارات')} (${left})</button><div id="srSentinel" aria-hidden="true"></div>`:'';
+ srWatchSentinel()}
+function srWatchSentinel(){if(srSentIO){srSentIO.disconnect();srSentIO=null}
+ const s=$('srSentinel');if(!s||!('IntersectionObserver' in window))return;
+ srSentIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)srAppendCards()})},{rootMargin:'800px 0px'});srSentIO.observe(s)}
 function srReset(){$('srQ').value='';$('srFBrand').value='';$('srFBody').value='';$('srFYear').value='';$('srFDrive').value='';$('srFOrigin').value='';srBodyFilter='';srRender()}
 function srBuildSlides(){const SLD=SR_SLIDES.map((s,i)=>srLang==='ar'&&SR_SLIDES_AR[i]?{car:s.car,kick:SR_SLIDES_AR[i].kick,h:SR_SLIDES_AR[i].h,p:SR_SLIDES_AR[i].p}:s);$('srSlides').innerHTML=SLD.map((s,i)=>{const c=s.car?srCar(s.car):null;
- const img=c?`<img decoding="async" src="${esc(srW(c.imgs[0],1400))}" alt="${esc(c.brand+' '+c.model)}" onerror="this.remove()">`:'';
+ const img=c?`<img decoding="async" ${i===0?'fetchpriority="high"':'loading="lazy"'} src="${esc(srW(c.imgs[0],1400))}" alt="${esc(c.brand+' '+c.model)}" onerror="this.remove()">`:'';
  return `<div class="srSlide ${i===0?'on':''}">${img}<div class="scrim2"></div><div class="cap"><div class="kick">${esc(s.kick)}</div><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>
  <div class="srBtns">${c?`<button class="btn gold" onclick="srOpenDetail('${c.id}')">${B('View this car','عرض هذه السيارة')}</button>`:''}<a class="btn lineB" style="text-decoration:none" href="${SR_WA_NEW}" target="_blank" rel="noopener">${B('WhatsApp us','راسلنا واتساب')}</a></div></div></div>`}).join('');
  $('srDots').innerHTML=SR_SLIDES.map((s,i)=>`<button class="${i===0?'on':''}" onclick="srGoSlide(${i})" aria-label="Slide ${i+1}"></button>`).join('')}
+/* revision 8: hero autoplay runs on desktop only — never on mobile, never while hidden/auction */
+function srAutoOK(){return window.innerWidth>=900&&!document.hidden&&document.body.classList.contains('sr')}
+function srHeroStop(){if(srTimer){clearInterval(srTimer);srTimer=null}}
+function srHeroRestart(){srHeroStop();if(srAutoOK())srTimer=setInterval(()=>srSlideMove(1),6000)}
 function srGoSlide(i){srIdx=(i+SR_SLIDES.length)%SR_SLIDES.length;
  document.querySelectorAll('#srSlides .srSlide').forEach((el,j)=>el.classList.toggle('on',j===srIdx));
  document.querySelectorAll('#srDots button').forEach((el,j)=>el.classList.toggle('on',j===srIdx));
- clearInterval(srTimer);srTimer=setInterval(()=>srSlideMove(1),6000)}
+ srHeroRestart()}
 function srSlideMove(d){srGoSlide(srIdx+d)}
 let srDetailCar=null,srGalIdx=0,srGalImgs=[];
 function srGalCap(i,c){const u=srGalImgs[i];const idx=u?c.imgs.indexOf(u):-1;const cap=(idx>=0&&c.caps)?c.caps[idx]:null;
@@ -1930,7 +1964,7 @@ function srDrawerGo(t){srDrawer(false);
 const SR_BRAND_MODELS={Hyundai:['Elantra','Sonata','Tucson','Santa Fe','Creta','Accent'],Bestune:['T77','B70','T99','B70S'],Changan:['CS95','CS75 Plus','UNI-K','Alsvin','Eado'],Honda:['Accord','Civic','CR-V','Pilot','City'],Mitsubishi:['Pajero','Outlander','ASX','Xpander','L200'],GWM:['Haval H6','Haval Jolion','Tank 300','Tank 500','Poer'],Suzuki:['Swift','Baleno','Jimny','Grand Vitara','Fronx'],Ford:['Territory','Everest','Explorer','F-150','Mustang'],Chevrolet:['Captiva','Groove','Tahoe','Silverado','Corvette'],Toyota:['Yaris','RAV4','Fortuner','Land Cruiser','Hilux'],Nissan:['Altima','Pathfinder','Kicks','Magnite'],Kia:['Cerato','Sportage','Sorento','Picanto','K5'],MG:['MG 5','RX5','HS','MG One'],Lexus:['RX','LX','IS','NX'],Haval:['H6','Jolion','Dargo'],Jetour:['Dashing','X70 Plus','X90 Plus'],BAIC:['X55','U5 Plus','BJ60']};
 const SR_LOGOS={'Toyota':'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota%20logo.svg?width=240','Nissan':'https://commons.wikimedia.org/wiki/Special:FilePath/Nissan%20logo.svg?width=240','Hyundai':'https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai%20logo.svg?width=240','Kia':'https://commons.wikimedia.org/wiki/Special:FilePath/KIA%20logo3.svg?width=240','MG':'https://commons.wikimedia.org/wiki/Special:FilePath/MG%20Motor%202021%20logo.svg?width=240','Lexus':'https://commons.wikimedia.org/wiki/Special:FilePath/Lexus%20logo.jpg?width=240','Haval':'https://commons.wikimedia.org/wiki/Special:FilePath/Haval%202023%20logo.svg?width=240','Jetour':'https://commons.wikimedia.org/wiki/Special:FilePath/Jetour%20logo.svg?width=240','BAIC':'https://commons.wikimedia.org/wiki/Special:FilePath/BAIC%20logo%20(2024).png?width=240','Bestune':'https://en.wikipedia.org/wiki/Special:FilePath/Bestune%20logo.png?width=240','Changan':'https://en.wikipedia.org/wiki/Special:FilePath/Changan%20Automobile%20Logo.svg?width=240','Honda':'https://commons.wikimedia.org/wiki/Special:FilePath/Honda%20logo.svg?width=240','Mitsubishi':'https://commons.wikimedia.org/wiki/Special:FilePath/Mitsubishi%20motors%20new%20logo.svg?width=240','GWM':'https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Wall%20Motor%202025%20logo.png?width=240','Suzuki':'https://commons.wikimedia.org/wiki/Special:FilePath/Suzuki%20logo%202025.svg?width=240','Ford':'https://commons.wikimedia.org/wiki/Special:FilePath/Ford%20logo%20flat.svg?width=240','Chevrolet':'https://en.wikipedia.org/wiki/Special:FilePath/Chevrolet%20(logo).svg?width=240'};
 function srPageShow(title,html){if(srLang==='ar'){const TM={'Brands':'العلامات التجارية','Offers':'العروض','Blog':'المدونة','Know Us':'تعرف علينا','Favourites':'المفضلة','Compare cars':'مقارنة السيارات','Finance application':'طلب التمويل','Sell your car':'بع سيارتك','Find my car':'ابحث عن سيارتي','Financing requirements':'متطلبات التمويل','Car not found':'السيارة غير موجودة','Electric & Hybrid':'كهربائية وهجينة','Pickup Trucks':'شاحنات بيك أب','Luxury':'فاخرة','Family 7-Seaters':'عائلية 7 مقاعد','New 2027 Models':'موديلات 2027 الجديدة'};if(TM[title])title=TM[title];else if(/ cars$/.test(title))title='سيارات '+title.slice(0,-5)}$('srPageTitle').textContent=title;$('srPageBody').innerHTML=`<div class="srPageIn">${html}</div>`;
- $('srPage').classList.add('on');$('srPage').setAttribute('aria-hidden','false');$('srPageBody').scrollTop=0;document.body.style.overflow='hidden'}
+ $('srPage').classList.add('on');$('srPage').setAttribute('aria-hidden','false');$('srPageBody').scrollTop=0;document.body.style.overflow='hidden';srPgWatch()}
 function srClosePage(){const p=$('srPage');if(!p.classList.contains('on'))return;p.classList.remove('on');p.setAttribute('aria-hidden','true');
  if(!$('srDetail').classList.contains('on'))document.body.style.overflow=''}
 function srOpenPage(name){srCurPage=name;if(name.indexOf('brand:')===0){srBrandPage(name.slice(6));return}
@@ -1945,6 +1979,15 @@ function srBrandsPage(){const cards=SR_BRANDS.map(b=>{const n=SR_CARS.filter(c=>
  <div class="srBanner"><h1>${B('All car brands under one roof','كل علامات السيارات تحت سقف واحد')}</h1><p>${B('We sell all cars — every major brand, new with financing and quality used for cash. Pick a brand to see what\'s in stock, and ask about our offers.','نبيع جميع أنواع السيارات — كل العلامات الكبرى، جديدة بالتمويل ومستعملة مضمونة بالكاش. اختر علامة لتشاهد موديلاتها، واسأل عن عروضنا.')}</p></div>
  <div class="srLogoGrid">${cards}</div>
  <div class="srSeeAlso"><span>${B('See also:','انظر أيضاً:')}</span><a onclick="srClosePage();srScrollTo('srAll')">${B('All cars','كل السيارات')}</a><a onclick="srClosePage();srScrollTo('srCalcSec')">${B('Finance calculator','حاسبة التمويل')}</a><a onclick="srOpenPage('offers')">${B('Current offers','العروض الحالية')}</a></div>`)}
+/* revision 8: paginated grids inside sub-pages (brand / collection / favourites) */
+const SR_PG=24;let srPgList=[],srPgShown=0,srPgIO=null;
+function srPageGrid(cars){srPgList=cars;srPgShown=Math.min(SR_PG,cars.length);
+ return `<div class="srGrid" id="srPgGrid">${cars.slice(0,SR_PG).map(srCard).join('')}</div><div class="srMoreWrap" id="srPgMore">${srPgMoreHTML()}</div>`}
+function srPgMoreHTML(){const left=srPgList.length-srPgShown;return left>0?`<button class="btn gold srMoreBtn" onclick="srPgMore()">${B('Show more cars','عرض المزيد من السيارات')} (${left})</button><div id="srPgSentinel" aria-hidden="true"></div>`:''}
+function srPgMore(){const g=$('srPgGrid');if(!g)return;const chunk=srPgList.slice(srPgShown,srPgShown+SR_PG);if(!chunk.length)return;
+ g.insertAdjacentHTML('beforeend',chunk.map(srCard).join(''));srPgShown+=chunk.length;const w=$('srPgMore');if(w)w.innerHTML=srPgMoreHTML();srPgWatch()}
+function srPgWatch(){if(srPgIO){srPgIO.disconnect();srPgIO=null}const s=$('srPgSentinel');if(!s||!('IntersectionObserver' in window))return;
+ srPgIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)srPgMore()})},{root:$('srPageBody'),rootMargin:'600px 0px'});srPgIO.observe(s)}
 function srBrandPage(b){const cars=SR_CARS.filter(c=>c.brand===b);
  const years=[...new Set(cars.map(c=>c.year))].sort().join(' & ');
  const inStock=[...new Set(cars.map(c=>c.model))];
@@ -1953,7 +1996,7 @@ function srBrandPage(b){const cars=SR_CARS.filter(c=>c.brand===b);
   :B(`We sell all cars — and that includes the full ${esc(b)} range. The models below can be sourced for you, new with financing or used for cash. Ask us about availability and offers.`,`نبيع جميع أنواع السيارات — وهذا يشمل مجموعة ${esc(b)} الكاملة. الموديلات التالية يمكن توفيرها لك، جديدة بالتمويل أو مستعملة بالكاش. اسألنا عن التوفر والعروض.`);
  srPageShow(b+' cars',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › <a onclick="srOpenPage('brands')">${B('Brands','العلامات التجارية')}</a> › ${esc(b)}</div>
  <div class="srBanner"><h1>${B('New '+esc(b)+' cars at Majestic Cars','سيارات '+esc(b)+' الجديدة في الفخامة للسيارات')}</h1><p>${intro}</p></div>
- ${cars.length?`<div class="srGrid">${cars.map(srCard).join('')}</div>`:`<div class="srVideoBox"><div style="font-size:28px">🚗</div><div style="flex:1;min-width:200px"><b>${B('Looking for a '+esc(b)+'?','تبحث عن '+esc(b)+'؟')}</b><div style="color:#c8d4e2;font-size:13.5px">${B('Tell us the model and year — we\'ll source it and confirm availability and price.','أخبرنا بالموديل والسنة — سنوفرها لك ونؤكد التوفر والسعر.')}</div></div><a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/97366991113?text=${encodeURIComponent('Hi Majestic Cars, I am looking for a '+b)}">${B('Ask on WhatsApp','اسأل عبر واتساب')}</a></div>`}
+ ${cars.length?srPageGrid(cars):`<div class="srVideoBox"><div style="font-size:28px">🚗</div><div style="flex:1;min-width:200px"><b>${B('Looking for a '+esc(b)+'?','تبحث عن '+esc(b)+'؟')}</b><div style="color:#c8d4e2;font-size:13.5px">${B('Tell us the model and year — we\'ll source it and confirm availability and price.','أخبرنا بالموديل والسنة — سنوفرها لك ونؤكد التوفر والسعر.')}</div></div><a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/97366991113?text=${encodeURIComponent('Hi Majestic Cars, I am looking for a '+b)}">${B('Ask on WhatsApp','اسأل عبر واتساب')}</a></div>`}
  <h3 style="margin-top:24px">${B(esc(b)+' models at Majestic','موديلات '+esc(b)+' في الفخامة')}</h3>
  <ul class="srInfoList">${models.map(m=>`<li>${esc(b)} ${esc(m)}${inStock.includes(m)?B(' — in stock now',' — متوفرة الآن'):''}</li>`).join('')}</ul>
  <div class="srSeeAlso"><span>${B('See also:','انظر أيضاً:')}</span><a onclick="srOpenPage('offers')">${B('Current offers','العروض الحالية')}</a><a onclick="srClosePage();srScrollTo('srCalcSec')">${B('Finance calculator','حاسبة التمويل')}</a><a onclick="srClosePage();srScrollTo('srVisit')">${B('Visit the showroom','زر المعرض')}</a></div>`)}
@@ -1996,7 +2039,7 @@ function srToggleFav(id){const i=srFavs.indexOf(id);const on=i<0;if(on)srFavs.pu
  if(srCurPage==='favs'&&$('srPage').classList.contains('on'))srFavsPage()}
 function srFavsPage(){const cars=srFavs.map(srCar).filter(Boolean);
  srPageShow('Favourites',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Favourites','المفضلة')}</div>
- ${cars.length?`<div class="srGrid">${cars.map(srCard).join('')}</div>`:`<div class="emptyBox"><div class="big">🤍</div><p><b>${B('No favourites yet','لا توجد سيارات محفوظة بعد')}</b><br><span class="muted">${B('Tap the heart on any car to save it here.','اضغط القلب على أي سيارة لحفظها هنا.')}</span></p></div>`}`)}
+ ${cars.length?srPageGrid(cars):`<div class="emptyBox"><div class="big">🤍</div><p><b>${B('No favourites yet','لا توجد سيارات محفوظة بعد')}</b><br><span class="muted">${B('Tap the heart on any car to save it here.','اضغط القلب على أي سيارة لحفظها هنا.')}</span></p></div>`}`)}
 function srToggleCompare(id){const i=srCompare.indexOf(id);
  if(i>=0)srCompare.splice(i,1);
  else{if(srCompare.length>=3){toast(B('You can compare up to 3 cars','يمكنك مقارنة 3 سيارات كحد أقصى'));return}srCompare.push(id)}
@@ -2080,7 +2123,7 @@ const SR_MODEL_AR={'Corolla':'كورولا','Camry':'كامري','Patrol':'با�
 function srNorm(s){return String(s||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ة/g,'ه').replace(/[ً-ٰ]/g,'').replace(/\s+/g,' ').trim()}
 function srHay(c){return srNorm(c.brand+' '+c.model+' '+c.trim+' '+(SR_BRAND_AR[c.brand]||'')+' '+(SR_MODEL_AR[c.model]||''))}
 function srMatchQ(c,q){const toks=srNorm(q).split(' ').filter(Boolean);if(!toks.length)return true;const hay=srHay(c),lat=(c.brand+' '+c.model+' '+c.trim).toLowerCase();return toks.every(t=>hay.indexOf(t)>=0||lat.indexOf(t)>=0)}
-function srSearchInput(){srRender();srSuggest()}
+let srQTimer=0;function srSearchInput(){srSuggest();clearTimeout(srQTimer);srQTimer=setTimeout(srRender,160)}
 function srSuggest(){const box=$('srSuggest');if(!box)return;const q=($('srQ').value||'').trim();
  if(q.length<2){box.classList.remove('on');box.innerHTML='';return}
  const list=SR_CARS.filter(c=>srMatchQ(c,q)).slice(0,8);
@@ -2097,7 +2140,7 @@ const SR_BODY_SVG={'':'<path d="M3 19 L9 18 L14 11 Q16 8 24 8 L36 8 Q43 8 48 12 
 'Hatchback':'<path d="M4 21 L9 13 Q12 8 22 8 L36 8 Q47 8 53 13 L58 18 L60 21"/><circle cx="17" cy="21" r="3.4"/><circle cx="46" cy="21" r="3.4"/>',
 'Coupe':'<path d="M3 21 L11 16 Q22 8 37 9 Q50 10 59 16 L61 21"/><circle cx="17" cy="21" r="3.4"/><circle cx="47" cy="21" r="3.4"/>',
 'MPV':'<path d="M4 21 L6 10 Q7 6 13 6 L42 6 Q51 6 56 11 L60 15 L60 21"/><path d="M12 6 L12 13 L54 13"/><circle cx="17" cy="21" r="3.4"/><circle cx="47" cy="21" r="3.4"/>'};
-function srSetBody(t){srBodyFilter=t;const s=$('srFBody');if(s)s.value=t;srRender()}
+function srSetBody(t){srBodyFilter=t;const s=$('srFBody');if(s)s.value=t;srRenderSoon()}
 /* --- 3. Collections --- */
 const SR_LUX=['Lexus','Mercedes-Benz','BMW','Audi','Porsche','Land Rover','Jaguar','Genesis','Cadillac','Infiniti','Maserati','Bentley','Aston Martin','Ferrari','Lamborghini','McLaren','Rolls-Royce','Lotus','Lincoln','Volvo','Hongqi','Alfa Romeo'];
 const SR_COLS=[
@@ -2111,7 +2154,7 @@ function srRenderCols(){const el=$('srCols');if(!el)return;el.innerHTML=SR_COLS.
 function srColPage(id){const col=SR_COLS.find(x=>x.id===id);if(!col)return;const cars=srColCars(col);
  srPageShow(col.en,`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Collections','المجموعات')} › ${B(col.en,col.ar)}</div>
  <div class="srBanner"><h1>${col.icon} ${B(col.en,col.ar)}</h1><p>${B(col.descEn,col.descAr)}</p></div>
- ${cars.length?`<div class="srGrid">${cars.map(srCard).join('')}</div>`:`<div class="emptyBox"><div class="big">${col.icon}</div><p><b>${B('Nothing here yet','لا شيء هنا بعد')}</b><br><span class="muted">${B('Ask us — we sell all cars and can source it for you.','اسألنا — نبيع جميع أنواع السيارات ونقدر نوفرها لك.')}</span></p></div>`}
+ ${cars.length?srPageGrid(cars):`<div class="emptyBox"><div class="big">${col.icon}</div><p><b>${B('Nothing here yet','لا شيء هنا بعد')}</b><br><span class="muted">${B('Ask us — we sell all cars and can source it for you.','اسألنا — نبيع جميع أنواع السيارات ونقدر نوفرها لك.')}</span></p></div>`}
  <div class="srSeeAlso"><span>${B('More collections:','مجموعات أخرى:')}</span>${SR_COLS.filter(x=>x.id!==id).map(x=>`<a onclick="srOpenPage('col:${x.id}')">${B(x.en,x.ar)}</a>`).join('')}</div>`)}
 /* --- 4. Gallery lightbox --- */
 let srLbIdx=0,srLbScale=1;
@@ -2166,9 +2209,12 @@ function srA2HSCheck(){try{if(localStorage.getItem('sr_a2hs_off'))return}catch(e
   const go=$('srA2HSGo');if(go)go.style.display=srDefPrompt?'':'none';b.classList.add('on')}}
 function srA2HSInstall(){if(!srDefPrompt)return;srDefPrompt.prompt();srDefPrompt.userChoice.then(()=>{srDefPrompt=null;srA2HSOff()})}
 function srA2HSOff(){const b=$('srA2HS');if(b)b.classList.remove('on');try{localStorage.setItem('sr_a2hs_off','1')}catch(e){}}
-function srHdrVar(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdrH',h.offsetHeight+'px')}
-window.addEventListener('resize',srHdrVar);
-window.addEventListener('load',()=>{srHdrVar();setTimeout(srHdrVar,400);setTimeout(srA2HSCheck,1200)});
+/* revision 8: --hdrH is measured on load / orientation / width change ONLY — never in response to scroll.
+   iOS Safari fires height-only resize events while scrolling (URL bar); those are ignored here. */
+let srHdrW=0;function srHdrVar(force){const wpx=window.innerWidth;if(!force&&wpx===srHdrW)return;srHdrW=wpx;const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdrH',h.offsetHeight+'px')}
+window.addEventListener('resize',()=>{if(window.innerWidth!==srHdrW)srHdrVar()});
+window.addEventListener('orientationchange',()=>setTimeout(()=>srHdrVar(1),80));
+window.addEventListener('load',()=>{srHdrVar(1);setTimeout(()=>srHdrVar(1),400);setTimeout(srA2HSCheck,1200)});
 let srTopTick=false;window.addEventListener('scroll',()=>{if(srTopTick)return;srTopTick=true;requestAnimationFrame(()=>{srTopTick=false;const b=$('srTopBtn');if(b)b.classList.toggle('on',document.body.classList.contains('sr')&&window.scrollY>650)})},{passive:true});
 
 function srOpenInfo(){try{
@@ -2450,7 +2496,7 @@ function setMode(m){const sr=m==='showroom';
  if(sr){srBrand();srSetLang(ar?'ar':'en');window.scrollTo({top:0})}else{if(typeof applyLang==='function')applyLang();document.title='Majestic Auction | مزاد الفخامة للسيارات';window.scrollTo({top:0})}}
 (function(){const _al=window.applyLang;if(typeof _al==='function'){window.applyLang=function(){_al();if(document.body.classList.contains('sr'))srBrand()}}})();
 if(window.SR_CATALOG_LOGOS)Object.assign(SR_LOGOS,window.SR_CATALOG_LOGOS);
-srRenderBrands();srBuildSlides();srRender();srCalc();srTstBuild();srTimer=setInterval(()=>srSlideMove(1),6000);
+srRenderBrands();srBuildSlides();srRender();srCalc();srTstBuild();srHeroRestart();
 srCmpBarRender();srOpenTick();setInterval(srOpenTick,60000);
 srRenderReels();srBannerRender();
 /* animated counters (showroom stats strip) */
@@ -2461,10 +2507,9 @@ srRenderReels();srBannerRender();
  const st=$('srStats');if(st)io.observe(st)})();
 /* ---------- revision 7: pause hero animation when off-screen or tab hidden ---------- */
 (function(){const hero=document.querySelector('.srHero');if(!hero||!('IntersectionObserver' in window))return;
- const start=()=>{if(document.body.classList.contains('sr')&&!srTimer)srTimer=setInterval(()=>srSlideMove(1),6000)};
- const stop=()=>{if(srTimer){clearInterval(srTimer);srTimer=null}};
- new IntersectionObserver(es=>{es.forEach(e=>{document.body.classList.toggle('srHeroPaused',!e.isIntersecting);if(e.isIntersecting)start();else stop()})},{threshold:.05}).observe(hero);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!document.body.classList.contains('srHeroPaused'))start()})})();
+ let heroVis=false;
+ new IntersectionObserver(es=>{es.forEach(e=>{heroVis=e.isIntersecting;document.body.classList.toggle('srHeroPaused',!e.isIntersecting);if(e.isIntersecting)srHeroRestart();else srHeroStop()})},{threshold:.05}).observe(hero);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)srHeroStop();else if(heroVis)srHeroRestart()})})();
 let srSaved='showroom';try{srSaved=localStorage.getItem('majestic_mode')||'showroom'}catch(e){}
 setMode(srSaved==='auction'?'auction':'showroom');
 
