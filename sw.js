@@ -6,9 +6,9 @@
    versioned the catalog.js URL (?v=<build>) and made the server send
    no-cache for app-shell files, so the HTTP cache can't resurrect stale
    data underneath the network-first fetch. */
-const BUILD='v2026.12.23-12';
+const BUILD='v2026.12.23-13';
 const C='majestic-cars-'+BUILD;
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/catalog.js?v=v2026.12.23-12','/manifest.json','/icon.svg','/logo.png'])).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/catalog.js?v=v2026.12.23-13','/manifest.json','/icon.svg','/logo.png'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
   if(u.pathname.startsWith('/api/'))return; // live auction data: network only

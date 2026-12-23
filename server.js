@@ -429,14 +429,16 @@ const server = http.createServer(async (req, res) => {
     if (fs.existsSync(fp) && fs.statSync(fp).isDirectory()) fp = path.join(fp, 'index.html'); // Revision 7: /cars/<slug>/ style URLs
     if (!fp.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(fp)) { res.writeHead(404); return res.end('Not found'); }
     const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
-      '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+      '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
     const ext = path.extname(fp);
     // Revision 12: app-shell files (HTML pages, catalog.js, sw.js, manifest)
     // must revalidate on every load. The old 24h HTTP cache on catalog.js
     // stranded phones on stale galleries after deploys — the network-first
     // service worker still honours the HTTP cache. Long caching stays only
     // for immutable image assets (logo, icon).
-    const cc = ['.png', '.svg', '.ico'].includes(ext) ? 'public, max-age=86400' : 'no-cache';
+    // Revision 13: stock photos (.jpg) join the immutable long-cache list —
+    // a photo at a given /stock/ path never changes; new batches get new paths.
+    const cc = ['.png', '.svg', '.ico', '.jpg', '.jpeg'].includes(ext) ? 'public, max-age=86400' : 'no-cache';
     res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream',
       'Cache-Control': cc });
     res.end(fs.readFileSync(fp));
