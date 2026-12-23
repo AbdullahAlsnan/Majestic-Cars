@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://majestic-auction.onrender.com/sitemap.xml
