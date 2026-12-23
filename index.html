@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-8">
+<meta name="build" content="v2026.12.23-9">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars (subject to bank approval), trade-in, plus live auctions for cars and Bahrain number plates.">
 <meta name="theme-color" content="#0a2540">
@@ -978,7 +978,7 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
    <a href="/privacy/">Privacy Policy</a><br>
    <a href="/terms/">Terms &amp; Conditions</a></p></div>
  </div></div>
- <div class="srBuildBar">BUILD v2026.12.23-8</div>
+ <div class="srBuildBar">BUILD v2026.12.23-9</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a><a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button><button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
@@ -1775,11 +1775,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false
 
 /* ================= SHOWROOM ================= */
 const SR_WA_NEW='https://wa.me/97366991113', SR_WA_USED='https://wa.me/97366995777';
-/* revision 7: sized Wikimedia thumbnails (cards ~900px, detail ~1400px, thumbs ~300px) */
-function srW(u,w){if(!u)return u;let m=String(u).match(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/(commons|en)\/(.+)$/);
- if(m){if(/\.(svg|gif)$/i.test(m[2]))return u;const f=m[2].split('/').pop();return 'https://thumb.wikimedia.org/wikipedia/'+m[1]+'/thumb/'+m[2]+'/'+w+'px-'+f}
- m=String(u).match(/^(https:\/\/thumb\.wikimedia\.org\/wikipedia\/(?:commons|en)\/thumb\/.+\/)\d+px-([^/]+)$/);
- if(m)return m[1]+w+'px-'+m[2];return u}
+/* revision 9 HOTFIX: srW is a PASS-THROUGH. The rev7 width-rewriting generated
+   Wikimedia thumb URLs at widths Wikimedia does not serve (HTTP 400), which broke
+   most car photos. The site now uses exactly the image URLs stored in the data. */
+function srW(u,w){return u}
 /* revision 7: lead memory — form submissions are ALSO posted to /api/lead.
    Fire-and-forget: if it fails, the WhatsApp flow works exactly as before. */
 function srLeadPost(kind,data){try{fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({kind:kind,lang:srLang},data||{})),keepalive:true}).catch(()=>{})}catch(e){}}
