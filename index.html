@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-18">
+<meta name="build" content="v2026.12.23-19">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars (subject to bank approval), trade-in, plus live auctions for cars and Bahrain number plates.">
 <meta name="theme-color" content="#0a2540">
@@ -304,10 +304,6 @@ body.sr #view-showroom{display:block}
 .srSvc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
 .srSvc .panel{margin:0}
 .srSvc h3{margin-top:4px}
-.srQuote{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;box-shadow:var(--shadow)}
-.srQuote p{font-size:15px;margin:4px 0 10px}
-.srQuote .who{font-weight:800;color:var(--navy)}
-.srQuote .stars{color:var(--gold);letter-spacing:2px}
 .srFoot{background:var(--navy);color:#cdd8e4;margin-top:34px}
 .srFootIn{max-width:1100px;margin:auto;padding:30px 16px;display:grid;gap:24px;grid-template-columns:1fr}
 @media(min-width:820px){.srFootIn{grid-template-columns:1.3fr 1fr .9fr .7fr}}
@@ -425,14 +421,6 @@ body.sr .srNav{display:block;border-top:1px solid var(--line);background:#fff}
 .srSteps .n{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#12233a;font-weight:800;display:grid;place-items:center;margin-bottom:8px}
 .srPartners{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .srPartners span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px;color:var(--navy);box-shadow:var(--shadow)}
-/* testimonials carousel */
-.srTst{position:relative;overflow:hidden;margin-top:12px}
-.srTstTrack{display:flex;transition:transform .5s ease}
-.srTst .srQuote{min-width:100%;box-sizing:border-box}
-@media(min-width:760px){.srTst .srQuote{min-width:50%}}
-.srTstDots{display:flex;gap:7px;justify-content:center;margin-top:12px}
-.srTstDots button{width:9px;height:9px;border-radius:50%;border:0;background:#cfd8e2;padding:0;cursor:pointer}
-.srTstDots button.on{background:var(--gold);width:26px;border-radius:99px}
 /* contact */
 .srContact{display:grid;gap:16px}
 @media(min-width:860px){.srContact{grid-template-columns:1fr 1fr}}
@@ -530,8 +518,6 @@ body.sr .modeSwitch button.on{background:linear-gradient(135deg,#0d2c4e,#081c33)
 .srGalThumbs img.on{border-color:var(--gold);box-shadow:0 6px 16px rgba(176,141,30,.35)}
 .srPriceCard{border-radius:18px;background:linear-gradient(120deg,#fff,#fdf8e7);border:1px solid rgba(201,162,39,.4);box-shadow:0 16px 36px -16px rgba(10,37,64,.25)}
 .srFin{border-radius:24px;padding:34px 28px;box-shadow:0 26px 50px -20px rgba(6,24,44,.55)}
-.srQuote{border-radius:18px;transition:all .3s}
-.srQuote:hover{transform:translateY(-3px);box-shadow:0 18px 34px -14px rgba(10,37,64,.25)}
 .srFoot{background:linear-gradient(180deg,#0d2c4e,#06182c)}
 body.sr .srCallBar{box-shadow:0 -8px 28px rgba(10,37,64,.14);background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}
 .srDrawerWrap .srDrawer{box-shadow:24px 0 60px rgba(6,24,44,.3)}
@@ -1010,7 +996,7 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
    <a href="/terms/">Terms &amp; Conditions</a></p>
    <p style="margin:10px 0 0"><button id="srInstallBtn" class="srInstallBtn" style="display:none" onclick="srInstallTap()">📲 Install the app</button></p></div>
  </div></div>
- <div class="srBuildBar">BUILD v2026.12.23-18</div>
+ <div class="srBuildBar">BUILD v2026.12.23-19</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a><a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button><button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
@@ -1248,7 +1234,7 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script src="/catalog.js?v=v2026.12.23-18"></script>
+<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-19" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
 <script>
 let S=null,filter='all',ar=localStorage.getItem('ma_lang')==='ar',deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1938,12 +1924,17 @@ const SR_EXTRA={
 SR_CARS.forEach(c=>Object.assign(c,SR_EXTRA[c.id]||{origin:'',drive:'',colors:[],interior:''}));
 SR_CARS.forEach(c=>{if(!c.stock)c.stock='stock'});
 /* revision 3: full Bahrain catalog (loaded from /catalog.js) */
-if(window.SR_CATALOG){for(const c of window.SR_CATALOG){if(!SR_CARS.some(x=>x.id===c.id))SR_CARS.push(c)}}
+/* revision 19: catalog.js is async now — the merge lives in a function so it
+   can run at boot (catalog already arrived) or later via __catLoaded. */
+let srCatMerged=false;
+function srMergeCatalog(){if(srCatMerged||!window.SR_CATALOG)return;srCatMerged=true;
+ for(const c of window.SR_CATALOG){if(!SR_CARS.some(x=>x.id===c.id))SR_CARS.push(c)}
+ SR_CARS.sort((a,b)=>srRank13(a)-srRank13(b));
+ if(window.SR_CATALOG_BRANDS){for(const b of window.SR_CATALOG_BRANDS){if(!SR_BRANDS.includes(b))SR_BRANDS.push(b)}}}
 /* revision 13+14: Majestic's real showroom stock first (his own cars, photographed at the showroom), in WhatsApp-catalog order; then other Available cars; then On request */
 const SR_REAL13=["haval-h9-2027","patrol","baic-x55-2026","baic-u5-plus-2026","bj30","bestune-t90-2026","kia-sportage-2026","toyota-corolla-cross-2026","toyota-corolla-cross-full-2026","xtrail","toyota-raize-2026","camry","corolla","changan-eado-plus-2026","toyota-yaris-2026","toyota-camry-le-2026","toyota-fortuner-2026","toyota-land-cruiser-2026","toyota-corolla-grey-2026","kia-seltos-2026","toyota-raize-turbo-2026","toyota-corolla-16-2026","mg-7-2026","212-t01-2026","nissan-patrol-xe-2026","nissan-magnite-2026","toyota-rav4-2026","toyota-camry-e-2026","toyota-yaris-full-2026","toyota-land-cruiser-gxr2-2026","tank-500-2026","nissan-x-trail-low-2026","changan-eado-full-2026","lexus-nx350-2026","mg-3-2026","toyota-veloz-2026","kia-pegas-2026","toyota-urban-cruiser-2026","gac-gs8-2026","suzuki-jimny-4door-2026","sonet","changan-uni-v-2026","changan-uni-k-2026","suzuki-baleno-2026","jetour-dashing-2026","chery-arrizo-5-2026","changan-cs35-plus-2026","toyota-urban-cruiser-glx-2026","suzuki-jimny-2026"];
 const srRank13=c=>{const i=SR_REAL13.indexOf(c.id);if(i>=0)return i;return c.stock==='request'?1000:500};
-SR_CARS.sort((a,b)=>srRank13(a)-srRank13(b));
-if(window.SR_CATALOG_BRANDS){for(const b of window.SR_CATALOG_BRANDS){if(!SR_BRANDS.includes(b))SR_BRANDS.push(b)}}
+srMergeCatalog();
 const SR_SLIDES=[
  {car:'patrol',kick:'Now in the showroom',h:'The All-New Nissan Patrol',p:'Twin-turbo V6 flagship SUV — see it today in Arad. Call for price.'},
  {car:'camry',kick:'Zero down payment*',h:'Toyota Camry 2026',p:'Zero down payment on selected cars — financing up to 7 years with same-day bank approval, subject to bank approval.'},
@@ -2023,6 +2014,7 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  const similar=SR_CARS.filter(x=>x.body===c.body&&x.brand!==c.brand).slice(0,3);
  $('srDetailBody').innerHTML=`<div class="gallery"><img class="gMain" id="srGMain" decoding="async" src="${esc(srW(c.imgs[0],1400))}" alt="${esc(c.brand+' '+c.model)}" onclick="srLbOpen(srGalIdx)"><button class="srFsBtn" onclick="srLbOpen(srGalIdx)">${B('⤢ Fullscreen','⤢ ملء الشاشة')}</button></div>
  <div class="srGalCap" id="srGalCap">${srGalCap(0,c)}</div>
+ ${c.stock==='request'&&c.imgs.some(u=>String(u).indexOf('wikimedia')>=0)?`<div class="muted" style="font-size:12px;margin-top:2px">${B('Photos via Wikimedia Commons — shared under CC licences by their contributors.','الصور عبر ويكيميديا كومنز — منشورة برخص المشاع الإبداعي من مساهميها.')}</div>`:''}
  <div class="srGalThumbs">${srGalImgs.map((im,i)=>`<img src="${esc(srW(im,300))}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="" loading="lazy" decoding="async">`).join('')}</div>
  <div class="detailBody"><div class="srCrumb"><a onclick="srCloseDetail();srClosePage()">${B('Home','الرئيسية')}</a> › <a onclick="srCloseDetail();srOpenPage('brand:${esc(c.brand)}')">${esc(c.brand)}</a> › ${esc(c.model)} ${c.year}</div>
  <h1>${(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img class="detailLogo" src="${esc(SR_LOGOS[c.brand])}" alt="" onerror="this.remove()">`:''}${esc(c.brand.toUpperCase()+' '+c.model.toUpperCase())} ${esc(c.trim)} ${c.year} ${c.stock==='request'?'<span class="pill req">'+B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك')+'</span>':'<span class="pill ok">'+B('Available','متوفرة')+'</span>'}</h1>
@@ -2326,7 +2318,7 @@ function srShareCar(id){const c=srCar(id);if(!c)return;const url=srCarUrl(c);
   const name=c.brand+' '+c.model+' '+c.year+(c.trim?' ('+c.trim+')':'');
   const text=B(name+' — Call for Price at Majestic Cars, Arad',name+' — اتصل للسعر في الفخامة للسيارات، عراد');
   mcShare(name+' | Majestic Cars',text,url)}
-function srDeepLink(){try{const m=(location.hash||'').match(/^#car-(.+)$/);if(m&&document.body.classList.contains('sr')){if(srCar(m[1]))srOpenDetail(m[1]);else srNotFoundPage()}}catch(e){}}
+function srDeepLink(){try{const m=(location.hash||'').match(/^#car-(.+)$/);if(m&&document.body.classList.contains('sr')){if(srCar(m[1]))srOpenDetail(m[1]);else if(window.SR_CATALOG||window.__catFailed)srNotFoundPage()}}catch(e){}}
 window.addEventListener('load',()=>setTimeout(()=>{lotDeepLink();srDeepLink()},80));
 function srBuildPrint(c){const el=$('srPrintSheet');if(!el||!c)return;const rows=Object.entries(c.specs).map(([k,v])=>`<div><span>${esc(srLang==='ar'?(SR_SPEC_AR[k]||k):k)}</span><b>${esc(v)}</b></div>`).join('');
  el.innerHTML=`<div class="srPsHead"><img src="/logo.png" alt=""><div><div style="font-size:22px;font-weight:800;color:#0a2540">Majestic Cars | الفخامة للسيارات</div><div style="font-size:12.5px;color:#555">${B('Majestic Car Centre · Building 1518, Road 4338, Arad, Bahrain','مركز الفخامة للسيارات · مبنى 1518، طريق 4338، عراد، البحرين')}</div></div></div>
@@ -2568,16 +2560,8 @@ function srCalc(){const P=+$('calcPrice').value,D=+$('calcDown').value,R=+$('cal
  const m=r>0?fin*r/(1-Math.pow(1+r,-n)):fin/n,tot=m*n;
  $('calcMonthly').textContent=srFmtBD(m);$('calcTotal').textContent=srFmtBD(tot+D);
  $('calcProfit').textContent=srFmtBD(Math.max(0,tot-fin));$('calcFinanced').textContent=srFmtBD(fin)}
-/* ---------- testimonials ---------- */
-let srTstIdx=0,srTstTimer=null;
-function srTstBuild(){const track=$('srTstTrack');if(!track)return;const total=track.children.length;
- const per=window.innerWidth>=760?2:1,pages=Math.max(1,total-per+1);
- $('srTstDots').innerHTML=Array.from({length:pages},(_,i)=>`<button class="${i===0?'on':''}" onclick="srTstGo(${i})" aria-label="Reviews ${i+1}"></button>`).join('');
- clearInterval(srTstTimer);srTstTimer=setInterval(()=>srTstGo(srTstIdx+1),5500);srTstGo(0)}
-function srTstGo(i){const track=$('srTstTrack');if(!track)return;const total=track.children.length;
- const per=window.innerWidth>=760?2:1,pages=Math.max(1,total-per+1);
- srTstIdx=((i%pages)+pages)%pages;const sgn=document.documentElement.dir==='rtl'?1:-1;track.style.transform=`translateX(${sgn*srTstIdx*(100/per)}%)`;
- document.querySelectorAll('#srTstDots button').forEach((el,j)=>el.classList.toggle('on',j===srTstIdx))}
+/* ---------- testimonials: REMOVED in revision 19 — no invented reviews.
+   Only the real Google rating block + the factual "Our promises" cards remain. ---------- */
 /* ---------- contact form ---------- */
 function srContactSend(){const n=$('cfName').value.trim(),ph=$('cfPhone').value.trim(),m=$('cfMsg').value.trim();
  const txt='Hi Majestic Cars,'+(n?' I am '+n+'.':'')+(m?' '+m:' I have a question about a car.')+(ph?' My phone: '+ph:'');
@@ -2656,7 +2640,7 @@ function setMode(m){const sr=m==='showroom';
  if(sr){srBrand();srSetLang(ar?'ar':'en');window.scrollTo({top:0})}else{if(typeof applyLang==='function')applyLang();document.title='Majestic Auction | مزاد الفخامة للسيارات';window.scrollTo({top:0})}}
 (function(){const _al=window.applyLang;if(typeof _al==='function'){window.applyLang=function(){_al();if(document.body.classList.contains('sr'))srBrand()}}})();
 if(window.SR_CATALOG_LOGOS)Object.assign(SR_LOGOS,window.SR_CATALOG_LOGOS);
-srRenderBrands();srBuildSlides();srRender();srCalc();srTstBuild();srHeroRestart();
+srRenderBrands();srBuildSlides();srRender();srCalc();srHeroRestart();
 srCmpBarRender();srOpenTick();setInterval(srOpenTick,60000);
 srRenderReels();srBannerRender();
 /* animated counters (showroom stats strip) */
@@ -2672,5 +2656,12 @@ srRenderReels();srBannerRender();
  document.addEventListener('visibilitychange',()=>{if(document.hidden)srHeroStop();else if(heroVis)srHeroRestart()})})();
 let srSaved='showroom';try{srSaved=localStorage.getItem('majestic_mode')||'showroom'}catch(e){}
 setMode(srSaved==='auction'?'auction':'showroom');
+/* revision 19: when the async catalog arrives after first render, merge it and
+   re-render the catalog-dependent sections (brands, grid, spotlight,
+   collections, recent, stats, and any pending #car- deep link). */
+window.__catLoaded=function(){if(!window.SR_CATALOG||srCatMerged)return;srMergeCatalog();
+ if(window.SR_CATALOG_LOGOS)Object.assign(SR_LOGOS,window.SR_CATALOG_LOGOS);
+ srRenderBrands();srBuildSlides();srRender();srRenderSpot();srRenderCols();srRenderRecent();srDeepLink();
+ const sb=$('statBrands'),sm=$('statModels');if(sb)sb.dataset.target=SR_BRANDS.length;if(sm)sm.dataset.target=SR_CARS.length};
 
 </script></body></html>
