@@ -28,7 +28,8 @@ CREATE TABLE IF NOT EXISTS watchlist(account_id INTEGER, lot_id INTEGER, created
 CREATE TABLE IF NOT EXISTS notifications(id INTEGER PRIMARY KEY, account_id INTEGER, text TEXT, created INTEGER, seen INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS reset_codes(account_id INTEGER PRIMARY KEY, code TEXT, expires INTEGER);
 CREATE TABLE IF NOT EXISTS bid_requests(key TEXT PRIMARY KEY, account_id INTEGER, lot_id INTEGER, kind TEXT, response TEXT, created INTEGER);
-CREATE TABLE IF NOT EXISTS leads(id INTEGER PRIMARY KEY, kind TEXT, lang TEXT, data TEXT, created INTEGER);`);
+CREATE TABLE IF NOT EXISTS leads(id INTEGER PRIMARY KEY, kind TEXT, lang TEXT, data TEXT, created INTEGER);
+CREATE TABLE IF NOT EXISTS questions(id INTEGER PRIMARY KEY, q TEXT, lang TEXT, created INTEGER);`);
 // Idempotent migrations so the live Render disk DB upgrades in place.
 const cols = t => db.prepare(`PRAGMA table_info(${t})`).all().map(c => c.name);
 const addCol = (t, c, def) => { if (!cols(t).includes(c)) db.exec(`ALTER TABLE ${t} ADD COLUMN ${c} ${def}`); };
@@ -211,6 +212,10 @@ const server = http.createServer(async (req, res) => {
           if (typeof v === 'string' || typeof v === 'number') clean[String(k).slice(0, 40)] = String(v).slice(0, 500); }
         db.prepare('INSERT INTO leads(kind,lang,data,created) VALUES(?,?,?,?)')
           .run(kind, b.lang === 'ar' ? 'ar' : 'en', JSON.stringify(clean), Date.now());
+        return json(res, 200, { ok: true }); }
+      if (p === '/api/question') { // Revision 22 (additive): unanswered Ask Majestic chat questions, for the owner to review.
+        const q = typeof b.q === 'string' ? b.q.slice(0, 500).trim() : '';
+        if (q) db.prepare('INSERT INTO questions(q,lang,created) VALUES(?,?,?)').run(q, b.lang === 'ar' ? 'ar' : 'en', Date.now());
         return json(res, 200, { ok: true }); }
       if (p === '/api/signup') {
         // Rev16: full registration — full name, CPR (exactly 9 digits), phone,
