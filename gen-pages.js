@@ -40,6 +40,8 @@ const SR_CARS = grab('SR_CARS');
 const SR_AR = grab('SR_AR');
 const SR_SPEC_AR = grab('SR_SPEC_AR');
 const SR_AR_NAMES = grab('SR_AR_NAMES');
+/* revision 24: merge the On-request Arabic dictionary from catalog.js */
+if (g.SR_AR_NAMES_OR) Object.assign(SR_AR_NAMES, g.SR_AR_NAMES_OR);
 const cars = [...SR_CARS];
 for (const c of g.SR_CATALOG || []) if (!cars.some(x => x.id === c.id)) cars.push(c);
 const brands = [...new Set(cars.map(c => c.brand))].sort();

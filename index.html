@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-23">
+<meta name="build" content="v2026.12.23-24">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars (subject to bank approval), trade-in, plus live auctions for cars and Bahrain number plates.">
 <meta name="theme-color" content="#0a2540">
@@ -1005,7 +1005,7 @@ body.sr #majChatBtn{display:flex}
    <a href="/terms/">Terms &amp; Conditions</a></p>
    <p style="margin:10px 0 0"><button id="srInstallBtn" class="srInstallBtn" style="display:none" onclick="srInstallTap()">📲 Install the app</button></p></div>
  </div></div>
- <div class="srBuildBar">BUILD v2026.12.23-23</div>
+ <div class="srBuildBar">BUILD v2026.12.23-24</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a><a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button><button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
@@ -1243,7 +1243,7 @@ body.sr #majChatBtn{display:flex}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-23" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
+<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-24" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
 <script>
 let S=null,filter='all',ar=(function(){const s=localStorage.getItem('ma_lang');if(s!==null)return s==='ar';return /^ar/i.test(navigator.language||'')})(),deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -2686,6 +2686,11 @@ const SR_AR_NAMES={
    in the map keep the existing Latin behaviour. */
 function srArName(c){return (srLang==='ar'&&typeof SR_AR_NAMES!=='undefined'&&c&&SR_AR_NAMES[c.id])?SR_AR_NAMES[c.id].n:null}
 function srArColor(c,name){if(srLang==='ar'&&typeof SR_AR_NAMES!=='undefined'&&c&&SR_AR_NAMES[c.id]&&SR_AR_NAMES[c.id].c&&SR_AR_NAMES[c.id].c[name])return SR_AR_NAMES[c.id].c[name];return name}
+/* revision 24: the On-request half of the Arabic dictionary rides in
+   catalog.js (window.SR_AR_NAMES_OR) and merges into SR_AR_NAMES when the
+   catalog arrives — the shell only carries the 49 real cars inline. */
+function srMergeArNames(){if(window.SR_AR_NAMES_OR)Object.assign(SR_AR_NAMES,window.SR_AR_NAMES_OR)}
+srMergeArNames();
 const SR_SLIDES_AR=[
  {kick:'وصل حديثاً إلى المعرض',h:'نيسان باترول الجديدة كلياً',p:'سفينة الصحراء بمحرك V6 توين تيربو — شوفها اليوم في عراد. اتصل للسعر.'},
  {kick:'بدون دفعة أولى*',h:'تويوتا كامري 2026 هايبرد',p:'بدون دفعة أولى على سيارات مختارة — تمويل حتى 7 سنوات مع موافقة بنكية في نفس اليوم، حسب موافقة البنك.'},
@@ -2735,7 +2740,7 @@ setMode(srSaved==='auction'?'auction':'showroom');
 /* revision 19: when the async catalog arrives after first render, merge it and
    re-render the catalog-dependent sections (brands, grid, spotlight,
    collections, recent, stats, and any pending #car- deep link). */
-window.__catLoaded=function(){if(!window.SR_CATALOG||srCatMerged)return;srMergeCatalog();
+window.__catLoaded=function(){if(!window.SR_CATALOG||srCatMerged)return;srMergeCatalog();srMergeArNames();
  if(window.SR_CATALOG_LOGOS)Object.assign(SR_LOGOS,window.SR_CATALOG_LOGOS);
  srRenderBrands();srBuildSlides();srRender();srRenderSpot();srRenderCols();srRenderRecent();srDeepLink();
  const sb=$('statBrands'),sm=$('statModels');if(sb)sb.dataset.target=SR_BRANDS.length;if(sm)sm.dataset.target=SR_CARS.length};
