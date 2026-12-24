@@ -39,6 +39,7 @@ function grab(name) {
 const SR_CARS = grab('SR_CARS');
 const SR_AR = grab('SR_AR');
 const SR_SPEC_AR = grab('SR_SPEC_AR');
+const SR_AR_NAMES = grab('SR_AR_NAMES');
 const cars = [...SR_CARS];
 for (const c of g.SR_CATALOG || []) if (!cars.some(x => x.id === c.id)) cars.push(c);
 const brands = [...new Set(cars.map(c => c.brand))].sort();
@@ -59,7 +60,11 @@ function carSlug(c) {
 }
 for (const c of cars) c._slug = carSlug(c); // assigned once, in merge order
 const carName = c => `${c.brand} ${c.model} ${c.year}${c.trim ? ' ' + c.trim : ''}`;
-const carNameAr = c => SR_AR[c.id] || carName(c);
+const carNameAr = c => (SR_AR_NAMES[c.id] && SR_AR_NAMES[c.id].n) || SR_AR[c.id] || carName(c);
+const colorNameAr = (c, n) => (SR_AR_NAMES[c.id] && SR_AR_NAMES[c.id].c && SR_AR_NAMES[c.id].c[n]) || n;
+/* revision 20: brand-page cards load the 800px /md/ variant of local stock
+   photos; detail galleries keep the full <=200 KB files. */
+const cardImg = u => String(u).indexOf('/stock/') === 0 ? String(u).replace(/\/(\d+\.jpg)$/, '/md/$1') : u;
 const specAr = (k, v) => (SR_SPEC_AR[k] && SR_SPEC_AR[k][v]) || v;
 const isRequest = c => c.stock === 'request';
 const usesCommons = c => (c.imgs || []).some(u => String(u).indexOf('wikimedia') >= 0);
@@ -121,7 +126,7 @@ function carPage(c, ar) {
   const name = ar ? carNameAr(c) : carName(c);
   const rows = (ar ? specRowsAr(c) : specRows(c)).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
   const gal = (c.imgs || []).map(u => `<img src="${esc(u)}" alt="${esc(name)}" loading="lazy">`).join('');
-  const cols = (c.colors || []).map(([n]) => `<span>${esc(n)}</span>`).join('');
+  const cols = (c.colors || []).map(([n]) => `<span>${esc(ar ? colorNameAr(c, n) : n)}</span>`).join('');
   const bUrl = brochureUrl(c);
   const desc = ar
     ? `${name} — اتصل لمعرفة السعر لدى ماجستيك للسيارات، عراد، البحرين. اتصل 17466663 أو واتساب.`
@@ -186,7 +191,7 @@ function brandPage(brand, ar) {
   const cards = list.map(c => {
     const nm = ar ? carNameAr(c) : carName(c);
     const href = ar ? `${SITE}/ar/cars/${c._slug}/` : `${SITE}/cars/${c._slug}/`;
-    return `<div class="card">${c.imgs && c.imgs[0] ? `<img src="${esc(c.imgs[0])}" alt="${esc(nm)}" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:10px">` : ''}<p><a href="${href}">${esc(nm)}</a></p><p class="note">${ar ? 'اتصل لمعرفة السعر' : 'Call for Price'}</p></div>`;
+    return `<div class="card">${c.imgs && c.imgs[0] ? `<img src="${esc(cardImg(c.imgs[0]))}" alt="${esc(nm)}" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:10px">` : ''}<p><a href="${href}">${esc(nm)}</a></p><p class="note">${ar ? 'اتصل لمعرفة السعر' : 'Call for Price'}</p></div>`;
   }).join('');
   const desc = ar
     ? `سيارات ${brand} لدى ماجستيك للسيارات، عراد، البحرين — السعر عند الاتصال لكل سيارة.`

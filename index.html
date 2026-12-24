@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-19">
+<meta name="build" content="v2026.12.23-20">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars (subject to bank approval), trade-in, plus live auctions for cars and Bahrain number plates.">
 <meta name="theme-color" content="#0a2540">
@@ -996,7 +996,7 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
    <a href="/terms/">Terms &amp; Conditions</a></p>
    <p style="margin:10px 0 0"><button id="srInstallBtn" class="srInstallBtn" style="display:none" onclick="srInstallTap()">📲 Install the app</button></p></div>
  </div></div>
- <div class="srBuildBar">BUILD v2026.12.23-19</div>
+ <div class="srBuildBar">BUILD v2026.12.23-20</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a><a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button><button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
@@ -1234,7 +1234,7 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-19" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
+<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-20" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
 <script>
 let S=null,filter='all',ar=localStorage.getItem('ma_lang')==='ar',deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1904,10 +1904,19 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false
 
 /* ================= SHOWROOM ================= */
 const SR_WA_NEW='https://wa.me/97366991113', SR_WA_USED='https://wa.me/97366995777';
-/* revision 9 HOTFIX: srW is a PASS-THROUGH. The rev7 width-rewriting generated
-   Wikimedia thumb URLs at widths Wikimedia does not serve (HTTP 400), which broke
-   most car photos. The site now uses exactly the image URLs stored in the data. */
-function srW(u,w){return u}
+/* revision 9 HOTFIX: srW was a PASS-THROUGH — rev7's width-rewriting generated
+   Wikimedia thumb URLs at widths Wikimedia does not serve (HTTP 400).
+   revision 20: LOCAL /stock/ photos now have generated on-disk variants, so
+   card/list contexts (w<=1000) load the 800px /md/ file and thumb contexts
+   (w<=450) the 400px /sm/ file; detail + hero (w>1000) keep the full
+   <=200 KB original. Remote (Wikimedia) URLs are still passed through
+   exactly as stored — the rev9 lesson stands. */
+function srW(u,w){
+  if(typeof u==='string'&&u.indexOf('/stock/')===0&&w){
+    if(w<=450)return u.replace(/\/(\d+\.jpg)$/,'/sm/$1');
+    if(w<=1000)return u.replace(/\/(\d+\.jpg)$/,'/md/$1');
+  }
+  return u}
 /* revision 7: lead memory — form submissions are ALSO posted to /api/lead.
    Fire-and-forget: if it fails, the WhatsApp flow works exactly as before. */
 function srLeadPost(kind,data){try{fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({kind:kind,lang:srLang},data||{})),keepalive:true}).catch(()=>{})}catch(e){}}
@@ -1948,7 +1957,7 @@ function srCard(c){const lg=(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`
  <div class="media"><img class="main" decoding="async" src="${esc(srW(c.imgs[0],900))}" alt="${esc(c.brand+' '+c.model)}" loading="lazy" onerror="this.style.display='none'">
  <button class="srFav" data-fav="${c.id}" onclick="event.stopPropagation();srToggleFav('${c.id}')" aria-label="Save to favourites">${srFavs.includes(c.id)?'❤️':'🤍'}</button>
  ${c.stock==='request'?'<span class="badgeReq">'+B('On request','عند الطلب')+'</span>':'<span class="badgeAvail">'+B('Available','متوفرة')+'</span>'}${c.cond==='New'?'<span class="badgeNew">'+B('NEW','جديدة')+'</span>':''}</div>
- <div class="body"><div class="cardLogoRow">${lg}<span class="cb">${esc(c.brand)}</span></div><h3>${esc(c.brand+' '+c.model)} ${c.year}</h3>
+ <div class="body"><div class="cardLogoRow">${lg}<span class="cb">${esc(c.brand)}</span></div><h3>${esc(srArName(c)||(c.brand+' '+c.model+' '+c.year))}</h3>
  <div class="meta"><span>${esc(c.trim)}</span>·<span>${esc(c.specs.Transmission)}</span>·<span>${esc(c.specs.Mileage)}</span></div>
  <div class="specRow"><span>⛽ ${esc(c.specs['Fuel economy']||'')}</span><span>💺 ${esc(c.specs.Seats)}${B(' seats',' مقاعد')}</span><span>⚙️ ${esc(c.drive||'')}</span><span>🌍 ${esc(c.origin||'')}</span></div>
  <div style="margin-top:8px" class="callPrice">${B('Call for Price','اتصل للسعر')}</div>
@@ -2017,7 +2026,7 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  ${c.stock==='request'&&c.imgs.some(u=>String(u).indexOf('wikimedia')>=0)?`<div class="muted" style="font-size:12px;margin-top:2px">${B('Photos via Wikimedia Commons — shared under CC licences by their contributors.','الصور عبر ويكيميديا كومنز — منشورة برخص المشاع الإبداعي من مساهميها.')}</div>`:''}
  <div class="srGalThumbs">${srGalImgs.map((im,i)=>`<img src="${esc(srW(im,300))}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="" loading="lazy" decoding="async">`).join('')}</div>
  <div class="detailBody"><div class="srCrumb"><a onclick="srCloseDetail();srClosePage()">${B('Home','الرئيسية')}</a> › <a onclick="srCloseDetail();srOpenPage('brand:${esc(c.brand)}')">${esc(c.brand)}</a> › ${esc(c.model)} ${c.year}</div>
- <h1>${(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img class="detailLogo" src="${esc(SR_LOGOS[c.brand])}" alt="" onerror="this.remove()">`:''}${esc(c.brand.toUpperCase()+' '+c.model.toUpperCase())} ${esc(c.trim)} ${c.year} ${c.stock==='request'?'<span class="pill req">'+B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك')+'</span>':'<span class="pill ok">'+B('Available','متوفرة')+'</span>'}</h1>
+ <h1>${(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img class="detailLogo" src="${esc(SR_LOGOS[c.brand])}" alt="" onerror="this.remove()">`:''}${esc(srArName(c)||(c.brand.toUpperCase()+' '+c.model.toUpperCase()+' '+c.trim+' '+c.year))} ${c.stock==='request'?'<span class="pill req">'+B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك')+'</span>':'<span class="pill ok">'+B('Available','متوفرة')+'</span>'}</h1>
  <div class="metaRow">${chips.map(x=>`<span class="pill accent">${esc(x)}</span>`).join('')}</div>
  <div class="srPriceCard"><div><div class="priceLabel">${B('Price','السعر')}</div><div class="cp">${B('Call for Price','اتصل للسعر')}</div>
  <div class="muted">${B('Showroom 17466663 · Zero down payment on selected cars','المعرض 17466663 · بدون دفعة أولى على سيارات مختارة')}</div></div>
@@ -2035,7 +2044,7 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  <h3 style="margin-top:22px">${B('Details of the car','تفاصيل السيارة')}</h3><ul class="srFeatList">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  ${c.colors&&c.colors.length?`<h3 style="margin-top:22px">${B('Colours','الألوان')}</h3><div class="muted" style="font-size:13px">${B('Choose car colour — interior: ','اختر لون السيارة — الداخلية: ')}${esc(c.interior||'')}</div>
  <div class="srColors">${c.colors.map((col,i)=>`<button class="srSwatch ${i===0?'on':''}" style="background:${col[1]}" title="${esc(col[0])}" onclick="srPickColor(this,'${esc(col[0])}')"></button>`).join('')}</div>
- <div class="muted" id="srColorName" style="font-size:13.5px;font-weight:700;color:var(--navy)">${esc(c.colors[0][0])}</div>
+ <div class="muted" id="srColorName" style="font-size:13.5px;font-weight:700;color:var(--navy)">${esc(srArColor(c,c.colors[0][0]))}</div>
  <div class="muted" id="srColorNote" style="font-size:12.5px"></div>`:''}
  <h3 style="margin-top:22px">${B('Catalog','الكتالوج')}</h3>
  <div class="srCatalog">
@@ -2073,11 +2082,11 @@ function srTab(t){const s=t==='spec';$('srTabSpec').classList.toggle('hidden',!s
  $('srTabSpecB').classList.toggle('on',s);$('srTabFeatB').classList.toggle('on',!s)}
 function srColorFamily(name){const t=String(name).toLowerCase();const F=[['White',['white','pearl','ivory','bianco','quartz']],['Black',['black','noir','onyx','nero','ebony']],['Silver',['silver','argento','aluminium']],['Grey',['grey','gray','graphite','anthracite','charcoal','titanium','grigio','gun','meteorite']],['Red',['red','rosso','crimson','burgundy','maroon','scarlet','ember']],['Blue',['blue','bleu','azure','blu ']],['Green',['green','verde','vert','verdant']],['Orange',['orange','arancio']],['Yellow',['yellow','giallo']],['Bronze',['bronze','copper']],['Gold',['gold','champagne']],['Beige',['beige','sand']],['Brown',['brown','coffee','mocha']],['Purple',['purple','violet']]];
  let best=null,bi=1e9;for(const [f,ks] of F)for(const k of ks){const i=t.indexOf(k);if(i>=0&&i<bi){bi=i;best=f}}return best}
-function srPickColor(el,name){document.querySelectorAll('.srSwatch').forEach(x=>x.classList.remove('on'));el.classList.add('on');const n=$('srColorName');if(n)n.textContent=name;const c=srDetailCar;if(!c)return;
+function srPickColor(el,name){document.querySelectorAll('.srSwatch').forEach(x=>x.classList.remove('on'));el.classList.add('on');const n=$('srColorName');if(n)n.textContent=srArColor(srDetailCar,name);const c=srDetailCar;if(!c)return;
  const fam=srColorFamily(name);const note=$('srColorNote');
  const set=(fam&&c.colorGal&&c.colorGal[fam]&&c.colorGal[fam].length)?c.colorGal[fam]:null;
  if(set){const ints=c.imgs.filter((u,i)=>c.caps&&c.caps[i]&&c.caps[i].indexOf('Interior')===0&&set.indexOf(u)<0);srSetGallery(c,set.concat(ints));if(note)note.textContent=''}
- else{srSetGallery(c,c.imgs);if(note)note.textContent=c.defColor?(srLang==='ar'?('الصور المعروضة بلون '+c.defColor):('Photos shown in '+c.defColor)):''}}
+ else{srSetGallery(c,c.imgs);if(note)note.textContent=c.defColor?(srLang==='ar'?('الصور المعروضة بلون '+srArColor(c,c.defColor)):('Photos shown in '+srArColor(c,c.defColor))):''}}
 function srGal(i){if(!srDetailCar)return;srGalIdx=i;$('srGMain').src=srW(srGalImgs[i],1400);
  const cap=$('srGalCap');if(cap)cap.textContent=srGalCap(i,srDetailCar);
  document.querySelectorAll('.srGalThumbs img').forEach((el,j)=>el.classList.toggle('on',j===i))}
@@ -2610,6 +2619,64 @@ const SR_AR={
 const SR_AR_REV={};for(const k in SR_AR)SR_AR_REV[SR_AR[k]]=k;
 const SR_SPEC_AR={'Year':'السنة','Engine':'المحرك','Power':'القوة','Transmission':'ناقل الحركة','Drivetrain':'نظام الدفع','Fuel':'الوقود','Mileage':'الممشى','Seats':'المقاعد','Wheels':'العجلات','Fuel economy':'استهلاك الوقود','Range':'المدى','Battery':'البطارية'};
 const SR_CAP_AR={'Front view':'الواجهة الأمامية','Rear view':'الخلفية','Side profile':'الجانب','Interior — dashboard':'الداخلية — لوحة القيادة','Interior — seats':'الداخلية — المقاعد','Interior — cockpit':'الداخلية — المقصورة','Interior view':'الداخلية','Exterior view':'الخارجية','Exterior angle':'زاوية خارجية','Front angle':'زاوية أمامية','Rear angle':'زاوية خلفية','Engine detail':'تفاصيل المحرك','Detail view':'تفصيل','Detail — tail lamp':'تفصيل — المصباح الخلفي','Boot / detail':'الصندوق / تفصيل','Dashboard':'لوحة القيادة'};
+const SR_AR_NAMES={
+"haval-h9-2027":{n:"هافال إتش ٩ الفئة العليا ٢٠٢٧",c:{"Matte Grey":"رمادي مطفي","Crystal Black":"أسود كريستالي","Jungle Green":"أخضر الغابة","Hamilton White":"أبيض هاميلتون","Ayers Grey":"رمادي آيرز"}},
+"patrol":{n:"نيسان باترول إس إي تي-٢ ٢٠٢٦",c:{"White Pearl":"أبيض لؤلؤي","Granite Black":"أسود جرانيت","Gun Metallic":"رمادي معدني غامق","Silver Metallic":"فضي معدني","Gray Metallic":"رمادي معدني","Deep Blue":"أزرق غامق"}},
+"baic-x55-2026":{n:"بايك إكس ٥٥ ١.٥ تي الفئة المتوسطة ٢٠٢٦",c:{"Silver Blue":"فضي أزرق","White":"أبيض","Grey":"رمادي","Black":"أسود"}},
+"baic-u5-plus-2026":{n:"بايك يو ٥ بلس ١.٥ ٢٠٢٦",c:{"White":"أبيض","Grey":"رمادي","Black":"أسود"}},
+"bj30":{n:"بايك بي جي ٣٠ ١.٥ تي هايبرد ٢٠٢٦",c:{"Light Blue":"أزرق فاتح","Pearlescent White":"أبيض لؤلؤي","Moss Green":"أخضر طحلبي","Spy Blue":"أزرق سباي","Platinum Grey":"رمادي بلاتيني","Jet Black":"أسود","Glacier White":"أبيض جليدي","Obsidian Black":"أسود أوبسيديان","Stone Grey":"رمادي حجري"}},
+"bestune-t90-2026":{n:"بيستون تي ٩٠ ١.٥ تي ٢٠٢٦",c:{"White":"أبيض","Grey":"رمادي","Black":"أسود"}},
+"kia-sportage-2026":{n:"كيا سبورتاج ١.٥ تي الفئة المتوسطة ٢٠٢٦",c:{"Ebony Black":"أسود أبنوسي","Sapphire Blue":"أزرق ياقوتي","Dawning Red":"أحمر الفجر","Glacial White Pearl":"أبيض لؤلؤي جليدي","Gravity Gray":"رمادي جرافيتي","Jungle Green":"أخضر الغابة"}},
+"toyota-corolla-cross-2026":{n:"تويوتا كورولا كروس ١.٨ ٢٠٢٦",c:{"Celestite Gray Metallic":"رمادي سيليستيت معدني","Platinum White Pearl":"أبيض بلاتيني لؤلؤي","Attitude Black Mica":"أسود أتيتيود ميكا","Metal Stream Metallic":"فضي ميتال ستريم معدني","Red Mica Metallic":"أحمر ميكا معدني","Nebula Blue":"أزرق نيبولا","Graphite Metallic":"رمادي جرافيت معدني"}},
+"toyota-corolla-cross-full-2026":{n:"تويوتا كورولا كروس ١.٨ الفئة الكاملة ٢٠٢٦",c:{"Graphite Metallic":"رمادي جرافيت معدني","Platinum White Pearl":"أبيض بلاتيني لؤلؤي","Attitude Black Mica":"أسود أتيتيود ميكا","Celestite Gray Metallic":"رمادي سيليستيت معدني"}},
+"xtrail":{n:"نيسان إكس تريل ٢.٥ القياسية ٢٠٢٦",c:{"Pearl White":"أبيض لؤلؤي","Gun Metallic":"رمادي معدني غامق","Champagne Silver":"فضي شمبين","Silver Metallic":"فضي معدني","Boulder Gray":"رمادي بولدر","Caspian Blue":"أزرق قزوين","Super Black":"أسود سوبر"}},
+"toyota-raize-2026":{n:"تويوتا رايز ١.٢ الفئة الأساسية ٢٠٢٦",c:{"Turquoise Mica Metallic":"فيروزي ميكا معدني","Red":"أحمر","Yellow SE":"أصفر إس إي","White":"أبيض","White Pearl SE":"أبيض لؤلؤي إس إي","Silver Metallic":"فضي معدني","Gray Metallic":"رمادي معدني","Black":"أسود"}},
+"camry":{n:"تويوتا كامري ٢.٥ إي بلس ٢٠٢٦",c:{"Grey Metallic":"رمادي معدني","Platinum White Pearl":"أبيض بلاتيني لؤلؤي","Silver Metallic":"فضي معدني","Attitude Black Mica":"أسود أتيتيود ميكا","Emotional Red":"أحمر","Precious Bronze":"برونزي","Dark Blue Mica":"أزرق غامق ميكا"}},
+"corolla":{n:"تويوتا كورولا ٢.٠ إكس إل آي ٢٠٢٦",c:{"Silver Metallic":"فضي معدني","White Pearl":"أبيض لؤلؤي","Attitude Black":"أسود أتيتيود","Grey Metallic":"رمادي معدني"}},
+"changan-eado-plus-2026":{n:"شانجان إيدو بلس ١.٥ الفئة المتوسطة ٢٠٢٦",c:{"White":"أبيض","Grey":"رمادي","Black":"أسود"}},
+"toyota-yaris-2026":{n:"تويوتا يارس ١.٥ الفئة المتوسطة ٢٠٢٦",c:{"Silver Metallic":"فضي معدني","Super White":"أبيض سوبر","Platinum White Pearl Mica":"أبيض بلاتيني لؤلؤي ميكا","Grey Metallic":"رمادي معدني","Attitude Black":"أسود أتيتيود","Red":"أحمر","Scarlet":"أحمر قرمزي"}},
+"toyota-camry-le-2026":{n:"تويوتا كامري ٢.٥ إل إي ٢٠٢٦",c:{"Grey Metallic":"رمادي معدني","Platinum White Pearl":"أبيض بلاتيني لؤلؤي","Silver Metallic":"فضي معدني","Attitude Black":"أسود أتيتيود"}},
+"toyota-fortuner-2026":{n:"تويوتا فورتشنر ٢.٧ ٢٠٢٦",c:{"Avant-Garde Bronze":"برونزي أفانت جارد","White Pearl Crystal Shine":"أبيض لؤلؤي كريستالي","Super White II":"أبيض سوبر ٢","Attitude Black Mica":"أسود أتيتيود ميكا","Silver Metallic":"فضي معدني","Gray Metallic":"رمادي معدني","Dark Blue Mica":"أزرق غامق ميكا"}},
+"toyota-land-cruiser-2026":{n:"تويوتا لاند كروزر جي إكس-آر ٤.٠ في ٦ ٢٠٢٦",c:{"Pearl White":"أبيض لؤلؤي","Platinum White Pearl":"أبيض بلاتيني لؤلؤي","Precious Metal":"رمادي معدني ثمين","Attitude Black":"أسود أتيتيود","Graphite":"جرافيت","Dark Blue Mica":"أزرق غامق ميكا","Sand Beige":"بيج رملي"}},
+"toyota-corolla-grey-2026":{n:"تويوتا كورولا ٢.٠ إكس إل آي ٢٠٢٦",c:{"Grey Metallic":"رمادي معدني","Silver Metallic":"فضي معدني","White Pearl":"أبيض لؤلؤي","Attitude Black":"أسود أتيتيود"}},
+"kia-seltos-2026":{n:"كيا سيلتوس ١.٥ ٢٠٢٦",c:{"Snow White Pearl":"أبيض ثلجي لؤلؤي","Gravity Gray":"رمادي جرافيتي","Steel Gray":"رمادي فولاذي","Fusion Black":"أسود فيوجن","Mars Orange":"برتقالي مارس","Neptune Blue":"أزرق نبتون","Dark Ocean Blue":"أزرق محيط غامق","Pluton Blue":"أزرق بلوتون","Valais Green":"أخضر فاليه"}},
+"toyota-raize-turbo-2026":{n:"تويوتا رايز ١.٠ تيربو ٢٠٢٦",c:{"Silver Metallic":"فضي معدني","Super White":"أبيض سوبر","Turquoise":"فيروزي"}},
+"toyota-corolla-16-2026":{n:"تويوتا كورولا ١.٦ إكس إل آي ٢٠٢٦",c:{"Super White":"أبيض سوبر","Silver Metallic":"فضي معدني","Attitude Black":"أسود أتيتيود","Grey Metallic":"رمادي معدني"}},
+"mg-7-2026":{n:"إم جي ٧ ٢.٠ تي الفئة الكاملة ٢٠٢٦",c:{"Jet Black":"أسود","Emerald Green":"أخضر زمردي","Bordeaux Red":"أحمر بوردو","Glaze White":"أبيض جليز","Rime Grey":"رمادي رايم"}},
+"212-t01-2026":{n:"٢١٢ تي ٠١ ٢.٠ تي ٢٠٢٦",c:{"Black":"أسود"}},
+"nissan-patrol-xe-2026":{n:"نيسان باترول إكس إي ٢٠٢٦",c:{"Silver Metallic":"فضي معدني","White Pearl":"أبيض لؤلؤي","Granite Black":"أسود جرانيت","Gun Metallic":"رمادي معدني غامق"}},
+"nissan-magnite-2026":{n:"نيسان ماجنايت ١.٠ تيربو الفئة الكاملة ٢٠٢٦",c:{"Sunrise Copper Orange":"برتقالي نحاسي","Flare Garnet Red":"أحمر جارنت","Onyx Black":"أسود أونيكس","Storm White":"أبيض ستورم","Blade Silver":"فضي بليد","Pearl White":"أبيض لؤلؤي","Vivid Blue":"أزرق فيفيد"}},
+"toyota-rav4-2026":{n:"تويوتا راف ٤ إل إي العالية ٢٠٢٦",c:{"Platinum White Pearl":"أبيض بلاتيني لؤلؤي","Super White":"أبيض سوبر","Silver Metallic":"فضي معدني","Gray Metallic":"رمادي معدني","Attitude Black Mica":"أسود أتيتيود ميكا","Dark Blue Mica":"أزرق غامق ميكا","Emotional Red":"أحمر","Urban Khaki":"كاكي"}},
+"toyota-camry-e-2026":{n:"تويوتا كامري ٢.٥ إي ٢٠٢٦",c:{"Grey Metallic":"رمادي معدني","Platinum White Pearl":"أبيض بلاتيني لؤلؤي","Silver Metallic":"فضي معدني","Attitude Black":"أسود أتيتيود"}},
+"toyota-yaris-full-2026":{n:"تويوتا يارس ١.٥ الفئة الكاملة ٢٠٢٦",c:{"Silver Metallic":"فضي معدني","Super White":"أبيض سوبر","Grey Metallic":"رمادي معدني","Attitude Black":"أسود أتيتيود"}},
+"toyota-land-cruiser-gxr2-2026":{n:"تويوتا لاند كروزر جي إكس-آر ٤.٠ في ٦ ٢٠٢٦",c:{"Pearl White":"أبيض لؤلؤي","Silver Metallic":"فضي معدني","Attitude Black Mica":"أسود أتيتيود ميكا","Gray Metallic":"رمادي معدني"}},
+"tank-500-2026":{n:"تانك ٥٠٠ ٣.٠ الفئة المتوسطة ٢٠٢٦",c:{"Marble White":"أبيض رخامي","Crystal Black":"أسود كريستالي","Onyx Silver":"فضي أونيكس","Dune Gold":"ذهبي رملي"}},
+"nissan-x-trail-low-2026":{n:"نيسان إكس تريل ٢.٥ الفئة الأساسية ٢٠٢٦",c:{"Pearl White":"أبيض لؤلؤي","Gun Metallic":"رمادي معدني غامق","Champagne Silver":"فضي شمبين","Super Black":"أسود سوبر"}},
+"changan-eado-full-2026":{n:"شانجان إيدو الفئة الكاملة ٢٠٢٦",c:{"Silver":"فضي"}},
+"lexus-nx350-2026":{n:"لكزس إن إكس ٣٥٠ ٢.٤ تيربو ٢٠٢٦",c:{"Eminent White Pearl":"أبيض لؤلؤي فاخر","Sonic Titanium":"تيتانيوم سونيك","Graphite Black":"أسود جرافيت"}},
+"mg-3-2026":{n:"إم جي ٣ ١.٥ الفئة الكاملة ٢٠٢٦",c:{"White":"أبيض","Black":"أسود","Red":"أحمر"}},
+"toyota-veloz-2026":{n:"تويوتا فيلوز ١.٥ ٢٠٢٦",c:{"Platinum White Pearl":"أبيض بلاتيني لؤلؤي","Silver Metallic":"فضي معدني","Gray Metallic":"رمادي معدني","Black Metallic":"أسود معدني","Purplish Gray Metallic":"رمادي بنفسجي معدني"}},
+"kia-pegas-2026":{n:"كيا بيجاس ١.٤ ٢٠٢٦",c:{"Steel Grey":"رمادي فولاذي","Clear White":"أبيض نقي","Titanium Silver":"فضي تيتانيوم","Marcato Red":"أحمر ماركاتو","Aurora Black Pearl":"أسود لؤلؤي أورورا"}},
+"toyota-urban-cruiser-2026":{n:"تويوتا أوربان كروزر ١.٥ ٢٠٢٦",c:{"Silver Metallic":"فضي معدني","Arctic White Pearl":"أبيض قطبي لؤلؤي","Grandeur Grey Pearl Metallic":"رمادي جرانديور لؤلؤي معدني","Midnight Black Pearl":"أسود منتصف الليل لؤلؤي","Opulent Red Pearl Metallic":"أحمر فاخر لؤلؤي معدني"}},
+"gac-gs8-2026":{n:"جي إيه سي جي إس ٨ ٢.٠ الفئة الأساسية ٢٠٢٦",c:{"Graphite Grey":"رمادي جرافيت"}},
+"suzuki-jimny-4door-2026":{n:"سوزوكي جيمني ١.٥ خمسة أبواب ٢٠٢٦",c:{"Chiffon Ivory":"عاجي شيفون","Pearl Arctic White":"أبيض قطبي لؤلؤي","Bluish Black":"أسود مزرق"}},
+"sonet":{n:"كيا سونيت ١.٥ الفئة المتوسطة ٢٠٢٦",c:{"Gravity Grey":"رمادي جرافيتي","Clear White":"أبيض نقي","Intense Red":"أحمر غامق","Aurora Black":"أسود أورورا"}},
+"changan-uni-v-2026":{n:"شانجان يوني-في ٢.٠ تي ٢٠٢٦",c:{"Midnight Black":"أسود منتصف الليل","Platinum White":"أبيض بلاتيني","Shadow Grey":"رمادي شادو","Performance Red":"أحمر رياضي","Ocean Blue":"أزرق محيط"}},
+"changan-uni-k-2026":{n:"شانجان يوني-كيه ٢.٠ تي الفئة المتوسطة ٢٠٢٦",c:{"White":"أبيض","Black":"أسود","Silver":"فضي","Brown":"بني","Grey":"رمادي","Blue":"أزرق"}},
+"suzuki-baleno-2026":{n:"سوزوكي بالينو ١.٥ جي إل إكس ٢٠٢٦",c:{"Arctic White Pearl":"أبيض قطبي لؤلؤي","Grandeur Grey Pearl Metallic":"رمادي جرانديور لؤلؤي معدني","Splendid Silver Pearl Metallic":"فضي لؤلؤي فاخر","Opulent Red Pearl Metallic":"أحمر فاخر لؤلؤي معدني","Celestial Blue Pearl Metallic":"أزرق سماوي لؤلؤي معدني","Luxe Beige Pearl Metallic":"بيج فاخر لؤلؤي معدني","Midnight Black Pearl":"أسود منتصف الليل لؤلؤي"}},
+"jetour-dashing-2026":{n:"جيتور داشينج ١.٦ تي الفاخرة ٢٠٢٦",c:{"Onyx Black":"أسود أونيكس","Crimson Red":"أحمر قرمزي","Glacier White":"أبيض جليدي","Ash Grey":"رمادي رماد","Forest Green":"أخضر الغابة","Slate Grey":"رمادي سليت"}},
+"chery-arrizo-5-2026":{n:"شيري أريزو ٥ ١.٥ الفئة المتوسطة ٢٠٢٦",c:{"Carbon Crystal Black":"أسود كربوني كريستالي","Khaki White":"أبيض كاكي","Phantom Grey":"رمادي فانتوم","Jewel Red":"أحمر جوهرة","Nasdaq Silver":"فضي ناسداك","Rhine Blue":"أزرق راين"}},
+"changan-cs35-plus-2026":{n:"شانجان سي إس ٣٥ بلس ١.٤ تي الفئة المتوسطة ٢٠٢٦",c:{"Wunderlust White":"أبيض وندرلست","Timberwolf Grey":"رمادي تيمبروولف","Draco Red":"أحمر دراكو"}},
+"toyota-urban-cruiser-glx-2026":{n:"تويوتا أوربان كروزر ١.٥ جي إل إكس ٢٠٢٦",c:{"Silver Metallic":"فضي معدني","Arctic White Pearl":"أبيض قطبي لؤلؤي","Midnight Black Pearl":"أسود منتصف الليل لؤلؤي"}},
+"suzuki-jimny-2026":{n:"سوزوكي جيمني ١.٥ جي إل إكس خمسة أبواب ٢٠٢٦",c:{"Bluish Black":"أسود مزرق","Nexa Blue":"أزرق نيكسا","Sizzling Red":"أحمر متوهج","Granite Gray":"رمادي جرانيت","Pearl Arctic White":"أبيض قطبي لؤلؤي"}}
+};
+
+/* revision 20: Arabic name/colour for the 49 real-stock cars (hand-built
+   dictionary above). Used by the SPA in Arabic mode (cards, detail title,
+   colour names) and by gen-pages.js for the Arabic static pages. Cars not
+   in the map keep the existing Latin behaviour. */
+function srArName(c){return (srLang==='ar'&&typeof SR_AR_NAMES!=='undefined'&&c&&SR_AR_NAMES[c.id])?SR_AR_NAMES[c.id].n:null}
+function srArColor(c,name){if(srLang==='ar'&&typeof SR_AR_NAMES!=='undefined'&&c&&SR_AR_NAMES[c.id]&&SR_AR_NAMES[c.id].c&&SR_AR_NAMES[c.id].c[name])return SR_AR_NAMES[c.id].c[name];return name}
 const SR_SLIDES_AR=[
  {kick:'وصل حديثاً إلى المعرض',h:'نيسان باترول الجديدة كلياً',p:'سفينة الصحراء بمحرك V6 توين تيربو — شوفها اليوم في عراد. اتصل للسعر.'},
  {kick:'بدون دفعة أولى*',h:'تويوتا كامري 2026 هايبرد',p:'بدون دفعة أولى على سيارات مختارة — تمويل حتى 7 سنوات مع موافقة بنكية في نفس اليوم، حسب موافقة البنك.'},
