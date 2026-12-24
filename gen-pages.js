@@ -130,9 +130,11 @@ function carPage(c, ar) {
   const gal = (c.imgs || []).map(u => `<img src="${esc(u)}" alt="${esc(name)}" loading="lazy">`).join('');
   const cols = (c.colors || []).map(([n]) => `<span>${esc(ar ? colorNameAr(c, n) : n)}</span>`).join('');
   const bUrl = brochureUrl(c);
-  const desc = ar
+  let desc = ar
     ? `${name} — اتصل لمعرفة السعر لدى ماجستيك للسيارات، عراد، البحرين. اتصل 17466663 أو واتساب.`
-    : `${name} — Call for Price at Majestic Cars, Arad, Bahrain. Call 17466663 or WhatsApp. Zero down payment financing on selected cars, subject to bank approval.`;
+    : `${name} — Call for Price at Majestic Cars, Bahrain. Call 17466663 or WhatsApp. Financing available, subject to bank approval.`;
+  if (!ar && desc.length > 165) // very long trim names: drop the trim from the description only
+    desc = `${c.brand} ${c.model} ${c.year} — Call for Price at Majestic Cars, Bahrain. Call 17466663 or WhatsApp. Financing available, subject to bank approval.`;
   const waText = encodeURIComponent(ar ? `مرحباً، أستفسر عن ${name}` : `Hi, I am asking about the ${name}`);
   const shareTitle = ar
     ? `${name} — اتصل لمعرفة السعر لدى ماجستيك للسيارات`

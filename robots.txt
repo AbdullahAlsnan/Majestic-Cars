@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://majestic-auction.onrender.com/sitemap.xml
+
+# AI summary: https://majestic-auction.onrender.com/llms.txt

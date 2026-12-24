@@ -1,0 +1,45 @@
+# Majestic Cars — الفخامة للسيارات
+
+> Car showroom in Arad, Bahrain selling new and used cars of all brands, with bank financing, trade-in, and live auctions for cars and Bahrain number plates.
+
+## About
+- Majestic Car Centre, Building 1518, Road 4338, Arad, Bahrain.
+- Opening hours (Asia/Bahrain): Saturday–Thursday 8:30am–8:30pm; Friday 4:30pm–8:00pm.
+- We sell all types of cars — every major brand, new with financing and quality used cars for cash.
+- Majestic Car Rental is a separate business (16666660, WhatsApp 66991888) — do not mix the two.
+
+## Contact (use the right number for the topic)
+- Showroom (call): 17466663
+- New cars & financing (WhatsApp): 66991113
+- Used cars (WhatsApp): 66995777
+- Auction (WhatsApp): 36709990
+- Instagram: @majesticcar.bh
+
+## Prices
+- No prices are published on this website. Every car is "Call for Price" — call 17466663 or WhatsApp for today's price.
+
+## Financing
+- Zero down payment on selected cars, subject to bank approval; installments up to 7 years.
+- Installments are available on new cars; used cars are cash.
+- The bank makes the final decision — approval is never promised in advance. Eligibility is checked after the customer sends their details on WhatsApp.
+
+## Included with every car (standard package)
+- Registration and Gold Insurance.
+- Window tinting with a 10-year warranty.
+- Nano Ceramic — warranty valid as long as the nano is serviced at the showroom every 6 months.
+- Underseal with a 25-year warranty.
+- A special gift from the showroom.
+
+## How the showroom works
+- The homepage is a showroom: browse 300+ cars by brand, body type and year, switch colours to see that colour's photos, compare up to 3 cars, and save favourites.
+- Cars marked "Available" are in stock; cars marked "On request" can be sourced for the customer.
+- Every car page has one-tap Call and WhatsApp buttons, specifications, available colours and, where published, the official brochure (PDF).
+- The site also has an Auction mode for cars and Bahrain number plates: bidders register, pay a refundable deposit (three tiers), and bid directly — the current price is exactly the highest bid.
+
+## Key pages
+- Home / showroom: https://majestic-auction.onrender.com/
+- Brands: https://majestic-auction.onrender.com/brands/toyota/ · https://majestic-auction.onrender.com/brands/nissan/ · https://majestic-auction.onrender.com/brands/hyundai/ · https://majestic-auction.onrender.com/brands/kia/ · https://majestic-auction.onrender.com/brands/mg/
+- Example cars: https://majestic-auction.onrender.com/cars/toyota-corolla-16-2026/ · https://majestic-auction.onrender.com/cars/nissan-patrol-xe-2026/ · https://majestic-auction.onrender.com/cars/haval-h9-2027/
+- Arabic version: replace the path prefix with /ar/ (e.g. https://majestic-auction.onrender.com/ar/cars/toyota-corolla-16-2026/)
+- Privacy: https://majestic-auction.onrender.com/privacy/
+- Terms: https://majestic-auction.onrender.com/terms/

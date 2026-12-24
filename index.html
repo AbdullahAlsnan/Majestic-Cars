@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-25">
+<meta name="build" content="v2026.12.23-26">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
-<meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars (subject to bank approval), trade-in, plus live auctions for cars and Bahrain number plates.">
+<meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars, trade-in & live auctions. Call 17466663.">
 <meta name="theme-color" content="#0a2540">
 <link rel="canonical" href="https://majestic-auction.onrender.com/">
 <meta property="og:type" content="website">
@@ -194,7 +194,7 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:28px}
 .thumbs img{width:72px;height:54px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer}
 .thumbs img.on{border-color:var(--navy)}
 .detailBody{max-width:860px;margin:auto;padding:18px 16px 30px;width:100%}
-.detailBody h1{font-size:26px;line-height:1.2}
+.detailBody h1,.detailBody h2{font-size:26px;line-height:1.2}
 .metaRow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .priceCard{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0;box-shadow:var(--shadow)}
 .priceCard .price{font-size:30px}
@@ -224,7 +224,7 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:28px}
 .seg button{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px}
 .seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:120;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.25);max-width:92vw;text-align:center}
-@media(max-width:640px){.logo b{font-size:18px}.hbtns .ghost{padding:7px 10px}.detailBody h1{font-size:22px}.priceCard .price{font-size:26px}}
+@media(max-width:640px){.logo b{font-size:18px}.hbtns .ghost{padding:7px 10px}.detailBody h1,.detailBody h2{font-size:22px}.priceCard .price{font-size:26px}}
 .bottomNav button i{font-style:normal}
 /* ================= SHOWROOM ================= */
 :root{--gold:#c9a227;--gold2:#b08d1e}
@@ -311,6 +311,9 @@ body.sr #view-showroom{display:block}
 .srFoot a{color:#fff;font-weight:600;text-decoration:none}
 .srFoot .fb{color:#fff;font-size:18px;font-weight:800}
 .srFoot .gold{color:var(--gold)}
+.srFootLinks{max-width:1100px;margin:auto;padding:0 16px 22px;display:grid;gap:8px;font-size:13.5px;color:#cdd8e4}
+.srFootLinks a{color:#fff;font-weight:600;text-decoration:none}
+.srFootLinks b{color:var(--gold)}
 .srWaFloat{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline-end:14px;z-index:60;background:#1faa55;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;box-shadow:0 8px 22px rgba(16,24,40,.22);font-size:14px;display:none}
 body.sr .srWaFloat{display:block}
 /* showroom detail */
@@ -368,7 +371,7 @@ body.sr .srNav{display:block;border-top:1px solid var(--line);background:#fff}
 .crumb{font-size:13px;color:var(--mut);margin-bottom:10px}
 .crumb a{color:var(--navy);font-weight:700;cursor:pointer;text-decoration:none}
 .srBanner{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:24px 22px;margin-bottom:18px}
-.srBanner h1{margin:0 0 6px;font-size:clamp(22px,4vw,30px)}
+.srBanner h1,.srBanner h2{margin:0 0 6px;font-size:clamp(22px,4vw,30px)}
 .srBanner p{margin:0;color:#d7e1ec;max-width:640px}
 .srLogoGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:640px){.srLogoGrid{grid-template-columns:repeat(3,1fr)}}
@@ -1004,11 +1007,17 @@ body.sr #majChatBtn{display:flex}
    <a href="/privacy/">Privacy Policy</a><br>
    <a href="/terms/">Terms &amp; Conditions</a></p>
    <p style="margin:10px 0 0"><button id="srInstallBtn" class="srInstallBtn" style="display:none" onclick="srInstallTap()">📲 Install the app</button></p></div>
- </div></div>
- <div class="srBuildBar">BUILD v2026.12.23-25</div>
+ </div>
+ <div class="srFootLinks"><div><b>Brands:</b> <a href="/brands/toyota/">Toyota cars</a> · <a href="/brands/nissan/">Nissan cars</a> · <a href="/brands/hyundai/">Hyundai cars</a> · <a href="/brands/kia/">Kia cars</a> · <a href="/brands/mg/">MG cars</a> · <a href="/brands/changan/">Changan cars</a> · <a href="/brands/haval/">Haval cars</a> · <a href="/brands/baic/">BAIC cars</a> · <a href="/brands/jetour/">Jetour cars</a> · <a href="/brands/lexus/">Lexus cars</a></div>
+ <div><b>Popular cars:</b> <a href="/cars/toyota-corolla-16-2026/">Toyota Corolla</a> · <a href="/cars/toyota-land-cruiser-2026/">Toyota Land Cruiser</a> · <a href="/cars/nissan-patrol-xe-2026/">Nissan Patrol</a> · <a href="/cars/haval-h9-2027/">Haval H9</a> · <a href="/cars/kia-seltos-2026/">Kia Seltos</a> · <a href="/cars/hyundai-tucson-2026/">Hyundai Tucson</a> · <a href="/cars/toyota-camry-le-2026/">Toyota Camry</a> · <a href="/cars/kia-sportage-2026/">Kia Sportage</a></div>
+ <div dir="rtl" lang="ar"><b>بالعربية:</b> <a href="/ar/brands/toyota/">سيارات Toyota</a> · <a href="/ar/brands/nissan/">سيارات Nissan</a> · <a href="/ar/brands/hyundai/">سيارات Hyundai</a> · <a href="/ar/brands/kia/">سيارات Kia</a> · <a href="/ar/brands/mg/">سيارات MG</a></div></div>
+</div>
+ <div class="srBuildBar">BUILD v2026.12.23-26</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
- <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a><a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
-<div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button><button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
+ <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a>
+<a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
+<div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button>
+<button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
 </section>
 
 <!-- revision 5: lightbox / install hint / back-to-top -->
@@ -1243,7 +1252,7 @@ body.sr #majChatBtn{display:flex}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-25" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
+<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-26" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
 <script>
 let S=null,filter='all',ar=(function(){const s=localStorage.getItem('ma_lang');if(s!==null)return s==='ar';return /^ar/i.test(navigator.language||'')})(),deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1603,7 +1612,7 @@ function openDetail(id,keepGallery){const l=lotById(id);if(!l)return;
      <span class="pill grey"><span id="dWatch">${l.watchCount||0}</span> ${L('watching','يتابع')}</span>
      <span class="pill grey"><span id="dBids">${l.bidCount}</span> ${L('bids','مزايدة')}</span>
      <span id="dPills">${statusPills(l)}</span></div>
-    <h1>${esc(l.title)}</h1>
+    <h2>${esc(l.title)}</h2>
     <div style="margin:8px 0 4px"><button class="ghostd narrow" onclick="shareLot(${l.id})">${shareSVG(15)} ${L('Share','مشاركة')}</button></div>
     <div class="priceCard">
      <div><div class="priceLabel">${l.currentPrice?L('Current bid','المزايدة الحالية'):L('Opening bid','سعر الافتتاح')}</div>
@@ -2035,7 +2044,7 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  ${c.stock==='request'&&c.imgs.some(u=>String(u).indexOf('wikimedia')>=0)?`<div class="muted" style="font-size:12px;margin-top:2px">${B('Photos via Wikimedia Commons — shared under CC licences by their contributors.','الصور عبر ويكيميديا كومنز — منشورة برخص المشاع الإبداعي من مساهميها.')}</div>`:''}
  <div class="srGalThumbs">${srGalImgs.map((im,i)=>`<img src="${esc(srW(im,300))}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="" loading="lazy" decoding="async">`).join('')}</div>
  <div class="detailBody"><div class="srCrumb"><a onclick="srCloseDetail();srClosePage()">${B('Home','الرئيسية')}</a> › <a onclick="srCloseDetail();srOpenPage('brand:${esc(c.brand)}')">${esc(c.brand)}</a> › ${esc(c.model)} ${c.year}</div>
- <h1>${(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img class="detailLogo" src="${esc(SR_LOGOS[c.brand])}" alt="" onerror="this.remove()">`:''}${esc(srArName(c)||(c.brand.toUpperCase()+' '+c.model.toUpperCase()+' '+c.trim+' '+c.year))} ${c.stock==='request'?'<span class="pill req">'+B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك')+'</span>':'<span class="pill ok">'+B('Available','متوفرة')+'</span>'}</h1>
+ <h2>${(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img class="detailLogo" src="${esc(SR_LOGOS[c.brand])}" alt="" onerror="this.remove()">`:''}${esc(srArName(c)||(c.brand.toUpperCase()+' '+c.model.toUpperCase()+' '+c.trim+' '+c.year))} ${c.stock==='request'?'<span class="pill req">'+B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك')+'</span>':'<span class="pill ok">'+B('Available','متوفرة')+'</span>'}</h2>
  <div class="metaRow">${chips.map(x=>`<span class="pill accent">${esc(x)}</span>`).join('')}</div>
  <div class="srPriceCard"><div><div class="priceLabel">${B('Price','السعر')}</div><div class="cp">${B('Call for Price','اتصل للسعر')}</div>
  <div class="muted">${B('Showroom 17466663 · Zero down payment on selected cars','المعرض 17466663 · بدون دفعة أولى على سيارات مختارة')}</div></div>
@@ -2126,7 +2135,7 @@ function srOpenPage(name){srCurPage=name;if(name.indexOf('brand:')===0){srBrandP
 function srBrandsPage(){const cards=SR_BRANDS.map(b=>{const n=SR_CARS.filter(c=>c.brand===b).length;const lg=SR_LOGOS[b];
   return `<div class="srLogoCard" onclick="srOpenPage('brand:${b}')"><div class="lg">${lg?`<img src="${lg}" alt="${esc(b)} logo" loading="lazy" onerror="this.parentNode.innerHTML='<div class=word>${esc(b)}</div>'">`:`<div class="word">${esc(b)}</div>`}</div><div class="bn">${esc(b)}</div><div class="bc">${n?n+B(' models listed',' موديل'):B('We can source it','نقدر نوفرها')}</div></div>`}).join('');
  srPageShow('Brands',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Brands','العلامات التجارية')}</div>
- <div class="srBanner"><h1>${B('All car brands under one roof','كل علامات السيارات تحت سقف واحد')}</h1><p>${B('We sell all cars — every major brand, new with financing and quality used for cash. Pick a brand to see what\'s in stock, and ask about our offers.','نبيع جميع أنواع السيارات — كل العلامات الكبرى، جديدة بالتمويل ومستعملة مضمونة بالكاش. اختر علامة لتشاهد موديلاتها، واسأل عن عروضنا.')}</p></div>
+ <div class="srBanner"><h2>${B('All car brands under one roof','كل علامات السيارات تحت سقف واحد')}</h2><p>${B('We sell all cars — every major brand, new with financing and quality used for cash. Pick a brand to see what\'s in stock, and ask about our offers.','نبيع جميع أنواع السيارات — كل العلامات الكبرى، جديدة بالتمويل ومستعملة مضمونة بالكاش. اختر علامة لتشاهد موديلاتها، واسأل عن عروضنا.')}</p></div>
  <div class="srLogoGrid">${cards}</div>
  <div class="srSeeAlso"><span>${B('See also:','انظر أيضاً:')}</span><a onclick="srClosePage();srScrollTo('srAll')">${B('All cars','كل السيارات')}</a><a onclick="srClosePage();srScrollTo('srCalcSec')">${B('Finance calculator','حاسبة التمويل')}</a><a onclick="srOpenPage('offers')">${B('Current offers','العروض الحالية')}</a></div>`)}
 /* revision 8: paginated grids inside sub-pages (brand / collection / favourites) */
@@ -2145,7 +2154,7 @@ function srBrandPage(b){const cars=SR_CARS.filter(c=>c.brand===b);
  const intro=cars.length?B(`Majestic Cars lists ${cars.length} ${esc(b)} model${cars.length>1?'s':''} (${esc(years)}). Cars in stock are marked Available; anything else is on request — we sell all cars and can source it for you. Each car page shows photos, full specifications, features and colours — call for today's price or visit us in Arad.`,`تعرض الفخامة للسيارات ${cars.length} من موديلات ${esc(b)} (${esc(years)}). السيارات المتوفرة موسومة «متوفرة»؛ وغيرها عند الطلب — نبيع جميع أنواع السيارات ونقدر نوفرها لك. كل صفحة سيارة تعرض الصور والمواصفات الكاملة والمميزات والألوان — اتصل لسعر اليوم أو زرنا في عراد.`)
   :B(`We sell all cars — and that includes the full ${esc(b)} range. The models below can be sourced for you, new with financing or used for cash. Ask us about availability and offers.`,`نبيع جميع أنواع السيارات — وهذا يشمل مجموعة ${esc(b)} الكاملة. الموديلات التالية يمكن توفيرها لك، جديدة بالتمويل أو مستعملة بالكاش. اسألنا عن التوفر والعروض.`);
  srPageShow(b+' cars',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › <a onclick="srOpenPage('brands')">${B('Brands','العلامات التجارية')}</a> › ${esc(b)}</div>
- <div class="srBanner"><h1>${B('New '+esc(b)+' cars at Majestic Cars','سيارات '+esc(b)+' الجديدة في الفخامة للسيارات')}</h1><p>${intro}</p></div>
+ <div class="srBanner"><h2>${B('New '+esc(b)+' cars at Majestic Cars','سيارات '+esc(b)+' الجديدة في الفخامة للسيارات')}</h2><p>${intro}</p></div>
  ${cars.length?srPageGrid(cars):`<div class="srVideoBox"><div style="font-size:28px">🚗</div><div style="flex:1;min-width:200px"><b>${B('Looking for a '+esc(b)+'?','تبحث عن '+esc(b)+'؟')}</b><div style="color:#c8d4e2;font-size:13.5px">${B('Tell us the model and year — we\'ll source it and confirm availability and price.','أخبرنا بالموديل والسنة — سنوفرها لك ونؤكد التوفر والسعر.')}</div></div><a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/97366991113?text=${encodeURIComponent('Hi Majestic Cars, I am looking for a '+b)}">${B('Ask on WhatsApp','اسأل عبر واتساب')}</a></div>`}
  <h3 style="margin-top:24px">${B(esc(b)+' models at Majestic','موديلات '+esc(b)+' في الفخامة')}</h3>
  <ul class="srInfoList">${models.map(m=>`<li>${esc(b)} ${esc(m)}${inStock.includes(m)?B(' — in stock now',' — متوفرة الآن'):''}</li>`).join('')}</ul>
@@ -2155,7 +2164,7 @@ function srOffersPage(anchor){if(srLang==='ar'){const offers=[{tag:'عرض تم�
  const discounts=[{tag:'تخفيضات',h:'تخفيضات على سيارات جديدة مختارة',p:'موديلات مختارة عليها تخفيضات من المعرض تتغير حسب المخزون والموسم. اتصل أو راسلنا واتساب لمعرفة التخفيض على السيارة التي تريدها — لا أسعار معروضة على الموقع.'},{tag:'تخفيضات',h:'تخفيضات الدفع الكاش',p:'تدفع كاش؟ اسأل عن تخفيض الكاش المتاح على السيارة التي تختارها عندما تتصل 17466663.'}];
  const cashback=[{tag:'عروض كاش باك',h:'كاش باك عبر شركاء التمويل',p:'بعض حملات البنوك وشركات التمويل تشمل كاش باك على تمويل السيارات الجديدة. التوفر يتغير حسب الحملة — اسألنا عما هو متاح الآن وما إذا كان شراؤك مؤهلاً.'},{tag:'عروض كاش باك',h:'حملات كاش باك موسمية',p:'خلال الحملات الموسمية قد ينطبق كاش باك إضافي على علامات مختارة. راسلنا واتساب وسنفحص الحملات الحالية لسيارتك.'}];
  srPageShow('Offers',`<div class="crumb"><a onclick="srClosePage()">الرئيسية</a> › العروض</div>
- <div class="srBanner"><h1>العروض والتخفيضات والكاش باك</h1><p>عروض حقيقية وإجابات واضحة. لا أسعار على الموقع — اتصل 17466663 أو راسلنا واتساب وسنعطيك عرض اليوم على السيارة والفئة التي تريدها بالضبط.</p></div>
+ <div class="srBanner"><h2>العروض والتخفيضات والكاش باك</h2><p>عروض حقيقية وإجابات واضحة. لا أسعار على الموقع — اتصل 17466663 أو راسلنا واتساب وسنعطيك عرض اليوم على السيارة والفئة التي تريدها بالضبط.</p></div>
  <h2 id="pgOffers" style="margin:6px 0 12px">العروض الحالية</h2>${srOfferCards(offers)}
  <h2 id="pgDiscounts" style="margin:24px 0 12px">التخفيضات</h2>${srOfferCards(discounts)}
  <h2 id="pgCashback" style="margin:24px 0 12px">عروض الكاش باك</h2>${srOfferCards(cashback)}`);
@@ -2168,7 +2177,7 @@ function srOffersPage(anchor){if(srLang==='ar'){const offers=[{tag:'عرض تم�
  const cashback=[{tag:'CASHBACK OFFERS',h:'Cashback through financing partners',p:'Some bank and finance-company campaigns include cashback on new-car financing. Availability changes by campaign — ask us what is running right now and whether your purchase qualifies.'},
  {tag:'CASHBACK OFFERS',h:'Seasonal cashback campaigns',p:'During seasonal campaigns, extra cashback may apply on selected brands. WhatsApp us and we will check the current campaigns for your car.'}];
  srPageShow('Offers',`<div class="crumb"><a onclick="srClosePage()">Home</a> › Offers</div>
- <div class="srBanner"><h1>Offers, discounts &amp; cashback</h1><p>Real offers, straight answers. Nothing is priced online — call 17466663 or WhatsApp us and we'll give you today's offer on the exact car and trim you want.</p></div>
+ <div class="srBanner"><h2>Offers, discounts &amp; cashback</h2><p>Real offers, straight answers. Nothing is priced online — call 17466663 or WhatsApp us and we'll give you today's offer on the exact car and trim you want.</p></div>
  <h2 id="pgOffers" style="margin:6px 0 12px">Current offers</h2>${srOfferCards(offers)}
  <h2 id="pgDiscounts" style="margin:24px 0 12px">Discounts</h2>${srOfferCards(discounts)}
  <h2 id="pgCashback" style="margin:24px 0 12px">Cashback offers</h2>${srOfferCards(cashback)}`);
@@ -2214,7 +2223,7 @@ function srComparePage(){const cars=srCompare.map(srCar).filter(Boolean);
  <p style="margin-top:14px"><button class="btn lineB" onclick="srCompareClear()">${B('Clear comparison','مسح المقارنة')}</button></p>`)}
 function srFinancePage(){const names=SR_CARS.map(c=>c.brand+' '+c.model+' '+c.year);
  srPageShow('Finance application',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Finance application','طلب التمويل')}</div>
- <div class="srBanner"><h1>${B('Apply for car financing','قدّم على تمويل سيارة')}</h1><p>${B('Fill this in and we continue on WhatsApp — zero down payment on selected cars, installments up to 7 years, same-day bank approval, subject to bank approval.','عبّئ البيانات وسنكمل معك عبر واتساب — بدون دفعة أولى على سيارات مختارة، أقساط حتى 7 سنوات، موافقة بنكية في نفس اليوم، حسب موافقة البنك.')}</p></div>
+ <div class="srBanner"><h2>${B('Apply for car financing','قدّم على تمويل سيارة')}</h2><p>${B('Fill this in and we continue on WhatsApp — zero down payment on selected cars, installments up to 7 years, same-day bank approval, subject to bank approval.','عبّئ البيانات وسنكمل معك عبر واتساب — بدون دفعة أولى على سيارات مختارة، أقساط حتى 7 سنوات، موافقة بنكية في نفس اليوم، حسب موافقة البنك.')}</p></div>
  <div class="panel srForm2">
   <label>${B('Full name','الاسم الكامل')}</label><input id="ffName" autocomplete="name">
   <label>${B('Phone number','رقم الهاتف')}</label><input id="ffPhone" inputmode="tel" autocomplete="tel">
@@ -2237,7 +2246,7 @@ function srFinanceSend(){const g=id=>{const el=$(id);return el?el.value.trim():'
  window.open('https://wa.me/97366991113?text='+encodeURIComponent(msg),'_blank')}
 function srSellPage(){
  srPageShow('Sell your car',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Sell your car','بع سيارتك')}</div>
- <div class="srBanner"><h1>${B('Sell your car to Majestic','بِع سيارتك للفخامة')}</h1><p>${B('Tell us about your car and we will value it for a direct cash purchase — send the details and we continue on WhatsApp.','حدثنا عن سيارتك وسنقيمها لشراء مباشر بالكاش — أرسل البيانات وسنكمل عبر واتساب.')}</p></div>
+ <div class="srBanner"><h2>${B('Sell your car to Majestic','بِع سيارتك للفخامة')}</h2><p>${B('Tell us about your car and we will value it for a direct cash purchase — send the details and we continue on WhatsApp.','حدثنا عن سيارتك وسنقيمها لشراء مباشر بالكاش — أرسل البيانات وسنكمل عبر واتساب.')}</p></div>
  <div class="panel srForm2">
   <label>${B('Full name','الاسم الكامل')}</label><input id="sfName" autocomplete="name">
   <label>${B('Phone number','رقم الهاتف')}</label><input id="sfPhone" inputmode="tel" autocomplete="tel">
@@ -2303,7 +2312,7 @@ function srColCars(col){return SR_CARS.filter(col.test)}
 function srRenderCols(){const el=$('srCols');if(!el)return;el.innerHTML=SR_COLS.map(col=>{const cars=srColCars(col);const img=cars.length?cars[0].imgs[0]:'';return `<div class="srColCard" onclick="srOpenPage('col:${col.id}')">${img?`<img src="${esc(srW(img,900))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}<div class="sc"></div><div class="ct"><b>${col.icon} ${B(col.en,col.ar)}</b><span>${cars.length} ${B('cars','سيارة')}</span></div></div>`}).join('')}
 function srColPage(id){const col=SR_COLS.find(x=>x.id===id);if(!col)return;const cars=srColCars(col);
  srPageShow(col.en,`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Collections','المجموعات')} › ${B(col.en,col.ar)}</div>
- <div class="srBanner"><h1>${col.icon} ${B(col.en,col.ar)}</h1><p>${B(col.descEn,col.descAr)}</p></div>
+ <div class="srBanner"><h2>${col.icon} ${B(col.en,col.ar)}</h2><p>${B(col.descEn,col.descAr)}</p></div>
  ${cars.length?srPageGrid(cars):`<div class="emptyBox"><div class="big">${col.icon}</div><p><b>${B('Nothing here yet','لا شيء هنا بعد')}</b><br><span class="muted">${B('Ask us — we sell all cars and can source it for you.','اسألنا — نبيع جميع أنواع السيارات ونقدر نوفرها لك.')}</span></p></div>`}
  <div class="srSeeAlso"><span>${B('More collections:','مجموعات أخرى:')}</span>${SR_COLS.filter(x=>x.id!==id).map(x=>`<a onclick="srOpenPage('col:${x.id}')">${B(x.en,x.ar)}</a>`).join('')}</div>`)}
 /* --- 4. Gallery lightbox --- */
@@ -2340,7 +2349,7 @@ function srDeepLink(){try{const m=(location.hash||'').match(/^#car-(.+)$/);if(m&
 window.addEventListener('load',()=>setTimeout(()=>{lotDeepLink();srDeepLink()},80));
 function srBuildPrint(c){const el=$('srPrintSheet');if(!el||!c)return;const rows=Object.entries(c.specs).map(([k,v])=>`<div><span>${esc(srLang==='ar'?(SR_SPEC_AR[k]||k):k)}</span><b>${esc(v)}</b></div>`).join('');
  el.innerHTML=`<div class="srPsHead"><img src="/logo.png" alt=""><div><div style="font-size:22px;font-weight:800;color:#0a2540">Majestic Cars | الفخامة للسيارات</div><div style="font-size:12.5px;color:#555">${B('Majestic Car Centre · Building 1518, Road 4338, Arad, Bahrain','مركز الفخامة للسيارات · مبنى 1518، طريق 4338، عراد، البحرين')}</div></div></div>
- <h1 style="font-size:24px;margin:16px 0 2px;color:#0a2540">${esc(c.brand+' '+c.model)} ${esc(c.trim)} — ${c.year}</h1>
+ <h2 style="font-size:24px;margin:16px 0 2px;color:#0a2540">${esc(c.brand+' '+c.model)} ${esc(c.trim)} — ${c.year}</h2>
  <div style="font-size:13px;color:#555">${c.stock==='request'?B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك'):B('Available at the showroom','متوفرة في المعرض')} · ${B('Call for Price','اتصل للسعر')}</div>
  <div class="srPsPhotos">${c.imgs.slice(0,4).map(u=>`<img src="${esc(srW(u,900))}" alt="">`).join('')}</div>
  <h3 style="margin:16px 0 4px;color:#0a2540">${B('Specifications','المواصفات')}</h3><div class="srPsGrid">${rows}</div>
@@ -2427,16 +2436,16 @@ const SR_POSTS=[
   'Test the tech as well as the drive: connect your phone, try the camera and sensors, adjust the seat and mirrors, and check the back seat and boot with your real passengers and bags in mind.',
   'At Majestic Cars you can compare several models back to back at the Arad showroom — that is the fastest way to feel which car fits you. Call 17466663 to book your visit.']}];
 function srBlogPage(){srPageShow('Blog',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Blog','المدونة')}</div>
- <div class="srBanner"><h1>${B('Majestic Cars blog','مدونة الفخامة للسيارات')}</h1><p>${B('Straightforward guides on buying, financing and looking after your car in Bahrain — written by our showroom team.','أدلة واضحة حول شراء سيارتك وتمويلها والعناية بها في البحرين — من فريق معرضنا.')}</p></div>
+ <div class="srBanner"><h2>${B('Majestic Cars blog','مدونة الفخامة للسيارات')}</h2><p>${B('Straightforward guides on buying, financing and looking after your car in Bahrain — written by our showroom team.','أدلة واضحة حول شراء سيارتك وتمويلها والعناية بها في البحرين — من فريق معرضنا.')}</p></div>
  <div class="srBlogGrid">${SR_POSTS.map(p=>`<article class="srBlogCard" onclick="srOpenPage('article:${p.id}')"><div class="thumb" style="background:${p.bg}">${p.icon}</div><div class="body"><h3>${esc(srLang==='ar'&&p.hAr?p.hAr:p.h)}</h3><p class="muted" style="margin:0">${esc(srLang==='ar'&&p.xAr?p.xAr:p.x)}</p></div></article>`).join('')}</div>`)}
 function srArticlePage(id){const p=SR_POSTS.find(x=>x.id===id);if(!p)return;
  srPageShow('Blog',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › <a onclick="srOpenPage('blog')">${B('Blog','المدونة')}</a> › ${B('Article','مقال')}</div>
  <div class="thumb" style="height:150px;border-radius:16px;display:grid;place-items:center;font-size:52px;color:#fff;background:${p.bg};margin-bottom:16px">${p.icon}</div>
- <h1 style="font-size:26px;margin:0 0 12px">${esc(srLang==='ar'&&p.hAr?p.hAr:p.h)}</h1>
+ <h2 style="font-size:26px;margin:0 0 12px">${esc(srLang==='ar'&&p.hAr?p.hAr:p.h)}</h2>
  <div class="srArticle">${(srLang==='ar'&&p.bodyAr?p.bodyAr:p.body).map(t=>`<p>${esc(t)}</p>`).join('')}</div>
  <div class="srSeeAlso"><span>${B('See also:','انظر أيضاً:')}</span><a onclick="srClosePage();srScrollTo('srAll')">${B('Browse cars','تصفح السيارات')}</a><a onclick="srClosePage();srScrollTo('srCalcSec')">${B('Finance calculator','حاسبة التمويل')}</a><a onclick="srOpenPage('blog')">${B('More articles','مقالات أكثر')}</a></div>`)}
 function srAboutPage(){if(srLang==='ar'){srPageShow('Know Us',`<div class="crumb"><a onclick="srClosePage()">الرئيسية</a> › تعرف علينا</div>
- <div class="srBanner"><h1>تعرف على الفخامة للسيارات</h1><p>مركز الفخامة للسيارات، عراد. معرض واحد لكل العلامات، نصيحة صادقة، وتمويل يُرتَّب حولك.</p></div>
+ <div class="srBanner"><h2>تعرف على الفخامة للسيارات</h2><p>مركز الفخامة للسيارات، عراد. معرض واحد لكل العلامات، نصيحة صادقة، وتمويل يُرتَّب حولك.</p></div>
  <div class="srArticle"><p>الفخامة للسيارات معرض سيارات في عراد، البحرين، يبيع جميع أنواع السيارات — سيارات جديدة بالتمويل، وسيارات مستعملة مضمونة بالكاش. مهما كانت العلامة التي تبحث عنها، من تويوتا ونيسان إلى لكزس وهافال وجيتور وبايك، سيساعدك فريقنا في العثور عليها وتجهيزها وتسعيرها بصدق عندما تتصل.</p>
  <p>يُرتَّب التمويل عبر بنوك وشركات التمويل في البحرين — بما فيه خيارات بدون دفعة أولى على سيارات مختارة وأقساط حتى 7 سنوات، حسب موافقة البنك. كما نقيم سيارتك الحالية ونشتريها، وندير مزادات مباشرة للسيارات ولوحات الأرقام البحرينية في وضع المزاد.</p></div>
  <p>وكل سيارة نبيعها تأتي أيضاً مع باقتنا القياسية مشمولة: تسجيل المركبة، تأمين ذهبي، تظليل النوافذ (ضمان 10 سنوات)، نانو سيراميك (الضمان ساري ما دامت صيانة النانو تتم لدينا كل 6 أشهر)، حماية ضد الصدأ / أندرسيل (ضمان 25 سنة)، وهدية خاصة من المعرض.</p>
@@ -2452,7 +2461,7 @@ function srAboutPage(){if(srLang==='ar'){srPageShow('Know Us',`<div class="crumb
  <div class="srBtns"><a class="btn" style="text-decoration:none" href="tel:+97317466663">☎ 17466663</a><a class="btn waB" style="text-decoration:none" href="https://wa.me/97366991113" target="_blank" rel="noopener">واتساب</a><a class="btn gold" style="text-decoration:none" onclick="srClosePage();setMode('auction')">زر المزاد</a></div>
  <div class="srSeeAlso"><span>انظر أيضاً:</span><a onclick="srOpenPage('brands')">العلامات التجارية</a><a onclick="srOpenPage('offers')">العروض</a><a onclick="srOpenPage('blog')">المدونة</a><a onclick="srClosePage();srScrollTo('srVisit')">اتصل بنا</a></div>`);return}
  srPageShow('Know Us',`<div class="crumb"><a onclick="srClosePage()">Home</a> › Know Us</div>
- <div class="srBanner"><h1>Know Majestic Cars</h1><p>الفخامة للسيارات — Majestic Car Centre, Arad. One showroom for every brand, honest advice, and financing arranged around you.</p></div>
+ <div class="srBanner"><h2>Know Majestic Cars</h2><p>الفخامة للسيارات — Majestic Car Centre, Arad. One showroom for every brand, honest advice, and financing arranged around you.</p></div>
  <div class="srArticle"><p>Majestic Cars is a car showroom in Arad, Bahrain, selling all types of cars — brand-new cars with financing, and quality used cars for cash. Whatever brand you are looking for, from Toyota and Nissan to Lexus, Haval, Jetour and BAIC, our team will find it, spec it and price it honestly when you call.</p>
  <p>Financing is arranged through Bahrain's banks and finance companies — including zero down payment options on selected cars and installments up to 7 years, subject to bank approval. We also value and buy your current car, and run live auctions for cars and Bahrain number plates in Auction mode.</p>
  <p>Every car we sell also comes with our standard package included: registration, Gold Insurance, window tinting (10-year warranty), nano ceramic (warranty valid as long as the nano is serviced with the showroom every 6 months), underseal (25-year warranty) and a special gift from the showroom.</p></div>
@@ -2543,7 +2552,7 @@ function srWizardPage(){if(!srWiz)srWizReset();const W=srWiz;
  else if(W.step===3){body=`<h2>${B('Any favourite brand?','هل لديك علامة مفضلة؟')}</h2><div class="srWizBrands"><button class="srWizBrand any" onclick="srWizSet('brand','')">🤷 ${B('No preference','لا فرق')}</button>${SR_BRANDS.map(b=>`<button class="srWizBrand" onclick="srWizSet('brand','${esc(b)}')">${esc(b)}</button>`).join('')}</div>`}
  else{body=srWizResults()}
  srPageShow('Find my car',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Find my car','ابحث عن سيارتي')}</div>
- <div class="srBanner"><h1>🧭 ${B('Find my car','ابحث عن سيارتي')}</h1><p>${B('Answer 4 quick questions and we will point you to the cars that fit — then call or WhatsApp for today\u2019s price.','أجب عن 4 أسئلة سريعة وسندلّك على السيارات المناسبة لك — ثم اتصل أو راسلنا واتساب لسعر اليوم.')}</p></div>
+ <div class="srBanner"><h2>🧭 ${B('Find my car','ابحث عن سيارتي')}</h2><p>${B('Answer 4 quick questions and we will point you to the cars that fit — then call or WhatsApp for today\u2019s price.','أجب عن 4 أسئلة سريعة وسندلّك على السيارات المناسبة لك — ثم اتصل أو راسلنا واتساب لسعر اليوم.')}</p></div>
  ${W.step<4?prog:''}${body}
  ${W.step>0&&W.step<4?`<div class="srWizNav"><button class="btn lineB" onclick="srWizBack()">${B('← Back','رجوع →')}</button></div>`:''}`)}
 /* --- 9. Branded not-found view (bad deep links) --- */
@@ -2556,7 +2565,7 @@ function srFinReqPage(){
   [B('Bank statement — last 3 months','كشف حساب بنكي — آخر 3 أشهر'),B('Shows your salary credits and your existing commitments, so the bank can size an instalment that fits your budget.','يوضح إيداعات راتبك والتزاماتك الحالية، ليحدد البنك قسطاً يناسب ميزانيتك.')],
   [B('Passport + residence visa (expats)','جواز السفر + تأشيرة الإقامة (للمقيمين)'),B('Expats also need a valid passport and a valid Bahrain residence permit.','يحتاج المقيمون أيضاً إلى جواز سفر سارٍ وتصريح إقامة سارٍ في البحرين.')]];
  srPageShow('Financing requirements',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Financing requirements','متطلبات التمويل')}</div>
- <div class="srBanner"><h1>${B('What you need for car financing','ما تحتاجه لتمويل سيارة')}</h1><p>${B('Four documents cover almost every bank application in Bahrain. Send them on WhatsApp and our financing team checks your eligibility first — before anything is submitted.','أربعة مستندات تغطي أغلب طلبات البنوك في البحرين. أرسلها عبر واتساب وسيفحص فريق التمويل أهليتك أولاً — قبل تقديم أي شيء.')}</p></div>
+ <div class="srBanner"><h2>${B('What you need for car financing','ما تحتاجه لتمويل سيارة')}</h2><p>${B('Four documents cover almost every bank application in Bahrain. Send them on WhatsApp and our financing team checks your eligibility first — before anything is submitted.','أربعة مستندات تغطي أغلب طلبات البنوك في البحرين. أرسلها عبر واتساب وسيفحص فريق التمويل أهليتك أولاً — قبل تقديم أي شيء.')}</p></div>
  <h2 style="margin:6px 0 4px">${B('Required documents','المستندات المطلوبة')}</h2>
  <div class="srDocList">${docs.map(d=>`<div class="srDoc"><div class="tick">✓</div><div><b>${d[0]}</b><p class="muted">${d[1]}</p></div></div>`).join('')}</div>
  <h2 style="margin:18px 0 8px">${B('How eligibility works','كيف تعمل الأهلية')}</h2>
