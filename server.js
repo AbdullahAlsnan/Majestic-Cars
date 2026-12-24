@@ -105,10 +105,11 @@ let stateVersion = 1; const sseClients = new Set();
 function bump(lotId, kind) { stateVersion++;
   const msg = `data: ${JSON.stringify({ v: stateVersion, lotId: lotId || null, kind: kind || 'state' })}\n\n`;
   for (const c of sseClients) { try { c.write(msg); } catch { sseClients.delete(c); } } }
-function nextMinimum(l, uid, myMax) {
-  if (!l.current_price || !l.leader_id) return l.opening;
-  if (uid && l.leader_id === uid && myMax) return myMax + l.increment; // leader must beat own max
-  return l.current_price + l.increment;
+function nextMinimum(l, hasBids) {
+  // Direct bidding (rev16): no proxy, no hidden maximum. The first bid must
+  // reach the opening price; every later bid must beat the current price —
+  // and the lot's price becomes exactly that bid.
+  return hasBids ? l.current_price + 1 : l.opening;
 }
 function tx(fn) { db.exec('BEGIN IMMEDIATE'); try { const r = fn(); db.exec('COMMIT'); return r; }
   catch (e) { try { db.exec('ROLLBACK'); } catch {} throw e; } }
@@ -125,7 +126,8 @@ function lotView(l, uid) {
       mine: !!(uid && b.account_id === uid) }));
   const bidCount = db.prepare('SELECT COUNT(*) AS c FROM bids WHERE lot_id=?').get(l.id).c;
   const watchCount = db.prepare('SELECT COUNT(*) AS c FROM watchlist WHERE lot_id=?').get(l.id).c;
-  const mine = uid ? db.prepare('SELECT max_amount FROM max_bids WHERE lot_id=? AND account_id=?').get(l.id, uid) : null;
+  const myBidRow = uid ? db.prepare('SELECT MAX(amount) AS m FROM bids WHERE lot_id=? AND account_id=?').get(l.id, uid) : null;
+  const myBid = myBidRow && myBidRow.m !== null && myBidRow.m !== undefined ? myBidRow.m : null;
   const storedImgs = parse(l.images, []);
   return { id: l.id, type: l.type, title: l.title, details: l.details,
     image: storedImgs.length ? lotImgView(l.id, 0, storedImgs[0]) : lotImgView(l.id, 0, l.image || ''),
@@ -135,9 +137,10 @@ function lotView(l, uid) {
     hasReserve: !!l.reserve,
     reserveMet: !l.reserve ? true : (bidCount > 0 && l.current_price >= l.reserve), // amount stays hidden
     leading: !!(uid && l.leader_id === uid),
-    outbid: !!(uid && mine && l.leader_id !== uid && l.status === 'live'),
-    myMax: mine ? mine.max_amount : null,
-    nextMinimum: nextMinimum(l, uid, mine ? mine.max_amount : null),
+    outbid: !!(uid && myBid && l.leader_id !== uid && l.status === 'live'),
+    myBid,
+    wonByMe: !!(uid && l.status === 'won' && l.leader_id === uid),
+    nextMinimum: nextMinimum(l, bidCount > 0),
     bidCount, bids };
 }
 function closeLot(l) {
@@ -170,15 +173,16 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/state') { refresh(); const s = session(req);
       const user = s && s.account_id
         ? db.prepare('SELECT id,name,phone,email,cpr,deposit,deposit_status,verified FROM accounts WHERE id=?').get(s.account_id) : null;
+      if (user) user.needsCpr = !user.cpr; // legacy accounts (created before CPR login) are prompted to add it once
       const lots = db.prepare("SELECT * FROM lots WHERE status!='hidden' ORDER BY (status='live') DESC, ends_at").all()
         .map(l => lotView(l, user && user.id));
       const out = { lots, user, owner: !!(s && s.owner), settings: publicSettings(), ledger: [], watchlist: [], myBids: [], wins: [], notifications: [] };
       if (user) {
         out.ledger = db.prepare('SELECT * FROM ledger WHERE account_id=? ORDER BY id DESC LIMIT 50').all(user.id);
         out.watchlist = db.prepare('SELECT lot_id FROM watchlist WHERE account_id=?').all(user.id).map(r => r.lot_id);
-        out.myBids = db.prepare(`SELECT m.lot_id,m.max_amount,l.title,l.current_price,l.leader_id,l.status,l.ends_at
-          FROM max_bids m JOIN lots l ON l.id=m.lot_id WHERE m.account_id=? ORDER BY l.ends_at`).all(user.id)
-          .map(r => ({ lotId: r.lot_id, myMax: r.max_amount, title: r.title, currentPrice: r.current_price,
+        out.myBids = db.prepare(`SELECT b.lot_id, MAX(b.amount) AS my_bid, l.title, l.current_price, l.leader_id, l.status, l.ends_at
+          FROM bids b JOIN lots l ON l.id=b.lot_id WHERE b.account_id=? GROUP BY b.lot_id ORDER BY l.ends_at`).all(user.id)
+          .map(r => ({ lotId: r.lot_id, myBid: r.my_bid, title: r.title, currentPrice: r.current_price,
             leading: r.leader_id === user.id, status: r.status, endsAt: r.ends_at }));
         out.wins = db.prepare("SELECT * FROM lots WHERE leader_id=? AND status='won' ORDER BY ends_at DESC").all(user.id)
           .map(l => { const s2 = publicSettings();
@@ -209,19 +213,45 @@ const server = http.createServer(async (req, res) => {
           .run(kind, b.lang === 'ar' ? 'ar' : 'en', JSON.stringify(clean), Date.now());
         return json(res, 200, { ok: true }); }
       if (p === '/api/signup') {
-        if (!b.name || !b.phone || !b.password) return json(res, 400, { error: 'Name, phone and password required' });
-        if (String(b.password).length < 6) return json(res, 400, { error: 'Password must be at least 6 characters' });
+        // Rev16: full registration — full name, CPR (exactly 9 digits), phone,
+        // email, password + confirm password. Deposit step after signup unchanged.
+        const name = String(b.name || '').trim(), phone = String(b.phone || '').trim(),
+          email = String(b.email || '').trim(), cpr = String(b.cpr || '').replace(/[\s-]/g, ''),
+          pass = String(b.password || '');
+        if (!name) return json(res, 400, { error: 'Full name required' });
+        if (!/^\d{9}$/.test(cpr)) return json(res, 400, { error: 'CPR must be exactly 9 digits' });
+        if (!phone) return json(res, 400, { error: 'Phone number required' });
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(res, 400, { error: 'Enter a valid email address' });
+        if (pass.length < 6) return json(res, 400, { error: 'Password must be at least 6 characters' });
+        if (b.confirmPassword !== undefined && String(b.confirmPassword) !== pass)
+          return json(res, 400, { error: 'Passwords do not match' });
         if (![100, 200, 500].includes(+b.deposit)) return json(res, 400, { error: 'Choose fixed deposit 100, 200 or 500 BD' });
+        if (db.prepare('SELECT 1 FROM accounts WHERE LOWER(email)=LOWER(?)').get(email))
+          return json(res, 400, { error: 'Email already registered — log in' });
         try { const r = db.prepare('INSERT INTO accounts(name,phone,email,pass,cpr,deposit,created) VALUES(?,?,?,?,?,?,?)')
-            .run(String(b.name).slice(0, 80), String(b.phone).slice(0, 20), String(b.email || '').slice(0, 120),
-              hash(b.password), String(b.cpr || '').slice(0, 30), +b.deposit, Date.now());
+            .run(name.slice(0, 80), phone.slice(0, 20), email.slice(0, 120),
+              hash(pass), cpr, +b.deposit, Date.now());
           ledger(r.lastInsertRowid, 'deposit_pending', +b.deposit, 'Deposit pending BenefitPay + owner confirmation');
           notify(r.lastInsertRowid, 'Welcome to Majestic Auction. Pay your deposit via BenefitPay; bidding unlocks after Majestic confirms.');
           newSession(res, r.lastInsertRowid, false); return json(res, 200, { ok: true }); }
         catch { return json(res, 400, { error: 'Phone already registered — log in' }); } }
-      if (p === '/api/login') { const a = db.prepare('SELECT * FROM accounts WHERE phone=?').get(b.phone || '');
-        if (!a || !verify(b.password || '', a.pass)) return json(res, 401, { error: 'Wrong phone or password' });
-        newSession(res, a.id, false); return json(res, 200, { ok: true }); }
+      if (p === '/api/login') { // Rev16: login is email + password + CPR — all three must match the account.
+        const email = String(b.email || '').trim(), cpr = String(b.cpr || '').replace(/[\s-]/g, '');
+        const a = db.prepare('SELECT * FROM accounts WHERE LOWER(email)=LOWER(?)').get(email);
+        if (!a || !verify(b.password || '', a.pass)) return json(res, 401, { error: 'Wrong email or password' });
+        const stored = String(a.cpr || '').replace(/[\s-]/g, '');
+        if (stored && stored !== cpr)
+          return json(res, 401, { error: 'Wrong CPR — enter the CPR you registered with' });
+        newSession(res, a.id, false); return json(res, 200, { ok: true, needsCpr: !stored }); }
+      if (p === '/api/account/cpr') { // Rev16: legacy accounts with no CPR on file set it once, while signed in.
+        if (!s || !s.account_id) return json(res, 401, { error: 'Create an account first' });
+        const a = db.prepare('SELECT * FROM accounts WHERE id=?').get(s.account_id);
+        if (!a) return json(res, 404, { error: 'Account not found' });
+        if (a.cpr) return json(res, 400, { error: 'CPR already on file — ask Majestic on WhatsApp to change it' });
+        const cpr = String(b.cpr || '').replace(/[\s-]/g, '');
+        if (!/^\d{9}$/.test(cpr)) return json(res, 400, { error: 'CPR must be exactly 9 digits' });
+        db.prepare('UPDATE accounts SET cpr=? WHERE id=?').run(cpr, a.id);
+        return json(res, 200, { ok: true }); }
       if (p === '/api/logout') { const t = cookies(req).ma_session;
         if (t) db.prepare('DELETE FROM sessions WHERE token=?').run(t);
         res.setHeader('Set-Cookie', 'ma_session=; Path=/; Max-Age=0'); return json(res, 200, { ok: true }); }
@@ -256,51 +286,31 @@ const server = http.createServer(async (req, res) => {
           if (!l) return { status: 404, body: { error: 'Lot not found', code: 'LOT_NOT_FOUND' } };
           if (l.status !== 'live' || l.ends_at <= Date.now())
             return { status: 409, body: { error: 'Auction closed', code: 'AUCTION_CLOSED', lot: lotView(l, acc.id) } };
-          if (!isInt(b.maxAmount) || b.maxAmount <= 0 || b.maxAmount > MAX_BID)
+          // Rev16 DIRECT bidding: the amount sent IS the new price. No maximum,
+          // no proxy, no automatic counter-bids — the bidder leads at exactly
+          // the amount they entered. (b.maxAmount tolerated from stale pages.)
+          const amount = b.amount !== undefined ? b.amount : b.maxAmount;
+          if (!isInt(amount) || amount <= 0 || amount > MAX_BID)
             return { status: 400, body: { error: `Enter a whole amount between 1 and ${MAX_BID} BD`, code: 'INVALID_AMOUNT' } };
-          const max = b.maxAmount;
-          const mine = db.prepare('SELECT max_amount FROM max_bids WHERE lot_id=? AND account_id=?').get(l.id, acc.id);
-          const min = nextMinimum(l, acc.id, mine ? mine.max_amount : null);
-          if (mine && max <= mine.max_amount)
-            return { status: 400, body: { error: `Your current maximum is ${mine.max_amount} BD — enter more than that`, code: 'NOT_ABOVE_MY_MAX', myMax: mine.max_amount, minimum: min, lot: lotView(l, acc.id) } };
-          if (max < min)
-            return { status: 400, body: { error: `Minimum bid ${min} BD`, code: 'MIN_BID', minimum: min, lot: lotView(l, acc.id) } };
-          const prevLeader = l.leader_id, prevPrice = l.current_price, now = Date.now();
-          db.prepare(`INSERT INTO max_bids(lot_id,account_id,max_amount,updated) VALUES(?,?,?,?)
-            ON CONFLICT(lot_id,account_id) DO UPDATE SET max_amount=excluded.max_amount,updated=excluded.updated`)
-            .run(l.id, acc.id, max, now);
-          // Proxy: earliest to reach the highest max leads (tie -> first bidder stays leader).
-          const tops = db.prepare('SELECT * FROM max_bids WHERE lot_id=? ORDER BY max_amount DESC, updated ASC').all(l.id);
-          let price = tops[1] ? Math.min(tops[0].max_amount, tops[1].max_amount + l.increment) : l.opening;
-          if (l.reserve && tops[0].max_amount >= l.reserve) price = Math.max(price, l.reserve);
-          price = Math.min(price, tops[0].max_amount);
-          const leader = tops[0].account_id, leaderChanged = leader !== prevLeader, priceChanged = price !== prevPrice;
-          // History = real price events, never above that bidder's own max.
-          const ev = (accountId, amount) => { if (amount > prevPrice || !prevLeader)
-            db.prepare('INSERT INTO bids(lot_id,account_id,amount,created) VALUES(?,?,?,?)').run(l.id, accountId, amount, now); };
-          if (!prevLeader) ev(acc.id, price);
-          else if (leaderChanged) ev(leader, price);
-          else if (acc.id === leader) { if (priceChanged) ev(leader, price); } // e.g. crossing reserve
-          else { // challenger loses to proxy: show challenger at their max, then leader's proxy step
-            if (max > prevPrice) db.prepare('INSERT INTO bids(lot_id,account_id,amount,created) VALUES(?,?,?,?)').run(l.id, acc.id, max, now);
-            if (price > max) db.prepare('INSERT INTO bids(lot_id,account_id,amount,created) VALUES(?,?,?,?)').run(l.id, leader, price, now);
-          }
-          // Anti-sniping only on a real contest (price/leader change), never self-extension by raising own max.
+          const bidCount = db.prepare('SELECT COUNT(*) AS c FROM bids WHERE lot_id=?').get(l.id).c;
+          const min = nextMinimum(l, bidCount > 0);
+          if (amount < min)
+            return { status: 400, body: { error: bidCount > 0
+                ? `Your bid must be higher than the current price ${l.current_price} BD`
+                : `Minimum bid ${min} BD`, code: 'MIN_BID', minimum: min, lot: lotView(l, acc.id) } };
+          const prevLeader = l.leader_id, now = Date.now();
+          db.prepare('INSERT INTO bids(lot_id,account_id,amount,created) VALUES(?,?,?,?)').run(l.id, acc.id, amount, now);
+          // Anti-sniping: an accepted bid in the last 5 minutes extends the auction to 5 minutes remaining.
           let ends = l.ends_at, extended = false;
-          if ((priceChanged || leaderChanged) && ends - now < 5 * 60e3) { ends = now + 5 * 60e3; extended = true; }
-          db.prepare('UPDATE lots SET current_price=?,leader_id=?,ends_at=? WHERE id=?').run(price, leader, ends, l.id);
-          if (prevLeader && leaderChanged && prevLeader !== acc.id)
-            notify(prevLeader, `You were outbid on ${l.title}. Current price ${price} BD. / تجاوزوك على ${l.title}. السعر الحالي ${price} دينار.`);
-          if (leader !== acc.id)
-            notify(acc.id, `Outbid on ${l.title} — current price ${price} BD. / تجاوزوك على ${l.title} — السعر الحالي ${price} دينار.`);
-          else if (prevLeader && prevLeader !== acc.id && priceChanged) { /* new leader: toast is enough */ }
-          else if (leader === acc.id && prevLeader === acc.id && priceChanged)
-            notify(acc.id, `Your proxy bid on ${l.title} rose to ${price} BD — still leading. / ارتفعت مزايدتك على ${l.title} إلى ${price} دينار — ما زلت الأول.`);
+          if (ends - now < 5 * 60e3) { ends = now + 5 * 60e3; extended = true; }
+          db.prepare('UPDATE lots SET current_price=?,leader_id=?,ends_at=? WHERE id=?').run(amount, acc.id, ends, l.id);
+          if (prevLeader && prevLeader !== acc.id)
+            notify(prevLeader, `You were outbid on ${l.title}. Current price ${amount} BD. / تجاوزوك على ${l.title}. السعر الحالي ${amount} دينار.`);
           const fresh = db.prepare('SELECT * FROM lots WHERE id=?').get(l.id);
-          const bodyOut = { ok: true, leading: leader === acc.id, outbid: leader !== acc.id,
-            currentPrice: price, myMax: max, endsAt: ends, extended,
-            reserveMet: !l.reserve || price >= l.reserve, hasReserve: !!l.reserve,
-            nextMinimum: nextMinimum(fresh, acc.id, max), lot: lotView(fresh, acc.id) };
+          const bodyOut = { ok: true, leading: true, outbid: false,
+            currentPrice: amount, endsAt: ends, extended,
+            reserveMet: !l.reserve || amount >= l.reserve, hasReserve: !!l.reserve,
+            nextMinimum: amount + 1, lot: lotView(fresh, acc.id) };
           if (key) db.prepare('INSERT INTO bid_requests(key,account_id,lot_id,kind,response,created) VALUES(?,?,?,?,?,?)')
             .run(key, acc.id, l.id, 'bid', JSON.stringify(bodyOut), now);
           return { status: 200, body: bodyOut, bumpLot: l.id };
@@ -325,9 +335,6 @@ const server = http.createServer(async (req, res) => {
           if (b.expectedPrice !== undefined && +b.expectedPrice !== l.buy_now)
             return { status: 409, body: { error: `Buy-now price changed to ${l.buy_now} BD`, code: 'PRICE_CHANGED', lot: lotView(l, acc.id) } };
           const prevLeader = l.leader_id, now = Date.now();
-          db.prepare(`INSERT INTO max_bids(lot_id,account_id,max_amount,updated) VALUES(?,?,?,?)
-            ON CONFLICT(lot_id,account_id) DO UPDATE SET max_amount=MAX(max_amount,excluded.max_amount),updated=excluded.updated`)
-            .run(l.id, acc.id, l.buy_now, now);
           db.prepare('UPDATE lots SET current_price=?,leader_id=?,ends_at=? WHERE id=?').run(l.buy_now, acc.id, now, l.id);
           db.prepare('INSERT INTO bids(lot_id,account_id,amount,created) VALUES(?,?,?,?)').run(l.id, acc.id, l.buy_now, now);
           closeLot(db.prepare('SELECT * FROM lots WHERE id=?').get(l.id));
@@ -354,6 +361,7 @@ const server = http.createServer(async (req, res) => {
           if (a.deposit_status !== 'confirmed') { db.prepare("UPDATE accounts SET deposit_status='confirmed' WHERE id=?").run(a.id);
             ledger(a.id, 'deposit_confirmed', a.deposit, 'BenefitPay deposit confirmed by owner');
             notify(a.id, 'Deposit confirmed — you can bid now.'); }
+          bump(null, 'account'); // online user unlocks bidding live, no re-login
           return json(res, 200, { ok: true }); }
         if (p === '/api/owner/refund') { const a = db.prepare('SELECT * FROM accounts WHERE id=?').get(+b.accountId);
           if (!a) return json(res, 404, { error: 'Account not found' });
@@ -361,9 +369,9 @@ const server = http.createServer(async (req, res) => {
           if (leading) return json(res, 409, { error: 'Cannot refund: this bidder is leading/won ' + leading.title });
           db.prepare("UPDATE accounts SET deposit_status='refunded' WHERE id=?").run(a.id);
           ledger(a.id, 'deposit_refunded', -a.deposit, 'Deposit refunded by owner');
-          notify(a.id, 'Your deposit was refunded by Majestic Cars.'); return json(res, 200, { ok: true }); }
+          notify(a.id, 'Your deposit was refunded by Majestic Cars.'); bump(null, 'account'); return json(res, 200, { ok: true }); }
         if (p === '/api/owner/verify') { db.prepare('UPDATE accounts SET verified=? WHERE id=?').run(b.verified ? 1 : 0, +b.accountId);
-          return json(res, 200, { ok: true }); }
+          bump(null, 'account'); return json(res, 200, { ok: true }); }
         if (p === '/api/owner/reset-code') { const a = db.prepare('SELECT * FROM accounts WHERE id=?').get(+b.accountId);
           if (!a) return json(res, 404, { error: 'Account not found' });
           const code = String(crypto.randomInt(100000, 1000000));
@@ -413,7 +421,8 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/owner/winner-paid') { const l = db.prepare('SELECT * FROM lots WHERE id=?').get(+b.lotId);
           if (l && l.leader_id) { db.prepare('UPDATE lots SET winner_paid=1 WHERE id=?').run(l.id);
             ledger(l.leader_id, 'winner_paid', 0, `${l.title} — winner payment confirmed by owner`);
-            notify(l.leader_id, `Payment confirmed for ${l.title}. Contact Majestic on WhatsApp for transfer.`); }
+            notify(l.leader_id, `Payment confirmed for ${l.title}. Contact Majestic on WhatsApp for transfer.`);
+            bump(l.id, 'lot'); }
           return json(res, 200, { ok: true }); }
         if (p === '/api/owner/settings') {
           if (b.deadline !== undefined) setSet('deadline', +b.deadline);
@@ -422,7 +431,7 @@ const server = http.createServer(async (req, res) => {
             if (!(isDataImg(b.qr) && b.qr.length <= MAX_IMG_CHARS) && !/^https?:\/\//.test(b.qr))
               return json(res, 400, { error: 'QR must be a JPG/PNG image file' });
             setSet('qr', b.qr); }
-          return json(res, 200, { ok: true }); } }
+          bump(null, 'settings'); return json(res, 200, { ok: true }); } }
       return json(res, 404, { error: 'Not found' }); }
     const file = p === '/' ? 'index.html' : p.slice(1);
     let fp = path.join(__dirname, 'public', path.normalize(file));

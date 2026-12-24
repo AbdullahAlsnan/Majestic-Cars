@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-15">
+<meta name="build" content="v2026.12.23-16">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars (subject to bank approval), trade-in, plus live auctions for cars and Bahrain number plates.">
 <meta name="theme-color" content="#0a2540">
@@ -131,6 +131,14 @@ main{max-width:1100px;margin:auto;padding:0 16px 28px}
 .tierCard{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px;font-weight:800;font-size:17px;color:var(--ink)}
 .tierCard small{display:block;font-weight:600;color:var(--mut);font-size:12px;margin-top:3px}
 .tierCard.on{border-color:var(--navy);background:#eef3f8;color:var(--navy)}
+.authTabs{display:flex;gap:8px;margin:12px 0 6px}
+.authTabs button{flex:1;padding:11px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:15px;color:var(--ink);font-family:inherit;cursor:pointer}
+.authTabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#authPanel label{display:block;font-weight:700;font-size:13.5px;color:var(--navy);margin-top:10px}
+.passWrap{position:relative}
+.passWrap input{padding-inline-end:48px}
+.passWrap .eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:17px;line-height:1;cursor:pointer;padding:6px}
+.authErr{min-height:20px;font-size:14px;margin:4px 0 8px}
 .tierChips{display:flex;gap:8px;flex-wrap:wrap}
 .tierChips span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px}
 .pay{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:var(--bg)}
@@ -990,7 +998,7 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
    <a href="/terms/">Terms &amp; Conditions</a></p>
    <p style="margin:10px 0 0"><button id="srInstallBtn" class="srInstallBtn" style="display:none" onclick="srInstallTap()">📲 Install the app</button></p></div>
  </div></div>
- <div class="srBuildBar">BUILD v2026.12.23-15</div>
+ <div class="srBuildBar">BUILD v2026.12.23-16</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a><a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button><button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
@@ -1048,24 +1056,54 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
  <div id="meSub"></div>
  <section id="view-account" class="hidden">
   <div class="panel" id="authPanel"><h2 data-i="accountDeposit">Account + fixed deposit</h2>
-   <div class="row"><input id="name" placeholder="Full name"><input id="phone" placeholder="Phone (WhatsApp)" inputmode="tel"></div>
-   <div class="row"><input id="email" placeholder="Email" inputmode="email"><input id="cpr" placeholder="CPR / ID"></div>
-   <input id="pass" type="password" placeholder="Password (min 6 characters)">
-   <label data-i="chooseDeposit">Fixed deposit (BenefitPay, confirmed by Majestic before bidding)</label>
-   <div class="tierCards" id="tierCards">
-    <button type="button" class="tierCard on" data-v="100" onclick="pickTier(100)">100 BD<small data-i="tier1">Start bidding</small></button>
-    <button type="button" class="tierCard" data-v="200" onclick="pickTier(200)">200 BD<small data-i="tier2">Most popular</small></button>
-    <button type="button" class="tierCard" data-v="500" onclick="pickTier(500)">500 BD<small data-i="tier3">Premium lots</small></button>
+   <div class="authTabs">
+    <button type="button" id="tabLogin" class="on" onclick="authTab('login')" data-i="login">Log in</button>
+    <button type="button" id="tabSignup" onclick="authTab('signup')" data-i="create">Create account</button>
    </div>
-   <select id="deposit" class="hidden"><option value="100">100 BD</option><option value="200">200 BD</option><option value="500">500 BD</option></select>
-   <div class="row"><button class="btn" onclick="signup()" data-i="create">Create account</button>
-   <button class="ghostd" onclick="login()" data-i="login">Log in</button></div>
-   <details style="margin-top:14px"><summary data-i="forgot">Forgot password?</summary>
-    <p class="muted" data-i="forgotText">Ask Majestic on WhatsApp for a 6-digit reset code, then enter it here.</p>
-    <input id="resetPhone" placeholder="Phone"><input id="resetCode" placeholder="6-digit code" inputmode="numeric">
-    <input id="resetPass" type="password" placeholder="New password">
-    <button class="ghostd" onclick="resetPassword()" data-i="reset">Reset password</button></details>
-   <div id="pay"></div>
+   <div id="loginForm">
+    <label data-i="emailLbl">Email</label>
+    <input id="liEmail" type="email" placeholder="Email" inputmode="email" autocomplete="email">
+    <label data-i="passLbl">Password</label>
+    <div class="passWrap"><input id="liPass" type="password" placeholder="Password" autocomplete="current-password">
+     <button type="button" class="eye" onclick="togglePass('liPass',this)" aria-label="Show or hide password">👁</button></div>
+    <label>CPR</label>
+    <input id="liCpr" placeholder="CPR (9 digits)" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter')login()">
+    <div id="liErr" class="bad authErr"></div>
+    <button class="btn primary" style="width:100%" onclick="login()" data-i="login">Log in</button>
+    <p class="muted" style="font-size:13px;margin-top:8px" data-i="loginNote">Log in with the email, password and CPR you registered with. New here? Tap "Create account" above.</p>
+    <details style="margin-top:14px"><summary data-i="forgot">Forgot password?</summary>
+     <p class="muted" data-i="forgotText">Ask Majestic on WhatsApp for a 6-digit reset code, then enter it here.</p>
+     <input id="resetPhone" placeholder="Phone"><input id="resetCode" placeholder="6-digit code" inputmode="numeric">
+     <input id="resetPass" type="password" placeholder="New password">
+     <button class="ghostd" onclick="resetPassword()" data-i="reset">Reset password</button></details>
+   </div>
+   <div id="signupForm" class="hidden">
+    <label data-i="nameLbl">Full name</label>
+    <input id="suName" placeholder="Full name" autocomplete="name">
+    <label>CPR</label>
+    <input id="suCpr" placeholder="CPR (9 digits)" inputmode="numeric">
+    <label data-i="phoneLbl">Phone (WhatsApp)</label>
+    <input id="suPhone" placeholder="Phone (WhatsApp)" inputmode="tel" autocomplete="tel">
+    <label data-i="emailLbl">Email</label>
+    <input id="suEmail" type="email" placeholder="Email" inputmode="email" autocomplete="email">
+    <label data-i="passLbl">Password</label>
+    <div class="passWrap"><input id="suPass" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" oninput="passHint()">
+     <button type="button" class="eye" onclick="togglePass('suPass',this)" aria-label="Show or hide password">👁</button></div>
+    <div id="passHint" class="muted" style="font-size:12.5px;min-height:16px"></div>
+    <label data-i="pass2Lbl">Confirm password</label>
+    <div class="passWrap"><input id="suPass2" type="password" placeholder="Confirm password" autocomplete="new-password" onkeydown="if(event.key==='Enter')signup()">
+     <button type="button" class="eye" onclick="togglePass('suPass2',this)" aria-label="Show or hide password">👁</button></div>
+    <label data-i="chooseDeposit">Fixed deposit (BenefitPay, confirmed by Majestic before bidding)</label>
+    <div class="tierCards" id="tierCards">
+     <button type="button" class="tierCard on" data-v="100" onclick="pickTier(100)">100 BD<small data-i="tier1">Start bidding</small></button>
+     <button type="button" class="tierCard" data-v="200" onclick="pickTier(200)">200 BD<small data-i="tier2">Most popular</small></button>
+     <button type="button" class="tierCard" data-v="500" onclick="pickTier(500)">500 BD<small data-i="tier3">Premium lots</small></button>
+    </div>
+    <select id="deposit" class="hidden"><option value="100">100 BD</option><option value="200">200 BD</option><option value="500">500 BD</option></select>
+    <div id="suErr" class="bad authErr"></div>
+    <button class="btn primary" style="width:100%" onclick="signup()" data-i="create">Create account</button>
+    <p class="muted" style="font-size:13px;margin-top:8px" data-i="signupNote">Creating your account signs you in automatically. Bidding unlocks once Majestic confirms your deposit.</p>
+   </div>
   </div>
   <div id="myAccount"></div>
  </section>
@@ -1198,7 +1236,7 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script src="/catalog.js?v=v2026.12.23-15"></script>
+<script src="/catalog.js?v=v2026.12.23-16"></script>
 <script>
 let S=null,filter='all',ar=localStorage.getItem('ma_lang')==='ar',deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1207,13 +1245,12 @@ const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g
 const enc=s=>encodeURIComponent(String(s??''));
 const api=async(u,b)=>{const r=await fetch(u,b!==undefined?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});
   const j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(localErr(j));e.code=j.code;e.data=j;throw e}return j};
-function localErr(j){const m=j.minimum?money(j.minimum):'',my=j.myMax?money(j.myMax):'';
+function localErr(j){const m=j.minimum?money(j.minimum):'';
   const map={AUTH_REQUIRED:L('Create an account first','سوّ حساب أولاً'),
    DEPOSIT_NOT_CONFIRMED:L('Deposit not confirmed yet — pay via BenefitPay, Majestic confirms, then you can bid','التأمين لم يُؤكد بعد — ادفع عبر BenefitPay وبعد تأكيد الفخامة تقدر تزايد'),
    AUCTION_CLOSED:L('This auction has closed','انتهى هذا المزاد'),
    INVALID_AMOUNT:L('Enter a whole amount in BD (no decimals)','ادخل مبلغ صحيح بالدينار بدون كسور'),
    MIN_BID:L('Minimum bid ','الحد الأدنى للمزايدة ')+m+' BD',
-   NOT_ABOVE_MY_MAX:L('Your current maximum is ','حدك الحالي ')+my+L(' BD — enter more than that',' دينار — ادخل أكثر منه'),
    BUYNOW_UNAVAILABLE:L('Buy now is not available','الشراء الفوري غير متوفر'),
    BUYNOW_PASSED:L('Current bid already reached buy-now — bid normally','المزايدة الحالية وصلت سعر الشراء الفوري — زايد عادي'),
    PRICE_CHANGED:L('The price just changed — please review again','السعر تغيّر للتو — راجع من جديد'),
@@ -1225,13 +1262,13 @@ const carSVG=(w)=>`<svg width="${w||300}" viewBox="0 0 320 130" fill="none" aria
 const T={en:{liveLots:'Live lots',plates:'Plates',cars:'Cars',all:'All',watchlist:'Watchlist',ended:'Ended',filters:'Filters',
  how:'How it works',howBtn:'How to deposit & bid',accountDeposit:'Account + fixed deposit',
  chooseDeposit:'Fixed deposit (BenefitPay, confirmed by Majestic before bidding)',tier1:'Start bidding',tier2:'Most popular',tier3:'Premium lots',
- create:'Create account',login:'Log in',forgot:'Forgot password?',forgotText:'Ask Majestic on WhatsApp for a 6-digit reset code, then enter it here.',
+ create:'Create account',login:'Log in',emailLbl:'Email',passLbl:'Password',nameLbl:'Full name',phoneLbl:'Phone (WhatsApp)',pass2Lbl:'Confirm password',loginNote:'Log in with the email, password and CPR you registered with. New here? Tap "Create account" above.',signupNote:'Creating your account signs you in automatically. Bidding unlocks once Majestic confirms your deposit.',forgot:'Forgot password?',forgotText:'Ask Majestic on WhatsApp for a 6-digit reset code, then enter it here.',
  reset:'Reset password',rules:'Rules, refunds & transfer',install:'Install as an app',auction:'Auction',account:'Account',rulesShort:'Rules',
  sortBy:'Sort by',type:'Type',priceRange:'Price range (BHD)',apply:'Apply filters',clear:'Clear',cancel:'Cancel'},
 ar:{liveLots:'مزادات حية',plates:'لوحات',cars:'سيارات',all:'الكل',watchlist:'المفضلة',ended:'انتهت',filters:'الفلاتر',
  how:'كيف يشتغل المزاد',howBtn:'شلون تودع وتزايد',accountDeposit:'حساب + تأمين ثابت',
  chooseDeposit:'التأمين الثابت (BenefitPay، ويؤكده المعرض قبل المزايدة)',tier1:'ابدأ المزايدة',tier2:'الأكثر اختياراً',tier3:'للمعروض المميزة',
- create:'إنشاء حساب',login:'دخول',forgot:'نسيت كلمة السر؟',forgotText:'اطلب من الفخامة على واتساب كود إعادة تعيين من 6 أرقام وادخله هنا.',
+ create:'إنشاء حساب',login:'دخول',emailLbl:'الإيميل',passLbl:'كلمة السر',nameLbl:'الاسم الكامل',phoneLbl:'رقم التلفون (واتساب)',pass2Lbl:'تأكيد كلمة السر',loginNote:'سجل دخولك بالإيميل وكلمة السر ورقم البطاقة اللي سجلت فيهم. جديد؟ اضغط «إنشاء حساب» فوق.',signupNote:'إنشاء الحساب يسجّل دخولك تلقائياً. المزايدة تفتح بعد ما الفخامة تؤكد تأمينك.',forgot:'نسيت كلمة السر؟',forgotText:'اطلب من الفخامة على واتساب كود إعادة تعيين من 6 أرقام وادخله هنا.',
  reset:'إعادة تعيين',rules:'القواعد والاسترجاع والنقل',install:'ثبّته كتطبيق',auction:'المزاد',account:'حسابي',rulesShort:'القواعد',
  sortBy:'الترتيب',type:'النوع',priceRange:'نطاق السعر (دينار)',apply:'تطبيق الفلاتر',clear:'مسح',cancel:'إلغاء'}};
 const L=(en,arTxt)=>ar?arTxt:en;
@@ -1249,11 +1286,11 @@ function pickTier(v){$('deposit').value=v;document.querySelectorAll('#tierCards 
 function howStepsHtml(){const s=S?S.settings:{deadlineHours:48};
  const steps=ar?[['سوّ حسابك','الاسم، الرقم، الإيميل، البطاقة وكلمة السر. اختر تأمينك الثابت: 100 أو 200 أو 500 دينار.'],
   ['ادفع التأمين عبر BenefitPay','انسخ الآيبان أو امسح QR من صفحة الدفع، وادخل المبلغ واسمك ورقمك كمرجع. المزايدة تفتح بعد ما الفخامة تؤكد الاستلام.'],
-  ['زايد بحدك الأعلى','تدخل أعلى مبلغ مستعد تدفعه، والنظام يزايد بأقل مبلغ لازم لين حدك (مزايدة تلقائية). مزايدة بآخر 5 دقايق تمدد المزاد 5 دقايق.'],
+  ['زايد بالمبلغ اللي تبيه','السعر يصير بالضبط نفس مبلغ مزايدتك — ما في مزايدة تلقائية. أعلى مزايدة عند انتهاء الوقت تفوز. مزايدة بآخر 5 دقايق تمدد المزاد 5 دقايق.'],
   ['افوز وادفع','الفائز يدفع السعر − التأمين خلال '+s.deadlineHours+' ساعة عبر BenefitPay، وبعدها النقل في عراد.']]
  :[['Create your account','Name, phone, email, CPR/ID and password. Choose your fixed deposit: 100, 200 or 500 BD.'],
   ['Pay the deposit by BenefitPay','Copy the IBAN or scan the QR on the payment panel; enter the amount with your name + phone as reference. Bidding unlocks once Majestic confirms receipt.'],
-  ['Bid your maximum','Enter the most you would pay — proxy auto-bidding bids only the minimum needed, up to your max. A bid in the last 5 minutes extends the auction by 5 minutes.'],
+  ['Bid the price you want','The price becomes exactly what you bid. Highest bid when the timer ends wins. A bid in the last 5 minutes extends the auction by 5 minutes.'],
   ['Win & pay','The winner pays price − deposit within '+s.deadlineHours+' hours by BenefitPay, then transfer in Arad.']];
  return steps.map((x,i)=>`<div class="step"><div class="n">${i+1}</div><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div></div>`).join('')}
 function applyLang(){document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
@@ -1323,7 +1360,7 @@ function renderMe(){const u=S.user;
   $('me').innerHTML=meHtml();$('meSub').innerHTML=curView==='home'?'':meHtml();
   $('authPanel').classList.toggle('hidden',!!u);
   if(!u){$('myAccount').innerHTML='';return}
-  const wins=S.wins.map(w=>`<div class="pay"><b>${esc(w.title)}</b><br>${L('Price','السعر')} ${money(w.price)} − ${L('deposit','تأمين')} ${money(w.deposit)}
+  const wins=S.wins.map(w=>`<div class="pay"><b>🏆 ${L('You won','فزت')} — ${esc(w.title)}</b><br>${L('Price','السعر')} ${money(w.price)} − ${L('deposit','تأمين')} ${money(w.deposit)}
     = <b>${money(w.due)} BD</b> ${w.paid?'<span class="ok">✓ '+L('Paid','مدفوع')+'</span>':L('pay within','ادفع خلال')+' '+w.deadlineHours+'h'}
     ${w.paid?'':payHtml(Math.max(w.due,0),u.name+' '+u.phone+' '+w.title)}</div>`).join('');
   $('myAccount').innerHTML=`<div class="panel"><h2>${L('My account','حسابي')}</h2>
@@ -1331,9 +1368,14 @@ function renderMe(){const u=S.user;
    <span>Email</span><b>${esc(u.email||'—')}</b><span>CPR/ID</span><b>${esc(u.cpr||'—')}</b>
    <span>${L('Deposit','التأمين')}</span><b>${u.deposit} BD (${esc(u.deposit_status)})</b>
    <span>KYC</span><b>${u.verified?L('Verified ✓','موثّق ✓'):L('Pending Majestic verification','بانتظار توثيق المعرض')}</b></div>
+   ${u.needsCpr?`<div class="pay"><b>${L('One last step: add your CPR','خطوة أخيرة: أضف رقم بطاقتك')}</b>
+    <p class="muted">${L('Your account was created before CPR sign-in. Add your 9-digit CPR now — from now on you log in with email + password + CPR.','حسابك انفتح قبل دخول البطاقة. أضف رقم بطاقتك (9 أرقام) — من اليوم تسجل دخولك بالإيميل + كلمة السر + البطاقة.')}</p>
+    <div class="row"><input id="cprSet" placeholder="CPR (9 digits)" inputmode="numeric"><button class="btn narrow" onclick="setCpr()">${L('Save CPR','حفظ البطاقة')}</button></div></div>`:''}
+   <p class="muted">${L('To change your deposit tier, contact Majestic on WhatsApp.','لتغيير مبلغ التأمين، كلمنا واتساب.')}</p>
+   ${S.wins.length?`<h3>${L('Won lots','معروض فزت فيه')}</h3><p class="muted">${L('Pay the amount due by BenefitPay before the deadline, then WhatsApp Majestic to arrange the transfer.','ادفع المبلغ المستحق عبر BenefitPay قبل الموعد، وبعدها كلمنا واتساب لترتيب النقل.')}</p>`:''}
    ${wins}
-   <h3>${L('My bids','مزايداتي')}</h3>${S.myBids.length?`<table><tr><th>${L('Lot','المعروض')}</th><th>${L('My max','حدي')}</th><th>${L('Current','الحالي')}</th><th></th></tr>
-    ${S.myBids.map(b=>`<tr><td>${esc(b.title)}</td><td>${money(b.myMax)} BD</td><td>${money(b.currentPrice)} BD</td>
+   <h3>${L('My bids','مزايداتي')}</h3>${S.myBids.length?`<table><tr><th>${L('Lot','المعروض')}</th><th>${L('My bid','مزايدتي')}</th><th>${L('Current','الحالي')}</th><th></th></tr>
+    ${S.myBids.map(b=>`<tr><td>${esc(b.title)}</td><td>${money(b.myBid)} BD</td><td>${money(b.currentPrice)} BD</td>
     <td>${b.status!=='live'?esc(b.status):b.leading?'<span class="ok">'+L('Leading','أنت الأول')+'</span>':'<span class="bad">'+L('Outbid','تجاوزوك')+'</span>'}</td></tr>`).join('')}</table>`
     :`<p class="muted">${L('No bids yet.','ما زايدت بعد.')}</p>`}
    <h3>${L('Notifications','الإشعارات')}</h3>${S.notifications.length?S.notifications.map(n=>
@@ -1358,7 +1400,7 @@ function mediaHtml(l,big){const imgs=imgsOf(l);
 function statusPills(l){const p=[];
   if(l.status==='live'){
     if(l.leading)p.push(`<span class="pill ok">${L('You are leading','أنت الأول')}</span>`);
-    else if(l.outbid||l.myMax)p.push(`<span class="pill bad">${L('Outbid','تجاوزوك')}</span>`);
+    else if(l.outbid||l.myBid)p.push(`<span class="pill bad">${L('Outbid','تجاوزوك')}</span>`);
     if(l.hasReserve&&l.currentPrice)p.push(l.reserveMet?`<span class="pill ok">${L('Reserve met ✓','الاحتياطي تحقق ✓')}</span>`
       :`<span class="pill grey">${L('Reserve not met','الاحتياطي لم يتحقق')}</span>`);
     if(l.buyNow&&l.buyNow>l.currentPrice)p.push(`<span class="pill accent">${L('Buy now','شراء فوري')} ${money(l.buyNow)}</span>`);
@@ -1427,7 +1469,7 @@ function clearFilters(){sortBy='ending';priceMin=priceMax=null;$('fMin').value='
   pickFType('all');closeSheets();setFilter('all')}
 /* ---------- lot detail ---------- */
 const lotById=id=>S&&S.lots.find(l=>l.id===id);
-const minBidOf=l=>l.nextMinimum||(l.leading&&l.myMax?l.myMax+l.increment:(l.currentPrice?l.currentPrice+l.increment:l.opening));
+const minBidOf=l=>l.nextMinimum||(l.currentPrice?l.currentPrice+1:l.opening);
 const MAX_BID=10000000;
 function specRows(l){const ex=l.extra||{};
   const rows=l.type==='car'
@@ -1441,45 +1483,47 @@ function historyHtml(l){if(!l.bids.length)
     :L('Bidder','مزايد')+' #'+b.bidderNo}</span><span><b>${money(b.amount)} BD</b>
     <span class="muted" style="font-size:12.5px"> · ${new Date(b.created).toLocaleString()}</span></span></div>`).join('')}
 function bidBoxHtml(l){const min=minBidOf(l),u=S.user;
+  if(l.status==='won'&&l.wonByMe)return `<div class="panel" style="text-align:center"><b style="font-size:18px">🏆 ${L('You won this lot for','فزت بهذا المعروض بـ')} ${money(l.currentPrice)} BD</b>
+    <p class="muted">${L('See My account for the amount due and the payment steps.','شوف حسابك للمبلغ المستحق وخطوات الدفع.')}</p>
+    <button class="btn primary" onclick="closeDetail();go('account')">${L('Go to My account','روح لحسابي')}</button></div>`;
   if(l.status!=='live')return `<div class="panel" style="text-align:center"><b style="font-size:18px">
     ${l.status==='won'?''+L('Sold for','انباعت بـ')+' '+money(l.currentPrice)+' BD':L('This auction ended unsold.','انتهى هذا المزاد بدون بيع.')}</b></div>`;
   if(!u)return `<div class="bidBox"><h3>${L('Bid on this lot','زايد على هذا المعروض')}</h3>
     <p class="muted">${L('Create an account and pay a fixed deposit (100 / 200 / 500 BD) by BenefitPay to unlock bidding.','سوّ حساب وادفع تأمين ثابت (100 / 200 / 500 دينار) عبر BenefitPay عشان تفتح المزايدة.')}</p>
-    <div class="row"><button class="btn primary" onclick="closeDetail();go('account')">${L('Create account','إنشاء حساب')}</button>
+    <div class="row"><button class="btn primary" onclick="closeDetail();go('account');authTab('signup')">${L('Create account','إنشاء حساب')}</button>
     <button class="ghostd narrow" onclick="openHow()">${L('How it works','كيف يشتغل')}</button></div></div>`;
   if(u.deposit_status!=='confirmed')return `<div class="bidBox"><h3>${L('Deposit not confirmed yet','التأمين لم يُؤكد بعد')}</h3>
     <p class="muted">${L('Pay your','ادفع تأمينك')} ${u.deposit} BD ${L('deposit by BenefitPay — bidding unlocks after Majestic confirms receipt.','عبر BenefitPay — المزايدة تفتح بعد تأكيد الفخامة للاستلام.')}</p>
     ${payHtml(u.deposit,u.name+' '+u.phone)}</div>`;
-  return `<div class="bidBox" id="bidBox"><h3>${L('Place your maximum bid','ادخل حدك الأعلى للمزايدة')}</h3>
-   <p class="muted" style="margin:2px 0 8px">${L('Proxy auto-bidding bids only the minimum needed to keep you leading, up to your max.','المزايدة التلقائية تزايد بأقل مبلغ لازم عشان تبقى الأول، لين حدك الأعلى.')}</p>
+  return `<div class="bidBox" id="bidBox"><h3>${L('Place your bid','ضع مزايدتك')}</h3>
+   <p class="muted" style="margin:2px 0 8px">${L('The price becomes exactly what you bid. Highest bid when the timer ends wins.','السعر يصير بالضبط نفس مبلغ مزايدتك. أعلى مزايدة عند انتهاء الوقت تفوز.')}</p>
    <div class="calcRows" style="margin:0 0 10px">
-    <div>${L('Next minimum bid','الحد الأدنى للمزايدة التالية')}: <b id="dMin">${money(min)} BD</b></div>
-    <div>${L('Bid increment','مقدار الزيادة')}: <b>${money(l.increment)} BD</b>
-    ${l.myMax?` · ${L('Your current max','حدك الحالي')}: <b>${money(l.myMax)} BD</b>`:''}</div></div>
-   ${l.leading?`<p class="ok" style="margin:4px 0">${L('You are leading. To raise your max, enter more than your current max.','أنت الأول. عشان ترفع حدك، ادخل أكثر من حدك الحالي.')}</p>`
-     :l.outbid?`<p class="bad" style="margin:4px 0">${L('You have been outbid — bid at least the next minimum to lead again.','تجاوزوك — زايد بالحد الأدنى على الأقل عشان ترجع الأول.')}</p>`:''}
-   <label>${L('Your maximum (BHD)','حدك الأعلى (دينار)')}</label>
+    <div>${L('Next minimum bid','الحد الأدنى للمزايدة التالية')}: <b id="dMin">${money(min)} BD</b>
+    ${l.myBid?` · ${L('Your current bid','مزايدتك الحالية')}: <b>${money(l.myBid)} BD</b>`:''}</div></div>
+   ${l.leading?`<p class="ok" style="margin:4px 0">${L('You are leading. To raise your bid, enter more than the current price.','أنت الأول. عشان ترفع مزايدتك، ادخل أكثر من السعر الحالي.')}</p>`
+     :l.outbid?`<p class="bad" style="margin:4px 0">${L('You have been outbid — bid more than the current price to lead again.','تجاوزوك — زايد أكثر من السعر الحالي عشان ترجع الأول.')}</p>`:''}
+   <label>${L('Your bid (BHD)','مزايدتك (دينار)')}</label>
    <input id="bid${l.id}" type="number" inputmode="numeric" step="1" min="${min}" placeholder="${min}"
      oninput="bidCalc(${l.id})" onkeydown="if(event.key==='Enter'){event.preventDefault();bid(${l.id})}">
    <div class="quickChips">
-    ${[0,1,2,5].map(n=>`<button type="button" onclick="quickBid(${l.id},${min+n*l.increment})">${n===0?L('Minimum','الحد الأدنى')+' · ':''}${money(min+n*l.increment)} BD</button>`).join('')}
+    ${[0,50,100,500].map(n=>`<button type="button" onclick="quickBid(${l.id},${min+n})">${n===0?L('Minimum','الحد الأدنى')+' · ':''}${money(min+n)} BD</button>`).join('')}
    </div>
    <div id="bidErr${l.id}" class="bad" style="min-height:20px;font-size:14px;margin-top:6px"></div>
    <div class="calcRows" id="bidCalc${l.id}"></div>
    <button id="bidBtn${l.id}" class="btn primary" style="width:100%;margin-top:14px;font-size:17px;padding:15px" onclick="bid(${l.id})">${L('Review & place bid','راجع وضع المزايدة')}</button>
    ${l.buyNow&&l.buyNow>l.currentPrice?`<button type="button" class="ghostd" style="width:100%;margin-top:9px" onclick="buynow(${l.id},${l.buyNow})">${L('Buy now','اشترِ الآن')} — ${money(l.buyNow)} BD</button>`:''}
   </div>`}
-function calcHtml(l,max){const s=S.settings,total=max;
+function calcHtml(l,amount){const s=S.settings,total=amount;
   const dep=S.user?S.user.deposit:0,due=Math.max(total-dep,0);
-  return `<div>${L('If you win at your max','إذا فزت بحدك الأعلى')}: <b>${money(max)} BD</b></div>
-   <div class="tot">${L('Total if you win at your max','المجموع إذا فزت بحدك')}: ${money(total)} BD</div>
-   <div class="muted">${L('Your deposit','تأمينك')} ${money(dep)} BD ${L('is deducted — estimated amount due','ينخصم — المبلغ المستحق التقديري')}: <b>${money(due)} BD</b>
-   ${L('within','خلال')} ${s.deadlineHours}h. ${L('You only pay the final winning price, which may be below your max.','تدفع بس سعر الفوز النهائي، وممكن يكون أقل من حدك.')}</div>`}
+  return `<div>${L('Your bid — this becomes the price','مزايدتك — وهي تصير السعر')}: <b>${money(amount)} BD</b></div>
+   <div class="tot">${L('Total if you win','المجموع إذا فزت')}: ${money(total)} BD</div>
+   <div class="muted">${L('Your deposit','تأمينك')} ${money(dep)} BD ${L('is deducted — amount due if you win','ينخصم — المبلغ المستحق إذا فزت')}: <b>${money(due)} BD</b>
+   ${L('within','خلال')} ${s.deadlineHours}h. ${L('If you win, you pay exactly your bid — no more, no less.','إذا فزت، تدفع بالضبط مبلغ مزايدتك — لا أكثر ولا أقل.')}</div>`}
 function bidError(l,raw){if(raw===''||raw===null||raw===undefined)return'';
   const v=Number(raw);
   if(!Number.isInteger(v)||v<=0)return L('Enter a whole amount in BD (no decimals).','ادخل مبلغ صحيح بالدينار بدون كسور.');
   if(v>MAX_BID)return L('Amount is too large.','المبلغ كبير جداً.');
-  if(l.myMax&&v<=l.myMax)return L('Your current maximum is ','حدك الحالي ')+money(l.myMax)+L(' BD — enter more than that.',' دينار — ادخل أكثر منه.');
+  if(l.currentPrice&&v<=l.currentPrice)return L('Your bid must be higher than the current price ','مزايدتك لازم تكون أعلى من السعر الحالي ')+money(l.currentPrice)+' BD.';
   if(v<minBidOf(l))return L('Minimum bid ','الحد الأدنى للمزايدة ')+money(minBidOf(l))+' BD.';
   return''}
 function bidCalc(id){const l=lotById(id),inp=$('bid'+id),box=$('bidCalc'+id);if(!l||!inp||!box)return;
@@ -1488,7 +1532,7 @@ function bidCalc(id){const l=lotById(id),inp=$('bid'+id),box=$('bidCalc'+id);if(
   if(btn){btn.disabled=!!e;btn.style.opacity=e?'.55':'1'}
   const v=Number(inp.value);
   box.innerHTML=inp.value===''||!Number.isInteger(v)||v<=0
-    ?`<div class="muted">${L('Enter your maximum, or tap Minimum. Proxy bidding only uses as much as needed.','ادخل حدك الأعلى أو اضغط الحد الأدنى. المزايدة التلقائية تستخدم بس اللي تحتاجه.')}</div>`
+    ?`<div class="muted">${L('Enter your bid, or tap Minimum. The price becomes exactly what you bid.','ادخل مزايدتك أو اضغط الحد الأدنى. السعر يصير بالضبط نفس مبلغ مزايدتك.')}</div>`
     :calcHtml(l,v)}
 function quickBid(id,amount){const l=lotById(id),inp=$('bid'+id);if(!l||!inp)return;
   inp.value=Math.max(amount,minBidOf(l));bidCalc(id);inp.focus()}
@@ -1511,7 +1555,7 @@ function openDetail(id,keepGallery){const l=lotById(id);if(!l)return;
     <div class="priceCard">
      <div><div class="priceLabel">${l.currentPrice?L('Current bid','المزايدة الحالية'):L('Opening bid','سعر الافتتاح')}</div>
       <div class="price" id="dPrice">${money(priceOf(l))} <small>BHD</small></div>
-      <div style="font-size:13px;color:var(--mut)">${L('Increment','الزيادة')} ${money(l.increment)} BD ·
+      <div style="font-size:13px;color:var(--mut)">${l.status==='live'?L('Next minimum','الحد الأدنى التالي')+' '+money(minBidOf(l))+' BD · ':''}
        <span id="dReserve">${!l.hasReserve?L('No reserve','بدون احتياطي'):l.reserveMet&&l.currentPrice?L('Reserve met ✓','الاحتياطي تحقق ✓'):L('Reserve not met yet','الاحتياطي لم يتحقق بعد')}</span></div></div>
      <div class="cd"><div class="priceLabel">${l.status==='live'?L('Ends in','ينتهي خلال'):L('Ended','انتهى')}</div>
       ${l.status==='live'?`<div class="count ${left<36e5?'urgent':''}" data-ends="${l.endsAt}">${fmtLeft(left)}</div>`
@@ -1543,10 +1587,10 @@ function renderDetailBar(l){const left=l.endsAt-Date.now();
    ?`<div><div class="sbPrice" id="sbPrice">${money(priceOf(l))} BHD</div>
      <div class="sbCount"><span class="count ${left<36e5?'urgent':''}" data-ends="${l.endsAt}">${fmtLeft(left)}</span>
      · <span id="sbBids">${l.bidCount}</span> ${L('bids','مزايدة')}</div></div>
-     <button class="btn primary" onclick="scrollToBid()">${l.leading?''+L('You lead — raise max','أنت الأول — ارفع حدك'):L('Bid now','زايد الآن')}</button>`
+     <button class="btn primary" onclick="scrollToBid()">${l.leading?''+L('You lead — raise your bid','أنت الأول — ارفع مزايدتك'):L('Bid now','زايد الآن')}</button>`
    :`<div><div class="sbPrice">${money(priceOf(l))} BHD</div><div class="sbCount">${L('Auction ended','انتهى المزاد')}</div></div>
      <button class="btn" onclick="closeDetail()">${L('Browse lots','تصفح المعروض')}</button>`}
-const bidAreaState=l=>[l.status,S.user?S.user.deposit_status:'guest',l.leading,l.outbid,l.myMax,l.nextMinimum,l.buyNow,l.currentPrice].join('|');
+const bidAreaState=l=>[l.status,S.user?S.user.deposit_status:'guest',l.leading,l.outbid,l.myBid,l.nextMinimum,l.buyNow,l.currentPrice].join('|');
 function scrollToBid(){const b=$('bidBox');
   if(b){b.scrollIntoView({behavior:'smooth',block:'center'});
     const inp=$('bid'+detailId);if(inp)setTimeout(()=>inp.focus({preventScroll:true}),450)}
@@ -1559,7 +1603,7 @@ function closeDetail(){detailId=null;const m=$('detailModal');m.classList.remove
 function watchDetail(){if(detailId)watch(detailId)}
 /* Live refresh of the open detail WITHOUT touching the bid input / focus / scroll. */
 function updateDetail(){const l=lotById(detailId);if(!l)return;
-  const sig=JSON.stringify([l.currentPrice,l.bidCount,l.status,l.endsAt,l.leading,l.outbid,l.myMax,l.nextMinimum,l.reserveMet,l.watchCount,ar,S.user&&S.user.deposit_status]);
+  const sig=JSON.stringify([l.currentPrice,l.bidCount,l.status,l.endsAt,l.leading,l.outbid,l.myBid,l.nextMinimum,l.reserveMet,l.watchCount,ar,S.user&&S.user.deposit_status]);
   const changed=sig!==detailSig;detailSig=sig;
   if(!changed)return;
   const set=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
@@ -1585,34 +1629,61 @@ function renderRules(){const s=S?S.settings:{deadlineHours:48,whatsapp:'36709990
   $('rulesBody').innerHTML=ar?`
    <p><b>البيع للفخامة للسيارات فقط.</b> كل السيارات واللوحات ملك المعرض؛ الزبائن يزايدون ويشترون فقط ولا يقدرون يعرضون للبيع. اللي يبي يبيع سيارته يكلمنا واتساب ${s.whatsapp} أو يزورنا في عراد.</p>
    <p><b>التأمين:</b> ثابت 100 أو 200 أو 500 دينار عبر BenefitPay، والمزايدة ما تفتح إلا بعد تأكيد المعرض للاستلام. التأمين ينخصم من مبلغ الفائز، ويُسترجع لغير الفائزين حسب سياسة المعرض بعد انتهاء المزاد وطلب الاسترجاع على واتساب.</p>
-   <p><b>المزايدة:</b> تدخل حدك الأعلى والنظام يزايد بأقل مبلغ لازم (مزايدة تلقائية). ممكن يكون في سعر احتياطي مخفي؛ إذا ما تحقق، ما تنباع. <b>ضد الخطف:</b> أي مزايدة بآخر 5 دقايق تمدد الوقت 5 دقايق إضافية عشان الكل يقدر يرد. الشراء الفوري ينهي المزاد مباشرة.</p>
+   <p><b>المزايدة:</b> السعر يصير بالضبط نفس مبلغ مزايدتك — ما في مزايدة تلقائية. أعلى مزايدة عند انتهاء الوقت تفوز. ممكن يكون في سعر احتياطي مخفي؛ إذا ما تحقق، ما تنباع. <b>ضد الخطف:</b> أي مزايدة بآخر 5 دقايق تمدد الوقت 5 دقايق إضافية عشان الكل يقدر يرد. الشراء الفوري ينهي المزاد مباشرة.</p>
    <p><b>الخصوصية:</b> المزايدون مجهولون — تظهر كمازايد #رقم، واسمك ورقمك ما يبينون للآخرين.</p>
    <p><b>الفوز والدفع:</b> الفائز يدفع السعر − التأمين خلال ${s.deadlineHours} ساعة عبر BenefitPay. التأخير ممكن يلغي البيع ويصادر التأمين حسب تقدير المعرض.</p>
    <p><b>المعاينة والنقل:</b> المعاينة في معرض عراد قبل المزايدة. نقل الملكية والتسجيل حسب إجراءات البحرين ورسومها على المشتري ما لم يُتفق غير ذلك. السيارات تباع بحالتها المعلنة.</p>`
   :`<p><b>Only Majestic Cars sells.</b> Every car and plate is Majestic Cars property; customers bid and buy only and cannot list items. To sell your car, WhatsApp ${s.whatsapp} or visit Arad.</p>
    <p><b>Deposit:</b> fixed 100, 200 or 500 BD by BenefitPay. Bidding unlocks only after Majestic confirms receipt. The deposit is deducted from the winner's amount due and refunded to non-winners under Majestic's policy after the auction, on WhatsApp request.</p>
-   <p><b>Bidding:</b> enter your maximum and proxy auto-bidding bids the minimum needed. A hidden reserve may apply; if it is not met, the lot does not sell. <b>Anti-sniping:</b> a bid in the last 5 minutes extends the auction by 5 minutes so everyone can respond. Buy-now ends the auction immediately.</p>
+   <p><b>Bidding:</b> the price becomes exactly what you bid — there is no automatic or proxy bidding. Highest bid when the timer ends wins. A hidden reserve may apply; if it is not met, the lot does not sell. <b>Anti-sniping:</b> a bid in the last 5 minutes extends the auction by 5 minutes so everyone can respond. Buy-now ends the auction immediately.</p>
    <p><b>Privacy:</b> bidders are anonymous — you appear as Bidder #N; your name and phone are never shown to others.</p>
    <p><b>Winning &amp; payment:</b> winner pays price − deposit within ${s.deadlineHours} hours by BenefitPay. Late payment may cancel the sale and forfeit the deposit at Majestic's discretion.</p>
    <p><b>Viewing &amp; transfer:</b> view in Arad before bidding. Ownership transfer/registration follows Bahrain procedures; fees are the buyer's unless agreed otherwise. Cars are sold as described.</p>`;
   const faq=ar?[['ليش ما أقدر أزايد؟','لازم حساب وتأمين مؤكد من المعرض أولاً. ادفع عبر BenefitPay وانتظر التأكيد.'],
    ['شلون أدفع BenefitPay؟','انسخ الآيبان أو امسح QR من صفحة الدفع، وادخل المبلغ واسمك ورقمك كمرجع.'],
-   ['شنو المزايدة التلقائية؟','تدخل حدك الأعلى، والنظام يرفع مزايدتك بالحد الأدنى بس لين حدك. ممكن تفوز بسعر أقل من حدك.'],
+   ['شلون تشتغل المزايدة؟','تزايد بالمبلغ اللي مستعد تدفعه بالضبط — وسعر المعروض يصير مزايدتك مباشرة، وأعلى مزايدة عند انتهاء الوقت تفوز. ما في مزايدة تلقائية.'],
    ['شنو ضد الخطف؟','مزايدة بآخر 5 دقايق تمدد المزاد 5 دقايق، عشان ما أحد يخطف المعروض بآخر ثانية.'],
    ['متى يرجع التأمين؟','لغير الفائزين بعد انتهاء المزاد بطلب على واتساب؛ وللفائز ينخصم من المبلغ.'],
    ['أقدر أبيع سيارتي هنا؟','لا، البيع للفخامة فقط. كلمنا واتساب لبيع سيارتك للمعرض.']]
   :[['Why can\'t I bid?','You need an account and a deposit confirmed by Majestic first. Pay by BenefitPay and wait for confirmation.'],
    ['How do I pay with BenefitPay?','Copy the IBAN or scan the QR on the payment panel; enter the amount and your name + phone as reference.'],
-   ['What is proxy bidding?','Enter your maximum; the system raises your bid by the minimum needed, up to your max. You may win below your max.'],
+   ['How does bidding work?','You bid the exact price you are willing to pay — the lot price becomes your bid immediately, and the highest bid when the timer ends wins. There is no automatic proxy bidding.'],
    ['What is anti-sniping?','A bid in the last 5 minutes extends the auction by 5 minutes, so nobody can steal a lot in the final second.'],
    ['When is my deposit refunded?','Non-winners request it on WhatsApp after the auction; winners have it deducted from the amount due.'],
    ['Can I sell my car here?','No — only Majestic Cars sells. WhatsApp us to sell your car to the showroom.']];
   $('faqBody').innerHTML=faq.map(f=>`<details><summary>${esc(f[0])}</summary><p class="muted">${esc(f[1])}</p></details>`).join('')}
 /* ---------- auth & bidding actions ---------- */
-async function signup(){try{await api('/api/signup',{name:$('name').value,phone:$('phone').value,email:$('email').value,
-  cpr:$('cpr').value,password:$('pass').value,deposit:+$('deposit').value});
-  meSig='';await load();toast(L('Account created — pay your deposit','تم إنشاء الحساب — ادفع التأمين'))}catch(e){toast(e.message)}}
-async function login(){try{await api('/api/login',{phone:$('phone').value,password:$('pass').value});meSig='';await load();go('home')}catch(e){toast(e.message)}}
+function authTab(w){$('loginForm').classList.toggle('hidden',w!=='login');$('signupForm').classList.toggle('hidden',w!=='signup');
+  $('tabLogin').classList.toggle('on',w==='login');$('tabSignup').classList.toggle('on',w==='signup')}
+function togglePass(id,btn){const i=$(id);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈'}
+function passHint(){const v=$('suPass').value,hint=$('passHint');if(!hint)return;
+  if(!v){hint.textContent='';return}
+  let sc=0;if(v.length>=6)sc++;if(v.length>=10)sc++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))sc++;if(/\d/.test(v))sc++;if(/[^A-Za-z0-9]/.test(v))sc++;
+  hint.textContent=v.length<6?L('Password must be at least 6 characters','كلمة السر 6 أحرف على الأقل')
+    :sc<=2?L('Password strength: weak — add length, capitals or numbers','قوة كلمة السر: ضعيفة — زيد الطول أو حروف كبيرة أو أرقام')
+    :sc<=3?L('Password strength: fair','قوة كلمة السر: مقبولة'):L('Password strength: strong','قوة كلمة السر: قوية')}
+function authErr(id,msg){const e=$(id);if(e)e.textContent=msg||''}
+async function signup(){authErr('suErr','');
+  const f={name:$('suName').value.trim(),cpr:$('suCpr').value.trim(),phone:$('suPhone').value.trim(),email:$('suEmail').value.trim(),
+    password:$('suPass').value,confirmPassword:$('suPass2').value,deposit:+$('deposit').value};
+  if(!f.name)return authErr('suErr',L('Enter your full name','ادخل اسمك الكامل'));
+  if(!/^\d{9}$/.test(f.cpr.replace(/[\s-]/g,'')))return authErr('suErr',L('CPR must be exactly 9 digits','رقم البطاقة لازم 9 أرقام بالضبط'));
+  if(!f.phone)return authErr('suErr',L('Enter your phone number','ادخل رقم تلفونك'));
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))return authErr('suErr',L('Enter a valid email address','ادخل إيميل صحيح'));
+  if(f.password.length<6)return authErr('suErr',L('Password must be at least 6 characters','كلمة السر 6 أحرف على الأقل'));
+  if(f.password!==f.confirmPassword)return authErr('suErr',L('Passwords do not match','كلمتا السر ما يتطابقون'));
+  try{await api('/api/signup',f);meSig='';await load();go('account');
+    toast(L('Account created — you are signed in. Pay your deposit to unlock bidding','تم إنشاء الحساب وسجلت دخولك — ادفع التأمين عشان تفتح المزايدة'))}
+  catch(e){authErr('suErr',e.message);toast(e.message)}}
+async function login(){authErr('liErr','');
+  const email=$('liEmail').value.trim(),password=$('liPass').value,cpr=$('liCpr').value.trim();
+  if(!email||!password||!cpr)return authErr('liErr',L('Enter email, password and CPR','ادخل الإيميل وكلمة السر ورقم البطاقة'));
+  try{await api('/api/login',{email,password,cpr});meSig='';await load();go('home');
+    toast(L('Signed in ✓','تم تسجيل الدخول ✓'))}
+  catch(e){authErr('liErr',e.message);toast(e.message)}}
+async function setCpr(){const v=$('cprSet').value.trim();
+  if(!/^\d{9}$/.test(v.replace(/[\s-]/g,''))){toast(L('CPR must be exactly 9 digits','رقم البطاقة لازم 9 أرقام بالضبط'));return}
+  try{await api('/api/account/cpr',{cpr:v});meSig='';await load();toast(L('CPR saved — account complete','تم حفظ البطاقة — اكتمل حسابك'))}catch(e){toast(e.message)}}
 async function logout(){await api('/api/logout',{});location.reload()}
 async function resetPassword(){try{await api('/api/reset',{phone:$('resetPhone').value,code:$('resetCode').value,newPassword:$('resetPass').value});
   toast(L('Password reset — log in now','تم تغيير كلمة السر — سجل دخول'))}catch(e){toast(e.message)}}
@@ -1625,19 +1696,19 @@ function bid(id){const l=lotById(id);if(!l||placing)return;
   if(S.user.deposit_status!=='confirmed'){toast(localErr({code:'DEPOSIT_NOT_CONFIRMED'}));return}
   const inp=$('bid'+id),raw=inp?inp.value:'',min=minBidOf(l);
   const e=bidError(l,raw===''?'':raw);
-  if(raw===''||e){toast(e||L('Enter your maximum bid','ادخل حدك الأعلى للمزايدة'));
+  if(raw===''||e){toast(e||L('Enter your bid','ادخل مزايدتك'));
     if(inp){if(raw==='')inp.value=min;bidCalc(id);inp.focus()}return}
   const max=Number(raw);
   pending={kind:'bid',lotId:id,max,key:newKey()};
   $('confirmTitle').textContent=L('Confirm your bid','تأكيد مزايدتك');
   $('confirmBody').innerHTML=`<p style="font-size:17px"><b>${esc(l.title)}</b></p>
-   <div class="calcRows"><div>${L('Your maximum bid','حدك الأعلى')}: <b>${money(max)} BD</b></div>
-   <div>${L('Current bid','المزايدة الحالية')}: <b>${money(priceOf(l))} BD</b> · ${L('increment','الزيادة')} ${money(l.increment)} BD</div>
-   <div>${L('Next minimum','الحد الأدنى التالي')}: <b>${money(min)} BD</b>${l.myMax?` · ${L('Your current max','حدك الحالي')}: <b>${money(l.myMax)} BD</b>`:''}</div>
+   <div class="calcRows"><div>${L('Your bid','مزايدتك')}: <b>${money(max)} BD</b></div>
+   <div>${L('Current bid','المزايدة الحالية')}: <b>${money(priceOf(l))} BD</b></div>
+   <div>${L('This becomes the new price','هذا يصير السعر الجديد')}: <b>${money(max)} BD</b>${l.myBid?` · ${L('Your current bid','مزايدتك الحالية')}: <b>${money(l.myBid)} BD</b>`:''}</div>
    ${calcHtml(l,max)}</div>
    <div id="confirmErr" class="bad" style="margin-top:8px"></div>
-   <p class="muted">${L('Proxy bidding only uses as much of your max as needed. Bids cannot be withdrawn. A bid in the last 5 minutes extends the auction to 5 minutes remaining.',
-    'المزايدة التلقائية تستخدم من حدك بس اللي تحتاجه. المزايدات ما تنسحب. مزايدة بآخر 5 دقايق تمدد المزاد ليصير باقي 5 دقايق.')}</p>`;
+   <p class="muted">${L('The price becomes exactly what you bid. Highest bid when the timer ends wins. Bids cannot be withdrawn. A bid in the last 5 minutes extends the auction to 5 minutes remaining.',
+    'السعر يصير بالضبط نفس مبلغ مزايدتك. أعلى مزايدة عند انتهاء الوقت تفوز. المزايدات ما تنسحب. مزايدة بآخر 5 دقايق تمدد المزاد ليصير باقي 5 دقايق.')}</p>`;
   const cb=$('confirmBtn');cb.disabled=false;cb.style.opacity='1';
   cb.textContent=L('Place bid','ضع المزايدة')+' · '+money(max)+' BD';
   openSheet('confirmSheet')}
@@ -1664,7 +1735,7 @@ async function confirmPlace(){if(!pending||placing)return;placing=true;const p=p
     if(p.kind==='buynow'){const r=await api('/api/buynow',{lotId:p.lotId,expectedPrice:p.max,idempotencyKey:p.key});
       pending=null;closeSheets();applyLot(r.lot);meSig='';const _inp=$('bid'+p.lotId);if(_inp){_inp.value='';bidCalc(p.lotId)}await load();
       toast(L('You won — see My account for payment','فزت — شوف حسابك للدفع'));closeDetail();go('account')}
-    else{const r=await api('/api/bid',{lotId:p.lotId,maxAmount:p.max,idempotencyKey:p.key});
+    else{const r=await api('/api/bid',{lotId:p.lotId,amount:p.max,idempotencyKey:p.key});
       pending=null;closeSheets();applyLot(r.lot);meSig='';const _inp=$('bid'+p.lotId);if(_inp){_inp.value='';bidCalc(p.lotId)}
       let msg=r.leading
         ?L('You are leading at ','أنت الأول بـ ')+money(r.currentPrice)+' BD'
