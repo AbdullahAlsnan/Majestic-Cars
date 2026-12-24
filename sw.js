@@ -10,9 +10,9 @@
    Navigations that were never cached fall back to /offline.html instead of
    the browser error page; pages/photos already viewed keep opening offline
    from the runtime cache. /api/ (live auction data + SSE) is never touched. */
-const BUILD='v2026.12.23-17';
+const BUILD='v2026.12.23-18';
 const C='majestic-cars-'+BUILD;
-const PRECACHE=['/','/catalog.js?v=v2026.12.23-17','/manifest.json','/icon.svg','/logo.png','/icon-192.png','/icon-512.png','/icon-maskable-512.png','/apple-touch-icon.png','/offline.html'];
+const PRECACHE=['/','/catalog.js?v=v2026.12.23-18','/manifest.json','/icon.svg','/logo.png','/icon-192.png','/icon-512.png','/icon-maskable-512.png','/apple-touch-icon.png','/offline.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRECACHE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);

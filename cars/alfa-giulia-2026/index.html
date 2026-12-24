@@ -27,7 +27,10 @@ h1{font-size:clamp(24px,4.5vw,36px);margin:.2em 0 .15em;color:#0a2540}h2{color:#
 .status.req{background:#f7ecd0;color:#7a5c00}
 .price{background:linear-gradient(120deg,#fff,#fdf8e7);border:1px solid rgba(201,162,39,.45);border-radius:16px;padding:16px 18px;margin:16px 0}
 .price b{font-size:21px;color:#0a2540}.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.btn{display:inline-block;background:#0a2540;color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:11px}
+.btn{display:inline-block;background:#0a2540;color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:11px;font-family:inherit;font-size:15px;cursor:pointer;border:0}
+.btn.shareB{background:#fff;color:#0a2540;border:1.5px solid #0a2540;display:inline-flex;align-items:center;gap:7px}
+.shMenu{margin-top:10px;background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px}
+.shMenu a,.shMenu button{flex:1 1 30%;text-align:center;padding:10px 6px;border-radius:9px;border:1px solid #e3e8ee;background:#f8fafc;color:#0a2540;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
 .btn.gold{background:linear-gradient(135deg,#dcbb45,#b08d1e);color:#16283f}.btn.wa{background:#178a43;color:#fff}.btn.big{font-size:17px;padding:15px 24px}
 .gal{display:grid;gap:10px}.gal .main{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
 .gal .th{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gal .th img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
@@ -48,7 +51,15 @@ footer .cols{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:r
 <div class="price"><b>Call for Price</b><div class="ctas">
 <a class="btn" href="tel:+97317466663">☎ Showroom 17466663</a>
 <a class="btn wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars%2C%20I%20am%20interested%20in%20the%20Alfa%20Romeo%20Giulia%202026%20(Veloce%202.0%20Turbo)." target="_blank" rel="noopener">WhatsApp 66991113</a>
-<a class="btn gold" href="/#car-alfa-giulia-2026">View interactive page →</a></div>
+<a class="btn gold" href="/#car-alfa-giulia-2026">View interactive page →</a>
+<button class="btn shareB" type="button" onclick="mcSharePage()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button></div>
+<div class="shMenu" id="shMenu" hidden>
+<a id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+<a id="shTg" target="_blank" rel="noopener">Telegram</a>
+<a id="shX" target="_blank" rel="noopener">X</a>
+<a id="shFb" target="_blank" rel="noopener">Facebook</a>
+<button type="button" id="shCopy" onclick="mcCopyLink()">Copy link</button>
+</div>
 <p class="note" style="margin:10px 0 0">Zero down payment financing on selected cars — installments up to 7 years, subject to bank approval.</p></div>
 <div class="gal"><img class="main" src="https://upload.wikimedia.org/wikipedia/commons/5/5a/2025_Alfa_Romeo_Giulia_Sprint.jpg" alt="Alfa Romeo Giulia Veloce 2.0 Turbo — 2026" decoding="async">
 <div class="th"><img src="https://upload.wikimedia.org/wikipedia/commons/8/81/2025_Alfa_Romeo_Giulia_Sprint_rear.jpg" alt="Alfa Romeo Giulia Veloce 2.0 Turbo — 2026" loading="lazy" decoding="async"></div></div>
@@ -67,4 +78,18 @@ footer .cols{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:r
 <div><b style="color:#fff">Majestic Cars | الفخامة للسيارات</b><br>Majestic Car Centre, Building 1518, Road 4338, Arad, Bahrain.<br><a href="https://www.google.com/maps/search/?api=1&query=Majestic+Car+Centre+Arad+Bahrain" target="_blank" rel="noopener">Find us on Google Maps</a></div>
 <div>Showroom: <a href="tel:+97317466663">17466663</a><br>New cars &amp; financing (WhatsApp): <a href="https://wa.me/97366991113" target="_blank" rel="noopener">66991113</a><br>Used cars (WhatsApp): <a href="https://wa.me/97366995777" target="_blank" rel="noopener">66995777</a></div>
 <div>Opening hours<br>Saturday – Thursday: 8:30am – 8:30pm<br>Friday: 4:30pm – 8:00pm<br><br><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms &amp; Conditions</a></div>
-</div></footer></body></html>
+</div></footer><script>
+var SH_T="Alfa Romeo Giulia 2026 (Veloce 2.0 Turbo) — Call for Price at Majestic Cars, Arad",SH_U="https://majestic-auction.onrender.com/cars/alfa-giulia-2026/";
+function mcSharePage(){
+  if(navigator.share&&window.matchMedia&&window.matchMedia('(pointer:coarse)').matches){navigator.share({title:document.title,text:SH_T,url:SH_U}).catch(function(){});return}
+  var m=document.getElementById('shMenu');if(!m)return;
+  if(m.hidden){
+    document.getElementById('shWa').href='https://wa.me/?text='+encodeURIComponent(SH_T+' '+SH_U);
+    document.getElementById('shTg').href='https://t.me/share/url?url='+encodeURIComponent(SH_U)+'&text='+encodeURIComponent(SH_T);
+    document.getElementById('shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(SH_T)+'&url='+encodeURIComponent(SH_U);
+    document.getElementById('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SH_U);
+  }
+  m.hidden=!m.hidden}
+function mcCopyLink(){var b=document.getElementById('shCopy');var done=function(){b.textContent='Link copied \u2713';setTimeout(function(){b.textContent='Copy link'},2000)};
+  if(navigator.clipboard)navigator.clipboard.writeText(SH_U).then(done).catch(done);else done()}
+</script></body></html>

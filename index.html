@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-17">
+<meta name="build" content="v2026.12.23-18">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars (subject to bank approval), trade-in, plus live auctions for cars and Bahrain number plates.">
 <meta name="theme-color" content="#0a2540">
@@ -104,6 +104,18 @@ main{max-width:1100px;margin:auto;padding:0 16px 28px}
 .newBadge{position:absolute;top:10px;inset-inline-start:10px;background:var(--navy);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;z-index:2}
 .bookmark{position:absolute;top:8px;inset-inline-end:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--mut);display:grid;place-items:center;z-index:2}
 .bookmark.on{color:var(--navy);border-color:var(--navy)}
+.bookmark.shareBk{inset-inline-end:50px}
+/* revision 18: one shared Share menu (showroom + auction) */
+.mcShareScrim{position:fixed;inset:0;background:rgba(10,20,35,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:120}
+.mcShareScrim.on{opacity:1;pointer-events:auto}
+.mcShareMenu{position:fixed;left:50%;bottom:0;transform:translate(-50%,106%);width:min(430px,100%);background:#fff;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));z-index:121;transition:transform .25s ease;box-shadow:0 -8px 40px rgba(10,37,64,.25);color:var(--ink)}
+.mcShareMenu.on{transform:translate(-50%,0)}
+@media(min-width:700px){.mcShareMenu{bottom:auto;top:50%;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;border-radius:18px;transition:opacity .2s,transform .2s}.mcShareMenu.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}}
+.mcShareHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:16px}
+.mcShareX{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;cursor:pointer}
+.mcShareItem{display:flex;align-items:center;gap:12px;width:100%;padding:11px 6px;border:0;border-bottom:1px solid var(--line);background:none;font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer;text-align:start;font-family:inherit}
+.mcShareItem:last-child{border-bottom:0}
+.mcShareItem .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
 .card .body{padding:12px 14px 14px}
 .card h3{font-size:15px;margin:2px 0 4px;line-height:1.3}
 .meta{font-size:12.5px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -998,7 +1010,7 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
    <a href="/terms/">Terms &amp; Conditions</a></p>
    <p style="margin:10px 0 0"><button id="srInstallBtn" class="srInstallBtn" style="display:none" onclick="srInstallTap()">📲 Install the app</button></p></div>
  </div></div>
- <div class="srBuildBar">BUILD v2026.12.23-17</div>
+ <div class="srBuildBar">BUILD v2026.12.23-18</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a><a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button><button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
@@ -1236,7 +1248,7 @@ body.sr .srSearch .panel{box-shadow:0 8px 20px rgba(10,37,64,.10)}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script src="/catalog.js?v=v2026.12.23-17"></script>
+<script src="/catalog.js?v=v2026.12.23-18"></script>
 <script>
 let S=null,filter='all',ar=localStorage.getItem('ma_lang')==='ar',deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1326,6 +1338,49 @@ function payHtml(amount,ref){const s=S.settings;return `<div class="pay"><b>${L(
  <div class="row"><button class="btn" onclick="openBenefitPay(decodeURIComponent('${enc(s.iban)}'))">${L('Open BenefitPay','افتح BenefitPay')}</button></div>
  <p class="muted">${L('After payment, Majestic confirms in admin and bidding unlocks.','بعد الدفع، الفخامة تؤكد في الإدارة وتفتح لك المزايدة.')}</p></div>`}
 function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});toast(L('Copied ✓','اننسخ ✓'))}
+/* ---------- revision 18: shared Share control (showroom + auction) ---------- */
+const shareSVG=(s)=>`<svg width="${s||16}" height="${s||16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>`;
+const mcWaSVG='<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>';
+const mcTgSVG='<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6l-3 14.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.3 13.2 2.8 11.8c-1-.3-1-1 .2-1.4l17.5-6.7c.8-.3 1.6.2 1.4 1.7z"/></svg>';
+const mcXSVG='<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5h3.4l4.3 5.8 5-5.8h2.1l-6.1 7.1 6.4 8.9h-3.4l-4.7-6.4-5.5 6.4H3.4l6.6-7.6L4 3.5zm2.5 1.6 10.4 14.3h1.9L8.4 5.1H6.5z"/></svg>';
+const mcFbSVG='<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.5v-7.2h2.5l.4-3h-2.9V9.4c0-.9.3-1.5 1.6-1.5h1.4V5.2c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5v7.2h2.9z"/></svg>';
+const mcLinkSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7-7.1L11.4 5.6"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7 7.1l1.5-1.5"/></svg>';
+let mcShareData=null;
+function mcShare(title,text,url){const d={title:title||'Majestic Cars',text:text||'',url:url};
+  const coarse=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+  if(navigator.share&&coarse){navigator.share(d).catch(()=>{})}else mcShareMenuOpen(d)}
+function mcShareMenuEl(){if($('mcShareMenu'))return;
+  const wrap=document.createElement('div');
+  wrap.innerHTML=`<div class="mcShareScrim" id="mcShareScrim" onclick="mcShareMenuClose()"></div>
+  <div class="mcShareMenu" id="mcShareMenu" role="dialog" aria-modal="true" aria-label="Share">
+   <div class="mcShareHead"><b id="mcShareTitle"></b><button class="mcShareX" onclick="mcShareMenuClose()" aria-label="Close">✕</button></div>
+   <div id="mcShareItems"></div></div>`;
+  document.body.appendChild(wrap)}
+function mcShareMenuOpen(d){mcShareData=d;mcShareMenuEl();
+  $('mcShareTitle').textContent=L('Share','مشاركة');
+  const items=[['wa','WhatsApp','#25a244',mcWaSVG],['tg','Telegram','#229ed9',mcTgSVG],['x','X','#111111',mcXSVG],['fb','Facebook','#1877f2',mcFbSVG],['copy',L('Copy link','نسخ الرابط'),'var(--navy)',mcLinkSVG]];
+  $('mcShareItems').innerHTML=items.map(i=>`<button class="mcShareItem" onclick="mcShareGo('${i[0]}')"><span class="ic" style="background:${i[2]}">${i[3]}</span>${i[1]}</button>`).join('');
+  $('mcShareScrim').classList.add('on');$('mcShareMenu').classList.add('on')}
+function mcShareMenuClose(){const s=$('mcShareScrim'),m=$('mcShareMenu');if(s)s.classList.remove('on');if(m)m.classList.remove('on')}
+function mcShareGo(kind){const d=mcShareData;if(!d)return;
+  const u=encodeURIComponent(d.url),tx=encodeURIComponent(d.text||''),full=encodeURIComponent((d.text?d.text+' ':'')+d.url);
+  if(kind==='wa')window.open('https://wa.me/?text='+full,'_blank');
+  else if(kind==='tg')window.open('https://t.me/share/url?url='+u+'&text='+tx,'_blank');
+  else if(kind==='x')window.open('https://twitter.com/intent/tweet?text='+tx+'&url='+u,'_blank');
+  else if(kind==='fb')window.open('https://www.facebook.com/sharer/sharer.php?u='+u,'_blank');
+  else if(kind==='copy')copyText(d.url);
+  mcShareMenuClose()}
+/* ---------- revision 18: auction lot share + #lot-<id> deep link ---------- */
+function lotShareUrl(l){return location.origin+location.pathname+'#lot-'+l.id}
+function shareLot(id){const l=lotById(id);if(!l)return;const url=lotShareUrl(l);
+  const price=l.currentPrice?L('Current bid','المزايدة الحالية')+' '+money(priceOf(l))+' BD':L('Opening bid','سعر الافتتاح')+' '+money(l.opening)+' BD';
+  const text=L('Majestic Auction — ','مزاد الفخامة — ')+l.title+' · '+price;
+  mcShare(l.title+' | Majestic Auction',text,url)}
+let lotLinkDone=false;
+function lotDeepLink(){if(lotLinkDone)return false;
+  const m=(location.hash||'').match(/^#lot-(\d+)$/);if(!m)return false;
+  const id=+m[1];if(!S||!lotById(id))return false;
+  lotLinkDone=true;setMode('auction');openDetail(id);return true}
 function openBenefitPay(iban){copyText(iban);
   const ua=navigator.userAgent||'';
   if(/android/i.test(ua))location.href='intent://#Intent;package=com.benefit.benefitpay;scheme=benefitpay;end';
@@ -1343,6 +1398,7 @@ async function load(manual,poll){if(loading){loadQueued=true;return}loading=true
   const ls=JSON.stringify([ar,S.settings.deadlineHours,S.settings.whatsapp,S.user&&S.user.id]);
   if(ls!==langSig){langSig=ls;applyLang()}
   renderMe();render();
+  lotDeepLink();
   if(detailId)updateDetail();
   if(S.owner){$('ownerLock').classList.add('hidden');$('ownerBody').classList.remove('hidden');
     if(!poll||!ownerLoaded){loadOwner();fillSettings();ownerLoaded=true}}
@@ -1416,6 +1472,7 @@ function lotCard(l){const left=l.endsAt-Date.now(),watching=S.watchlist.includes
    <div class="media">${mediaHtml(l)}
     ${isNew(l)&&l.status==='live'?`<span class="newBadge">${L('NEW','جديد')}</span>`:''}
     <button class="bookmark ${watching?'on':''}" onclick="event.stopPropagation();watch(${l.id})" aria-label="Watchlist">${bookmarkSVG(watching)}</button>
+    <button class="bookmark shareBk" onclick="event.stopPropagation();shareLot(${l.id})" aria-label="Share">${shareSVG(16)}</button>
    </div>
    <div class="body">
     <div class="meta">${meta}</div>
@@ -1552,6 +1609,7 @@ function openDetail(id,keepGallery){const l=lotById(id);if(!l)return;
      <span class="pill grey"><span id="dBids">${l.bidCount}</span> ${L('bids','مزايدة')}</span>
      <span id="dPills">${statusPills(l)}</span></div>
     <h1>${esc(l.title)}</h1>
+    <div style="margin:8px 0 4px"><button class="ghostd narrow" onclick="shareLot(${l.id})">${shareSVG(15)} ${L('Share','مشاركة')}</button></div>
     <div class="priceCard">
      <div><div class="priceLabel">${l.currentPrice?L('Current bid','المزايدة الحالية'):L('Opening bid','سعر الافتتاح')}</div>
       <div class="price" id="dPrice">${money(priceOf(l))} <small>BHD</small></div>
@@ -1975,7 +2033,7 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  <a class="btn waB" style="text-decoration:none" target="_blank" rel="noopener" href="${srWaLink(c)}">${B('WhatsApp','واتساب')}</a></div></div>
  <div class="srBtns" style="margin:0 0 6px;flex-wrap:wrap"><button class="btn lineB" data-favlabel="${c.id}" onclick="srToggleFav('${c.id}')">${srFavs.includes(c.id)?'❤️':'🤍'} ${B('Save','حفظ')}</button>
  <button class="btn lineB" data-cmp="${c.id}" onclick="srToggleCompare('${c.id}')">${B('⇄ Compare','⇄ قارن')}</button>
- <a class="btn lineB" style="text-decoration:none" target="_blank" rel="noopener" href="${srShareWa(c)}">${B('↗ Share','↗ مشاركة')}</a>
+ <button class="btn lineB" onclick="srShareCar('${c.id}')">${shareSVG(15)} ${B('Share','مشاركة')}</button>
  ${srReelBtn(c)}
  <button class="btn lineB" onclick="srPrintSpec()">${B('⬇ Spec sheet','⬇ ورقة المواصفات')}</button>
  <button class="btn lineB" onclick="srFinancePreset='${esc(c.brand+' '+c.model+' '+c.year)}';srCloseDetail();srOpenPage('finance')">${B('Apply for financing','قدّم على التمويل')}</button>
@@ -2255,9 +2313,21 @@ document.addEventListener('keydown',e=>{const lb=$('srLb');
   if(e.key==='Escape')srLbClose();else if(e.key==='ArrowRight')srLbNav(rtl?-1:1);else if(e.key==='ArrowLeft')srLbNav(rtl?1:-1);return}
  if(e.key==='Escape'&&document.body.classList.contains('sr')&&$('srDetail')&&$('srDetail').classList.contains('on'))srCloseDetail()});
 /* --- 5. Share + printable spec sheet --- */
-function srShareWa(c){const url=location.origin+location.pathname+'#car-'+c.id;const msg=B('Check out this ','شاهد هذه السيارة: ')+c.brand+' '+c.model+' '+c.year+' ('+c.trim+') '+B('at Majestic Cars, Arad — Call for Price: ','في الفخامة للسيارات، عراد — اتصل للسعر: ')+url;return 'https://wa.me/?text='+encodeURIComponent(msg)}
+/* revision 18: share URL = the car's static page (/cars/<slug>/), slug computed
+   with the exact gen-pages algorithm over SR_CARS (verified 323/323 dirs). */
+function srSlugify(t){return String(t).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+let srSlugMapCache=null;
+function srSlugMap(){if(srSlugMapCache)return srSlugMapCache;const used=new Set(),map={};
+  for(const c of SR_CARS){let s=/^[a-z0-9]+(-[a-z0-9]+)+$/.test(c.id)?c.id:srSlugify(c.brand+' '+c.model+' '+c.year);
+   if(used.has(s))s=s+'-'+srSlugify(c.trim||c.id);if(used.has(s))s=s+'-'+c.id;used.add(s);map[c.id]=s}
+  srSlugMapCache=map;return map}
+function srCarUrl(c){return location.origin+'/cars/'+srSlugMap()[c.id]+'/'}
+function srShareCar(id){const c=srCar(id);if(!c)return;const url=srCarUrl(c);
+  const name=c.brand+' '+c.model+' '+c.year+(c.trim?' ('+c.trim+')':'');
+  const text=B(name+' — Call for Price at Majestic Cars, Arad',name+' — اتصل للسعر في الفخامة للسيارات، عراد');
+  mcShare(name+' | Majestic Cars',text,url)}
 function srDeepLink(){try{const m=(location.hash||'').match(/^#car-(.+)$/);if(m&&document.body.classList.contains('sr')){if(srCar(m[1]))srOpenDetail(m[1]);else srNotFoundPage()}}catch(e){}}
-window.addEventListener('load',()=>setTimeout(srDeepLink,80));
+window.addEventListener('load',()=>setTimeout(()=>{lotDeepLink();srDeepLink()},80));
 function srBuildPrint(c){const el=$('srPrintSheet');if(!el||!c)return;const rows=Object.entries(c.specs).map(([k,v])=>`<div><span>${esc(srLang==='ar'?(SR_SPEC_AR[k]||k):k)}</span><b>${esc(v)}</b></div>`).join('');
  el.innerHTML=`<div class="srPsHead"><img src="/logo.png" alt=""><div><div style="font-size:22px;font-weight:800;color:#0a2540">Majestic Cars | الفخامة للسيارات</div><div style="font-size:12.5px;color:#555">${B('Majestic Car Centre · Building 1518, Road 4338, Arad, Bahrain','مركز الفخامة للسيارات · مبنى 1518، طريق 4338، عراد، البحرين')}</div></div></div>
  <h1 style="font-size:24px;margin:16px 0 2px;color:#0a2540">${esc(c.brand+' '+c.model)} ${esc(c.trim)} — ${c.year}</h1>
