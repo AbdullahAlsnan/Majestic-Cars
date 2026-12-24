@@ -34,6 +34,23 @@ CREATE TABLE IF NOT EXISTS questions(id INTEGER PRIMARY KEY, q TEXT, lang TEXT, 
 const cols = t => db.prepare(`PRAGMA table_info(${t})`).all().map(c => c.name);
 const addCol = (t, c, def) => { if (!cols(t).includes(c)) db.exec(`ALTER TABLE ${t} ADD COLUMN ${c} ${def}`); };
 addCol('accounts', 'verified', 'INTEGER DEFAULT 0');
+// Rev29: one account per email, enforced in the DB itself (case-insensitive).
+// Root cause of the duplicates Majestic saw: before rev16 the signup had NO
+// email check at all (email was an optional free-text field; the only UNIQUE
+// column was phone), so the same email could be registered repeatedly with
+// different phone numbers. Rev16 added an app-level SELECT guard, but no DB
+// constraint and no cleanup of rows already duplicated. This partial unique
+// index on LOWER(email) is the real fix — legacy rows with a blank email are
+// excluded so they can never block it. Dedupe-tolerant: the live DB still
+// holds the pre-rev16 duplicates, so if they block index creation we log and
+// carry on (the signup guard still rejects new duplicates); the owner
+// delete-account flow re-runs this after every deletion, so the constraint
+// installs itself as soon as the last duplicate is removed — no crash.
+function ensureEmailUniqueIndex() {
+  try { db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_accounts_email_ci
+      ON accounts(LOWER(email)) WHERE email IS NOT NULL AND TRIM(email) <> ''`); return true; }
+  catch (e) { console.warn('[rev29] email unique index deferred (duplicates still present):', e.message); return false; } }
+ensureEmailUniqueIndex();
 addCol('lots', 'images', "TEXT DEFAULT '[]'");
 addCol('lots', 'extra', "TEXT DEFAULT '{}'"); // car: year/mileage/condition/accidents/service · plate: plateType
 addCol('lots', 'winner_paid', 'INTEGER DEFAULT 0');
@@ -221,7 +238,7 @@ const server = http.createServer(async (req, res) => {
         // Rev16: full registration — full name, CPR (exactly 9 digits), phone,
         // email, password + confirm password. Deposit step after signup unchanged.
         const name = String(b.name || '').trim(), phone = String(b.phone || '').trim(),
-          email = String(b.email || '').trim(), cpr = String(b.cpr || '').replace(/[\s-]/g, ''),
+          email = String(b.email || '').trim().toLowerCase(), cpr = String(b.cpr || '').replace(/[\s-]/g, ''),
           pass = String(b.password || '');
         if (!name) return json(res, 400, { error: 'Full name required' });
         if (!/^\d{9}$/.test(cpr)) return json(res, 400, { error: 'CPR must be exactly 9 digits' });
@@ -232,16 +249,19 @@ const server = http.createServer(async (req, res) => {
           return json(res, 400, { error: 'Passwords do not match' });
         if (![100, 200, 500].includes(+b.deposit)) return json(res, 400, { error: 'Choose fixed deposit 100, 200 or 500 BD' });
         if (db.prepare('SELECT 1 FROM accounts WHERE LOWER(email)=LOWER(?)').get(email))
-          return json(res, 400, { error: 'Email already registered — log in' });
+          return json(res, 400, { error: 'This email already has an account — please log in' });
         try { const r = db.prepare('INSERT INTO accounts(name,phone,email,pass,cpr,deposit,created) VALUES(?,?,?,?,?,?,?)')
             .run(name.slice(0, 80), phone.slice(0, 20), email.slice(0, 120),
               hash(pass), cpr, +b.deposit, Date.now());
           ledger(r.lastInsertRowid, 'deposit_pending', +b.deposit, 'Deposit pending BenefitPay + owner confirmation');
           notify(r.lastInsertRowid, 'Welcome to Majestic Auction. Pay your deposit via BenefitPay; bidding unlocks after Majestic confirms.');
           newSession(res, r.lastInsertRowid, false); return json(res, 200, { ok: true }); }
-        catch { return json(res, 400, { error: 'Phone already registered — log in' }); } }
+        catch { // UNIQUE failure: email index (rev29) or phone column — say which.
+          if (db.prepare('SELECT 1 FROM accounts WHERE LOWER(email)=LOWER(?)').get(email))
+            return json(res, 400, { error: 'This email already has an account — please log in' });
+          return json(res, 400, { error: 'Phone already registered — log in' }); } }
       if (p === '/api/login') { // Rev16: login is email + password + CPR — all three must match the account.
-        const email = String(b.email || '').trim(), cpr = String(b.cpr || '').replace(/[\s-]/g, '');
+        const email = String(b.email || '').trim().toLowerCase(), cpr = String(b.cpr || '').replace(/[\s-]/g, '');
         const a = db.prepare('SELECT * FROM accounts WHERE LOWER(email)=LOWER(?)').get(email);
         if (!a || !verify(b.password || '', a.pass)) return json(res, 401, { error: 'Wrong email or password' });
         const stored = String(a.cpr || '').replace(/[\s-]/g, '');
@@ -376,6 +396,49 @@ const server = http.createServer(async (req, res) => {
           ledger(a.id, 'deposit_refunded', -a.deposit, 'Deposit refunded by owner');
           notify(a.id, 'Your deposit was refunded by Majestic Cars.'); bump(null, 'account'); return json(res, 200, { ok: true }); }
         if (p === '/api/owner/verify') { db.prepare('UPDATE accounts SET verified=? WHERE id=?').run(b.verified ? 1 : 0, +b.accountId);
+          bump(null, 'account'); return json(res, 200, { ok: true }); }
+        if (p === '/api/owner/delete-account') { // Rev29: owner can delete a customer account.
+          const a = db.prepare('SELECT * FROM accounts WHERE id=?').get(+b.accountId);
+          if (!a) return json(res, 404, { error: 'Account not found' });
+          // The Owner PIN identity has no accounts row, so it can never be the
+          // target; this guard covers a hypothetical account-linked session.
+          if (s.account_id && s.account_id === a.id)
+            return json(res, 400, { error: 'You cannot delete your own account' });
+          // Money / live-state safety — never orphan a lot or held money:
+          // (1) leading a live lot, or winner of a won-but-unpaid lot (same
+          // predicate the refund flow uses) blocks until that lot is settled;
+          // (2) a CONFIRMED deposit is money held — refund it first. A merely
+          // 'pending' deposit was never received, so it does not block; its
+          // ledger rows stay as history either way.
+          const blocking = db.prepare(`SELECT id,title,status FROM lots WHERE leader_id=?
+            AND (status='live' OR (status='won' AND winner_paid=0))`).get(a.id);
+          if (blocking) return json(res, 409, { error: blocking.status === 'live'
+            ? `Cannot delete: this account is currently leading "${blocking.title}" — wait for the auction to end or close the lot first`
+            : `Cannot delete: this account won "${blocking.title}" and has not paid yet — settle that lot first` });
+          if (a.deposit_status === 'confirmed')
+            return json(res, 409, { error: 'Cannot delete: this account has a confirmed deposit — refund the deposit first, then delete' });
+          tx(() => {
+            // Bids stay as anonymous history, detached: public history labels
+            // bidders by first-bid order per account_id, so the rows move to
+            // a per-account tombstone id (-accountId) — amounts, order and
+            // labels are unchanged, nothing dangles to a real account, and
+            // lot prices/leaders (guarded above) are untouched.
+            db.prepare('UPDATE bids SET account_id=? WHERE account_id=?').run(-a.id, a.id);
+            db.prepare('UPDATE lots SET leader_id=? WHERE leader_id=?').run(-a.id, a.id); // finished/paid lots only reach here
+            db.prepare('DELETE FROM max_bids WHERE account_id=?').run(a.id);
+            db.prepare('DELETE FROM watchlist WHERE account_id=?').run(a.id);
+            db.prepare('DELETE FROM notifications WHERE account_id=?').run(a.id);
+            db.prepare('DELETE FROM reset_codes WHERE account_id=?').run(a.id);
+            db.prepare('DELETE FROM sessions WHERE account_id=?').run(a.id);
+            db.prepare('DELETE FROM bid_requests WHERE account_id=?').run(a.id);
+            // Ledger rows are KEPT (financial audit trail; the owner list
+            // LEFT JOINs names, so history survives the account). This row is
+            // the deletion's own audit entry, in the same ledger style.
+            ledger(a.id, 'account_deleted', 0,
+              `Account deleted by owner: ${a.name} <${a.email || 'no email'}> · ${a.phone}`);
+            db.prepare('DELETE FROM accounts WHERE id=?').run(a.id); });
+          console.log(`[owner] deleted account #${a.id} ${a.email || ''} (${a.name})`);
+          ensureEmailUniqueIndex(); // installs itself once the last duplicate email is gone
           bump(null, 'account'); return json(res, 200, { ok: true }); }
         if (p === '/api/owner/reset-code') { const a = db.prepare('SELECT * FROM accounts WHERE id=?').get(+b.accountId);
           if (!a) return json(res, 404, { error: 'Account not found' });

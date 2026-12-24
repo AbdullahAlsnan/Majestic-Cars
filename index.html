@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-28">
+<meta name="build" content="v2026.12.23-29">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars, trade-in & live auctions. Call 17466663.">
 <meta name="theme-color" content="#0a2540">
@@ -1013,7 +1013,7 @@ body.sr #majChatBtn{display:flex}
  <div><b>Popular cars:</b> <a href="/cars/toyota-corolla-16-2026/">Toyota Corolla</a> · <a href="/cars/toyota-land-cruiser-2026/">Toyota Land Cruiser</a> · <a href="/cars/nissan-patrol-xe-2026/">Nissan Patrol</a> · <a href="/cars/haval-h9-2027/">Haval H9</a> · <a href="/cars/kia-seltos-2026/">Kia Seltos</a> · <a href="/cars/hyundai-tucson-2026/">Hyundai Tucson</a> · <a href="/cars/toyota-camry-le-2026/">Toyota Camry</a> · <a href="/cars/kia-sportage-2026/">Kia Sportage</a></div>
  <div dir="rtl" lang="ar"><b>بالعربية:</b> <a href="/ar/brands/toyota/">سيارات Toyota</a> · <a href="/ar/brands/nissan/">سيارات Nissan</a> · <a href="/ar/brands/hyundai/">سيارات Hyundai</a> · <a href="/ar/brands/kia/">سيارات Kia</a> · <a href="/ar/brands/mg/">سيارات MG</a></div></div>
 </div>
- <div class="srBuildBar">BUILD v2026.12.23-28</div>
+ <div class="srBuildBar">BUILD v2026.12.23-29</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a>
 <a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -1253,7 +1253,7 @@ body.sr #majChatBtn{display:flex}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-28" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
+<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-29" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
 <script>
 let S=null,filter='all',ar=(function(){const s=localStorage.getItem('ma_lang');if(s!==null)return s==='ar';return /^ar/i.test(navigator.language||'')})(),deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1878,6 +1878,7 @@ async function qrUpload(ev){const f=ev.target.files[0];ev.target.value='';if(!f)
   $('qrPreview').innerHTML=`<img class="qr" src="${window._qrData}" alt="BenefitPay QR preview"><p class="muted">New QR ready — click Save settings.</p>`;
   toast('QR ready — click Save settings')}catch(e){toast(e.message)}}
 async function loadOwner(){try{const r=await api('/api/owner/accounts',{});
+  window._ownerAccounts=r.accounts;
   $('ownerData').innerHTML=`<h3>Accounts / deposits (${r.accounts.length})</h3>
   ${r.accounts.length?`<div style="overflow-x:auto"><table><tr><th>Name</th><th>Phone</th><th>Deposit</th><th>KYC</th><th>Actions</th></tr>
    ${r.accounts.map(a=>`<tr><td>${esc(a.name)}<br><span class="muted">${esc(a.email||'')} ${esc(a.cpr||'')}</span></td><td>${esc(a.phone)}</td>
@@ -1885,7 +1886,8 @@ async function loadOwner(){try{const r=await api('/api/owner/accounts',{});
     <td>${a.deposit_status!=='confirmed'?`<button class="btn small" onclick="ownerPost('/api/owner/deposit',{accountId:${a.id}})">Confirm deposit</button>`:''}
      <button class="ghostd small" onclick="ownerPost('/api/owner/verify',{accountId:${a.id},verified:${a.verified?0:1}})">${a.verified?'Unverify':'Verify ID'}</button>
      <button class="ghostd small" onclick="resetCode(${a.id})">Reset code</button>
-     ${a.deposit_status==='confirmed'?`<button class="ghostd small" onclick="if(confirm('Refund deposit?'))ownerPost('/api/owner/refund',{accountId:${a.id}})">Refund</button>`:''}</td></tr>`).join('')}</table></div>`
+     ${a.deposit_status==='confirmed'?`<button class="ghostd small" onclick="if(confirm('Refund deposit?'))ownerPost('/api/owner/refund',{accountId:${a.id}})">Refund</button>`:''}
+     <button class="ghostd small" onclick="deleteAccount(${a.id})">Delete</button></td></tr>`).join('')}</table></div>`
    :'<p class="muted">No accounts yet.</p>'}
   <h3>Lots</h3><div style="overflow-x:auto"><table><tr><th>Title</th><th>Price</th><th>Reserve</th><th>Status</th><th>Actions</th></tr>
    ${r.lots.map(l=>`<tr><td>${esc(l.title)}</td><td>${money(l.current_price)} BD</td><td>${l.reserve||'—'}</td><td>${esc(l.status)}${l.winner_paid?' · paid ✓':''}</td>
@@ -1897,6 +1899,9 @@ async function loadOwner(){try{const r=await api('/api/owner/accounts',{});
    <td>${esc(l.note)}</td><td class="muted">${new Date(l.created).toLocaleString()}</td></tr>`).join('')}</table></div>`;
  }catch(e){}}
 async function ownerPost(u,b){try{await api(u,b);toast('Done ✓');ownerLoaded=false;meSig='';await load()}catch(e){toast(e.message)}}
+async function deleteAccount(id){const a=(window._ownerAccounts||[]).find(x=>x.id===id);if(!a)return;
+ if(!confirm('Delete this account permanently?\n\n'+a.name+'\n'+(a.email||'(no email)')+'\n'+a.phone+'\n\nTheir bids stay in lot history as anonymous bids. This cannot be undone.'))return;
+ try{await api('/api/owner/delete-account',{accountId:id});toast('Account deleted ✓');ownerLoaded=false;meSig='';await load()}catch(e){toast(e.message)}}
 async function resetCode(id){try{const r=await api('/api/owner/reset-code',{accountId:id});
   prompt('Send this code to '+r.phone+' on WhatsApp (valid 1 hour):',r.code)}catch(e){toast(e.message)}}
 async function ownerAct(u,id){try{await api(u,{lotId:id});ownerLoaded=false;await load()}catch(e){toast(e.message)}}
