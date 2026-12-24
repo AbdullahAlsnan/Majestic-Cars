@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-29">
+<meta name="build" content="v2026.12.23-30">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars, trade-in & live auctions. Call 17466663.">
 <meta name="theme-color" content="#0a2540">
@@ -212,6 +212,7 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:28px}
 .stickyBar{position:sticky;bottom:0;background:rgba(255,255,255,.98);border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
 .stickyBar .btn{flex:1;max-width:420px;margin-inline-start:auto;font-size:16.5px;padding:15px}
 .sbPrice{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.sbLot{font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 .sbCount{font-size:13px;color:var(--mut)}
 /* sheets */
 .scrim{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -1013,7 +1014,7 @@ body.sr #majChatBtn{display:flex}
  <div><b>Popular cars:</b> <a href="/cars/toyota-corolla-16-2026/">Toyota Corolla</a> · <a href="/cars/toyota-land-cruiser-2026/">Toyota Land Cruiser</a> · <a href="/cars/nissan-patrol-xe-2026/">Nissan Patrol</a> · <a href="/cars/haval-h9-2027/">Haval H9</a> · <a href="/cars/kia-seltos-2026/">Kia Seltos</a> · <a href="/cars/hyundai-tucson-2026/">Hyundai Tucson</a> · <a href="/cars/toyota-camry-le-2026/">Toyota Camry</a> · <a href="/cars/kia-sportage-2026/">Kia Sportage</a></div>
  <div dir="rtl" lang="ar"><b>بالعربية:</b> <a href="/ar/brands/toyota/">سيارات Toyota</a> · <a href="/ar/brands/nissan/">سيارات Nissan</a> · <a href="/ar/brands/hyundai/">سيارات Hyundai</a> · <a href="/ar/brands/kia/">سيارات Kia</a> · <a href="/ar/brands/mg/">سيارات MG</a></div></div>
 </div>
- <div class="srBuildBar">BUILD v2026.12.23-29</div>
+ <div class="srBuildBar">BUILD v2026.12.23-30</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a>
 <a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -1253,7 +1254,7 @@ body.sr #majChatBtn{display:flex}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-29" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
+<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-30" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
 <script>
 let S=null,filter='all',ar=(function(){const s=localStorage.getItem('ma_lang');if(s!==null)return s==='ar';return /^ar/i.test(navigator.language||'')})(),deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1447,6 +1448,9 @@ function renderMe(){const u=S.user;
 
 /* ---------- lot cards, single grid ---------- */
 const plateNumOf=l=>(l.extra&&l.extra.plate)||(l.title.match(/\d{3,}/)||[''])[0];
+/* Rev30: the lot identity that stays on screen in the sticky bar while bidding
+   (the plate graphic scrolls off the top of the detail — the number must not). */
+const lotIdentityHtml=l=>l.type==='plate'?L('Plate','لوحة')+' <b>'+esc(plateNumOf(l))+'</b>':esc(l.title);
 const imgsOf=l=>(l.images&&l.images.length?l.images:(l.image?[l.image]:[]));
 const priceOf=l=>l.currentPrice||l.opening;
 const isNew=l=>l.created&&(Date.now()-l.created)<48*36e5;
@@ -1557,7 +1561,7 @@ function bidBoxHtml(l){const min=minBidOf(l),u=S.user;
   if(u.deposit_status!=='confirmed')return `<div class="bidBox"><h3>${L('Deposit not confirmed yet','التأمين لم يُؤكد بعد')}</h3>
     <p class="muted">${L('Pay your','ادفع تأمينك')} ${u.deposit} BD ${L('deposit by BenefitPay — bidding unlocks after Majestic confirms receipt.','عبر BenefitPay — المزايدة تفتح بعد تأكيد الفخامة للاستلام.')}</p>
     ${payHtml(u.deposit,u.name+' '+u.phone)}</div>`;
-  return `<div class="bidBox" id="bidBox"><h3>${L('Place your bid','ضع مزايدتك')}</h3>
+  return `<div class="bidBox" id="bidBox"><h3>${L('Place your bid','ضع مزايدتك')}${l.type==='plate'?' · '+L('Plate','لوحة')+' '+esc(plateNumOf(l)):''}</h3>
    <p class="muted" style="margin:2px 0 8px">${L('The price becomes exactly what you bid. Highest bid when the timer ends wins.','السعر يصير بالضبط نفس مبلغ مزايدتك. أعلى مزايدة عند انتهاء الوقت تفوز.')}</p>
    <div class="calcRows" style="margin:0 0 10px">
     <div>${L('Next minimum bid','الحد الأدنى للمزايدة التالية')}: <b id="dMin">${money(min)} BD</b>
@@ -1647,11 +1651,11 @@ function openDetail(id,keepGallery){const l=lotById(id);if(!l)return;
   document.body.style.overflow='hidden';$('detailScroll').scrollTop=0}
 function renderDetailBar(l){const left=l.endsAt-Date.now();
   $('detailBar').innerHTML=l.status==='live'
-   ?`<div><div class="sbPrice" id="sbPrice">${money(priceOf(l))} BHD</div>
+   ?`<div><div class="sbLot">${lotIdentityHtml(l)}</div><div class="sbPrice" id="sbPrice">${money(priceOf(l))} BHD</div>
      <div class="sbCount"><span class="count ${left<36e5?'urgent':''}" data-ends="${l.endsAt}">${fmtLeft(left)}</span>
      · <span id="sbBids">${l.bidCount}</span> ${L('bids','مزايدة')}</div></div>
      <button class="btn primary" onclick="scrollToBid()">${l.leading?''+L('You lead — raise your bid','أنت الأول — ارفع مزايدتك'):L('Bid now','زايد الآن')}</button>`
-   :`<div><div class="sbPrice">${money(priceOf(l))} BHD</div><div class="sbCount">${L('Auction ended','انتهى المزاد')}</div></div>
+   :`<div><div class="sbLot">${lotIdentityHtml(l)}</div><div class="sbPrice">${money(priceOf(l))} BHD</div><div class="sbCount">${L('Auction ended','انتهى المزاد')}</div></div>
      <button class="btn" onclick="closeDetail()">${L('Browse lots','تصفح المعروض')}</button>`}
 const bidAreaState=l=>[l.status,S.user?S.user.deposit_status:'guest',l.leading,l.outbid,l.myBid,l.nextMinimum,l.buyNow,l.currentPrice].join('|');
 function scrollToBid(){const b=$('bidBox');
