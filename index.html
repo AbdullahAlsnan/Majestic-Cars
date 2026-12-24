@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-26">
+<meta name="build" content="v2026.12.23-27">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars, trade-in & live auctions. Call 17466663.">
 <meta name="theme-color" content="#0a2540">
@@ -219,7 +219,7 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:28px}
 .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);z-index:95;background:#fff;width:min(560px,100%);max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:14px 20px calc(22px + env(safe-area-inset-bottom));transition:transform .28s cubic-bezier(.25,.8,.3,1)}
 .sheet.on{transform:translate(-50%,0)}
 .sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
-.sheet .x{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff}
+.sheet .x{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff}
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
 .seg button{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px}
 .seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -236,6 +236,7 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:28px}
 @media(min-width:640px){.modeSwitch button{flex:0 0 auto}}
 body.sr #view-home,body.sr #subMain,body.sr footer,body.sr .bottomNav,body.sr .waFloat{display:none!important}
 #view-showroom{display:none}
+main[hidden]{display:none!important}
 body.sr #view-showroom{display:block}
 .srHero{position:relative;max-width:1100px;margin:16px auto 0;padding:0 16px}
 .srHeroTrack{position:relative;border-radius:18px;overflow:hidden;background:var(--navy);min-height:300px}
@@ -251,9 +252,9 @@ body.sr #view-showroom{display:block}
 .srHeroBox{position:relative;height:min(58vw,440px)}
 @media(max-width:640px){.srHeroBox{height:340px}.srSlide .cap{bottom:20px;inset-inline-start:18px}}
 .srDots{position:absolute;bottom:14px;inset-inline-end:18px;display:flex;gap:7px;z-index:3}
-.srDots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.45);padding:0}
-.srDots button.on{background:var(--gold);width:26px;border-radius:99px}
-.srArrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(6,24,44,.45);color:#fff;font-size:17px;display:grid;place-items:center}
+.srDots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.45);padding:8px;background-clip:content-box}
+.srDots button.on{background:var(--gold);background-clip:content-box;width:26px;border-radius:99px}
+.srArrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(6,24,44,.45);color:#fff;font-size:17px;display:grid;place-items:center}
 .srArrow.prev{inset-inline-start:14px}.srArrow.next{inset-inline-end:14px}
 .srBtns{display:flex;gap:9px;flex-wrap:wrap}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#12233a}
@@ -335,7 +336,7 @@ body.sr .srWaFloat{display:block}
 body.sr #howBtn,body.sr #ownerBtn,body.sr #authBtn{display:none!important}
 .srOnlyBtn{display:none}
 body.sr .srOnlyBtn{display:grid}
-.iconBtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;place-items:center;font-size:18px;color:var(--navy);cursor:pointer}
+.iconBtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;place-items:center;font-size:18px;color:var(--navy);cursor:pointer}
 header{box-shadow:0 1px 0 var(--line),0 6px 24px rgba(16,24,40,.05)}
 .srNav{display:none}
 body.sr .srNav{display:block;border-top:1px solid var(--line);background:#fff}
@@ -352,7 +353,7 @@ body.sr .srNav{display:block;border-top:1px solid var(--line);background:#fff}
 .srDrawerHead img{width:40px;height:52px;object-fit:contain}
 .srDrawerHead b{font-size:16px;color:var(--navy);display:block;line-height:1.15}
 .srDrawerHead small{color:var(--mut);font-size:12px}
-.srDrawerHead .x{margin-inline-start:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:15px;cursor:pointer}
+.srDrawerHead .x{margin-inline-start:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:15px;cursor:pointer}
 .srMenu{padding:8px 0;flex:1}
 .srMenu a,.srMenu .mi{display:flex;align-items:center;gap:10px;width:100%;padding:13px 18px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:none;border:0;text-align:start;cursor:pointer}
 .srMenu a:hover,.srMenu .mi:hover{background:#f5f7fa}
@@ -397,7 +398,7 @@ body.sr .srNav{display:block;border-top:1px solid var(--line);background:#fff}
 .srTabs button{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer}
 .srTabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .srColors{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 4px}
-.srSwatch{width:40px;height:40px;border-radius:50%;border:2px solid #d5dbe3;cursor:pointer;padding:0}
+.srSwatch{width:44px;height:44px;border-radius:50%;border:2px solid #d5dbe3;cursor:pointer;padding:0}
 .srSwatch.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.3)}
 .srGalCap{max-width:860px;margin:2px auto 0;padding:0 16px;font-size:12.5px;color:var(--mut);text-align:center}
 .srVideoBox{background:#0d2138;color:#fff;border-radius:14px;padding:18px;margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -415,7 +416,7 @@ body.sr .srNav{display:block;border-top:1px solid var(--line);background:#fff}
 .srCalc input[type=range]{width:100%;accent-color:var(--gold2)}
 .srCalc input[type=number]{width:100%}
 .srCalcRes{background:var(--navy);color:#fff;border-radius:14px;padding:20px}
-.srCalcRes .big{font-size:30px;font-weight:800;color:var(--gold)}
+.srCalcRes .big{font-size:30px;font-weight:800;color:#86681a}
 .srCalcRes .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px}
 .srCalcRes .row:last-of-type{border:0}
 .srSteps{display:grid;gap:12px;margin-top:12px}
@@ -505,7 +506,7 @@ body.sr .modeSwitch button.on{background:linear-gradient(135deg,#0d2c4e,#081c33)
 .srLogoCard:hover{transform:translateY(-4px);box-shadow:0 18px 34px -14px rgba(10,37,64,.28)}
 .cardLogoRow{display:flex;align-items:center;gap:8px;margin-bottom:2px}
 .cardLogoRow img{height:20px;max-width:64px;object-fit:contain}
-.cardLogoRow .cb{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.cardLogoRow .cb{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#86681a}
 .detailLogo{height:34px;max-width:110px;object-fit:contain;vertical-align:middle;margin-inline-end:10px}
 .pill.req{background:#f7ecd0;color:#7a5c00;border-color:#e3cf8f}
 .srStats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
@@ -534,7 +535,7 @@ body.sr .srCallBar{box-shadow:0 -8px 28px rgba(10,37,64,.14);background:rgba(255
 
 /* ===== revision 4: favourites / compare / forms / open-now / catalog ===== */
 .srH1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.srFav{position:absolute;bottom:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.95);font-size:17px;cursor:pointer;z-index:3;display:grid;place-items:center;box-shadow:0 4px 12px rgba(16,24,40,.18)}
+.srFav{position:absolute;bottom:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.95);font-size:17px;cursor:pointer;z-index:3;display:grid;place-items:center;box-shadow:0 4px 12px rgba(16,24,40,.18)}
 .srCardBtns .srCmp{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:13px;color:var(--navy);cursor:pointer;padding:9px 4px}
 .srCardBtns .srCmp.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 #srCmpBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:66;display:none;align-items:center;gap:10px;background:#0a2540;color:#fff;border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 14px 34px rgba(6,24,44,.4);max-width:94vw}
@@ -548,7 +549,7 @@ body.sr #srCmpBar.on{display:flex}
 .srForm2 input,.srForm2 textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:#fff}
 .srCatalog{display:grid;gap:8px}
 .srCatItem{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--navy);font-weight:700}
-.srCatItem span{color:var(--gold2);font-size:12.5px;font-weight:800}
+.srCatItem span{color:#86681a;font-size:12.5px;font-weight:800}
 .srCatItem.wa{background:#e9f9ef;border-color:#bfe6cc}
 .srCmpWrap{overflow-x:auto}
 .srCmpTable{border-collapse:collapse;width:100%;min-width:520px;background:#fff;border-radius:14px;overflow:hidden}
@@ -556,7 +557,7 @@ body.sr #srCmpBar.on{display:flex}
 .srCmpTable th{background:#f4f6f9;color:var(--navy);white-space:nowrap}
 .srCmpTable td.cc img{width:100%;height:130px;object-fit:cover;border-radius:10px;margin-bottom:8px}
 .srGoogle{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.srGoogle .gStars{font-size:30px;color:#f5a623;letter-spacing:3px}
+.srGoogle .gStars{font-size:30px;color:#86681a;letter-spacing:3px}
 /* ================= revision 5 ================= */
 body.sr .srSearch{position:sticky;top:var(--hdrH,108px);z-index:45}
 body.sr .srSearch .panel{box-shadow:0 12px 30px rgba(10,37,64,.12)}
@@ -801,7 +802,7 @@ body.sr #majChatBtn{display:flex}
  </aside>
 </div>
 <!-- ================= SHOWROOM ================= -->
-<section id="view-showroom">
+<main id="view-showroom">
  <div class="srTopBanner" id="srTopBanner" style="display:none"></div>
  <h1 class="srH1">Majestic Cars — New &amp; Used Cars, Car Financing &amp; Live Auctions in Arad, Bahrain</h1>
  <div class="srHero"><div class="srHeroTrack"><div class="srHeroBox" id="srSlides"></div>
@@ -898,10 +899,10 @@ body.sr #majChatBtn{display:flex}
  <div class="srSec" id="srCalcSec"><div class="srSecHead"><h2>Finance calculator</h2><span class="muted">Estimate your monthly instalment</span></div>
   <div class="panel" style="margin-top:12px"><div class="srCalc">
    <div>
-    <div class="fld"><label>Car price (BD) <output id="calcPriceOut">10,000</output></label><input type="range" id="calcPrice" min="3000" max="40000" step="100" value="10000" oninput="srCalc()"></div>
-    <div class="fld"><label>Down payment (BD) <output id="calcDownOut">0</output></label><input type="range" id="calcDown" min="0" max="20000" step="100" value="0" oninput="srCalc()"></div>
-    <div class="fld"><label>Profit rate (%) <output id="calcRateOut">5%</output></label><input type="range" id="calcRate" min="0" max="12" step="0.25" value="5" oninput="srCalc()"></div>
-    <div class="fld"><label>Period (years) <output id="calcYearsOut">5 years</output></label><input type="range" id="calcYears" min="1" max="7" step="1" value="5" oninput="srCalc()"></div>
+    <div class="fld"><label>Car price (BD) <output id="calcPriceOut">10,000</output></label><input aria-label="Car price (BD)" type="range" id="calcPrice" min="3000" max="40000" step="100" value="10000" oninput="srCalc()"></div>
+    <div class="fld"><label>Down payment (BD) <output id="calcDownOut">0</output></label><input aria-label="Down payment (BD)" type="range" id="calcDown" min="0" max="20000" step="100" value="0" oninput="srCalc()"></div>
+    <div class="fld"><label>Profit rate (%) <output id="calcRateOut">5%</output></label><input aria-label="Interest rate (%)" type="range" id="calcRate" min="0" max="12" step="0.25" value="5" oninput="srCalc()"></div>
+    <div class="fld"><label>Period (years) <output id="calcYearsOut">5 years</output></label><input aria-label="Loan term (years)" type="range" id="calcYears" min="1" max="7" step="1" value="5" oninput="srCalc()"></div>
    </div>
    <div class="srCalcRes"><div style="font-size:13px;opacity:.85">Estimated monthly instalment</div>
     <div class="big" id="calcMonthly">—</div>
@@ -978,9 +979,9 @@ body.sr #majChatBtn{display:flex}
    </div>
    <div class="panel srForm" style="margin:0"><h3 style="margin-top:0">Send us a message</h3>
     <p class="muted">Tell us what you're looking for — we reply on WhatsApp.</p>
-    <input id="cfName" placeholder="Your name" autocomplete="name">
-    <input id="cfPhone" placeholder="Phone number" inputmode="tel" autocomplete="tel">
-    <textarea id="cfMsg" rows="5" placeholder="Message — e.g. I'm looking for a Toyota Camry 2026 with financing"></textarea>
+    <input aria-label="Your name" id="cfName" placeholder="Your name" autocomplete="name">
+    <input aria-label="Phone number" id="cfPhone" placeholder="Phone number" inputmode="tel" autocomplete="tel">
+    <textarea aria-label="Message — e.g. I'm looking for a Toyota Camry 2026 with financing" id="cfMsg" rows="5" placeholder="Message — e.g. I'm looking for a Toyota Camry 2026 with financing"></textarea>
     <button class="btn gold" style="width:100%" onclick="srContactSend()">Send via WhatsApp</button>
     <p class="muted" style="font-size:12.5px">This opens WhatsApp with your message ready — nothing is sent until you press send there.</p>
    </div>
@@ -1012,18 +1013,18 @@ body.sr #majChatBtn{display:flex}
  <div><b>Popular cars:</b> <a href="/cars/toyota-corolla-16-2026/">Toyota Corolla</a> · <a href="/cars/toyota-land-cruiser-2026/">Toyota Land Cruiser</a> · <a href="/cars/nissan-patrol-xe-2026/">Nissan Patrol</a> · <a href="/cars/haval-h9-2027/">Haval H9</a> · <a href="/cars/kia-seltos-2026/">Kia Seltos</a> · <a href="/cars/hyundai-tucson-2026/">Hyundai Tucson</a> · <a href="/cars/toyota-camry-le-2026/">Toyota Camry</a> · <a href="/cars/kia-sportage-2026/">Kia Sportage</a></div>
  <div dir="rtl" lang="ar"><b>بالعربية:</b> <a href="/ar/brands/toyota/">سيارات Toyota</a> · <a href="/ar/brands/nissan/">سيارات Nissan</a> · <a href="/ar/brands/hyundai/">سيارات Hyundai</a> · <a href="/ar/brands/kia/">سيارات Kia</a> · <a href="/ar/brands/mg/">سيارات MG</a></div></div>
 </div>
- <div class="srBuildBar">BUILD v2026.12.23-26</div>
+ <div class="srBuildBar">BUILD v2026.12.23-27</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a>
 <a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
 <div id="srCmpBar"><span id="srCmpTxt"></span><button class="btn gold" onclick="srOpenPage('compare')">Compare now</button>
 <button class="btn lineB" onclick="srCompareClear()">Clear</button></div>
-</section>
+</main>
 
 <!-- revision 5: lightbox / install hint / back-to-top -->
 <div class="srLb" id="srLb" aria-hidden="true">
  <div class="srLbTop"><span id="srLbCount"></span><div class="srLbBtns"><button id="srLbZoomBtn" onclick="srLbZoom()">🔍 Zoom</button><button id="srLbCloseBtn" onclick="srLbClose()">✕ Close</button></div></div>
- <div class="srLbStage" id="srLbStage"><img id="srLbImg" alt=""><button class="srLbNav prev" onclick="srLbNav(-1)" aria-label="Previous">‹</button><button class="srLbNav next" onclick="srLbNav(1)" aria-label="Next">›</button></div>
+ <div class="srLbStage" id="srLbStage"><img id="srLbImg" alt="Car photo — Majestic Cars"><button class="srLbNav prev" onclick="srLbNav(-1)" aria-label="Previous">‹</button><button class="srLbNav next" onclick="srLbNav(1)" aria-label="Next">›</button></div>
  <div class="srLbCap" id="srLbCap"></div>
 </div>
 <div class="srA2HS" id="srA2HS"><span id="srA2HSTxt"></span><button class="go" id="srA2HSGo" onclick="srA2HSInstall()">Add</button><button class="x" onclick="srA2HSOff()" aria-label="Dismiss">✕</button></div>
@@ -1046,9 +1047,9 @@ body.sr #majChatBtn{display:flex}
 
 <div id="srPrintSheet"></div>
 <section id="view-home">
- <main>
+ <main id="aucMain" hidden>
   <div class="searchBox"><span class="sIcon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span>
-   <input id="q" oninput="onSearch()" placeholder="Search a plate number or car…" autocomplete="off">
+   <input aria-label="Search a plate number or car…" id="q" oninput="onSearch()" placeholder="Search a plate number or car…" autocomplete="off">
    <button class="sClear" id="qClear" onclick="clearSearch()" aria-label="Clear search">✕</button></div>
   <div id="me"></div>
   <div class="chipsRow" id="tabs">
@@ -1068,7 +1069,7 @@ body.sr #majChatBtn{display:flex}
  </main>
 </section>
 
-<main id="subMain" class="hidden" style="padding-top:16px">
+<main id="subMain" class="hidden" hidden style="padding-top:16px">
  <div id="meSub"></div>
  <section id="view-account" class="hidden">
   <div class="panel" id="authPanel"><h2 data-i="accountDeposit">Account + fixed deposit</h2>
@@ -1078,36 +1079,36 @@ body.sr #majChatBtn{display:flex}
    </div>
    <div id="loginForm">
     <label data-i="emailLbl">Email</label>
-    <input id="liEmail" type="email" placeholder="Email" inputmode="email" autocomplete="email">
+    <input aria-label="Email" id="liEmail" type="email" placeholder="Email" inputmode="email" autocomplete="email">
     <label data-i="passLbl">Password</label>
-    <div class="passWrap"><input id="liPass" type="password" placeholder="Password" autocomplete="current-password">
+    <div class="passWrap"><input aria-label="Password" id="liPass" type="password" placeholder="Password" autocomplete="current-password">
      <button type="button" class="eye" onclick="togglePass('liPass',this)" aria-label="Show or hide password">👁</button></div>
     <label>CPR</label>
-    <input id="liCpr" placeholder="CPR (9 digits)" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter')login()">
+    <input aria-label="CPR (9 digits)" id="liCpr" placeholder="CPR (9 digits)" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter')login()">
     <div id="liErr" class="bad authErr"></div>
     <button class="btn primary" style="width:100%" onclick="login()" data-i="login">Log in</button>
     <p class="muted" style="font-size:13px;margin-top:8px" data-i="loginNote">Log in with the email, password and CPR you registered with. New here? Tap "Create account" above.</p>
     <details style="margin-top:14px"><summary data-i="forgot">Forgot password?</summary>
      <p class="muted" data-i="forgotText">Ask Majestic on WhatsApp for a 6-digit reset code, then enter it here.</p>
-     <input id="resetPhone" placeholder="Phone"><input id="resetCode" placeholder="6-digit code" inputmode="numeric">
-     <input id="resetPass" type="password" placeholder="New password">
+     <input aria-label="Phone" id="resetPhone" placeholder="Phone"><input aria-label="6-digit code" id="resetCode" placeholder="6-digit code" inputmode="numeric">
+     <input aria-label="New password" id="resetPass" type="password" placeholder="New password">
      <button class="ghostd" onclick="resetPassword()" data-i="reset">Reset password</button></details>
    </div>
    <div id="signupForm" class="hidden">
     <label data-i="nameLbl">Full name</label>
-    <input id="suName" placeholder="Full name" autocomplete="name">
+    <input aria-label="Full name" id="suName" placeholder="Full name" autocomplete="name">
     <label>CPR</label>
-    <input id="suCpr" placeholder="CPR (9 digits)" inputmode="numeric">
+    <input aria-label="CPR (9 digits)" id="suCpr" placeholder="CPR (9 digits)" inputmode="numeric">
     <label data-i="phoneLbl">Phone (WhatsApp)</label>
-    <input id="suPhone" placeholder="Phone (WhatsApp)" inputmode="tel" autocomplete="tel">
+    <input aria-label="Phone (WhatsApp)" id="suPhone" placeholder="Phone (WhatsApp)" inputmode="tel" autocomplete="tel">
     <label data-i="emailLbl">Email</label>
-    <input id="suEmail" type="email" placeholder="Email" inputmode="email" autocomplete="email">
+    <input aria-label="Email" id="suEmail" type="email" placeholder="Email" inputmode="email" autocomplete="email">
     <label data-i="passLbl">Password</label>
-    <div class="passWrap"><input id="suPass" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" oninput="passHint()">
+    <div class="passWrap"><input aria-label="Password (min 6 characters)" id="suPass" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" oninput="passHint()">
      <button type="button" class="eye" onclick="togglePass('suPass',this)" aria-label="Show or hide password">👁</button></div>
     <div id="passHint" class="muted" style="font-size:12.5px;min-height:16px"></div>
     <label data-i="pass2Lbl">Confirm password</label>
-    <div class="passWrap"><input id="suPass2" type="password" placeholder="Confirm password" autocomplete="new-password" onkeydown="if(event.key==='Enter')signup()">
+    <div class="passWrap"><input aria-label="Confirm password" id="suPass2" type="password" placeholder="Confirm password" autocomplete="new-password" onkeydown="if(event.key==='Enter')signup()">
      <button type="button" class="eye" onclick="togglePass('suPass2',this)" aria-label="Show or hide password">👁</button></div>
     <label data-i="chooseDeposit">Fixed deposit (BenefitPay, confirmed by Majestic before bidding)</label>
     <div class="tierCards" id="tierCards">
@@ -1115,7 +1116,7 @@ body.sr #majChatBtn{display:flex}
      <button type="button" class="tierCard" data-v="200" onclick="pickTier(200)">200 BD<small data-i="tier2">Most popular</small></button>
      <button type="button" class="tierCard" data-v="500" onclick="pickTier(500)">500 BD<small data-i="tier3">Premium lots</small></button>
     </div>
-    <select id="deposit" class="hidden"><option value="100">100 BD</option><option value="200">200 BD</option><option value="500">500 BD</option></select>
+    <select aria-label="Deposit amount (BD)" id="deposit" class="hidden"><option value="100">100 BD</option><option value="200">200 BD</option><option value="500">500 BD</option></select>
     <div id="suErr" class="bad authErr"></div>
     <button class="btn primary" style="width:100%" onclick="signup()" data-i="create">Create account</button>
     <p class="muted" style="font-size:13px;margin-top:8px" data-i="signupNote">Creating your account signs you in automatically. Bidding unlocks once Majestic confirms your deposit.</p>
@@ -1134,34 +1135,34 @@ body.sr #majChatBtn{display:flex}
 
  <section id="view-owner" class="hidden">
   <div class="panel"><h2>Owner admin — Majestic only</h2>
-   <div id="ownerLock"><input id="pin" type="password" placeholder="Owner PIN" inputmode="numeric">
+   <div id="ownerLock"><input aria-label="Owner PIN" id="pin" type="password" placeholder="Owner PIN" inputmode="numeric">
    <button class="btn" onclick="ownerLogin()">Unlock</button></div>
    <div id="ownerBody" class="hidden">
     <div class="pay"><b>Publish checklist</b><div id="checklist" class="muted"></div></div>
     <h3 id="lotFormTitle">Add lot (owner only — customers cannot sell)</h3>
     <input type="hidden" id="editLotId">
-    <div class="row"><select id="ltype" onchange="lotTypeUI()"><option value="plate">Plate</option><option value="car">Car</option></select>
-    <input id="ltitle" placeholder="Title e.g. Bahrain Plate 606066 / Toyota Corolla 2026"></div>
-    <textarea id="ldetails" placeholder="Description"></textarea>
+    <div class="row"><select aria-label="Listing type" id="ltype" onchange="lotTypeUI()"><option value="plate">Plate</option><option value="car">Car</option></select>
+    <input aria-label="Title e.g. Bahrain Plate 606066 / Toyota Corolla 2026" id="ltitle" placeholder="Title e.g. Bahrain Plate 606066 / Toyota Corolla 2026"></div>
+    <textarea aria-label="Description" id="ldetails" placeholder="Description"></textarea>
     <div id="carFields" class="hidden">
-     <div class="row"><input id="lyear" placeholder="Year"><input id="lmileage" placeholder="Mileage km"></div>
-     <div class="row"><input id="lcondition" placeholder="Condition"><input id="laccidents" placeholder="Accidents"></div>
-     <input id="lservice" placeholder="Service history">
+     <div class="row"><input aria-label="Year" id="lyear" placeholder="Year"><input aria-label="Mileage km" id="lmileage" placeholder="Mileage km"></div>
+     <div class="row"><input aria-label="Condition" id="lcondition" placeholder="Condition"><input aria-label="Accidents" id="laccidents" placeholder="Accidents"></div>
+     <input aria-label="Service history" id="lservice" placeholder="Service history">
     </div>
-    <div id="plateFields"><input id="lplateType" placeholder="Plate type (e.g. Bahrain private)"></div>
+    <div id="plateFields"><input aria-label="Plate type (e.g. Bahrain private)" id="lplateType" placeholder="Plate type (e.g. Bahrain private)"></div>
     <label>Photos — upload JPG / PNG files (first photo is the cover, max 8)</label>
-    <input id="lphotoFiles" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple onchange="lotPhotos(event)">
+    <input aria-label="Lot photos" id="lphotoFiles" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple onchange="lotPhotos(event)">
     <div id="lphotoGrid" class="photoGrid"></div>
     <p class="muted" id="lphotoNote">Tap “Make cover” to choose the cover photo. Photos are resized automatically.</p>
-    <div class="row"><input id="lopen" type="number" placeholder="Opening BD"><input id="lincrement" type="number" value="50" placeholder="Increment BD"></div>
-    <div class="row"><input id="lreserve" type="number" placeholder="Reserve BD (hidden, 0=none)"><input id="lbuynow" type="number" placeholder="Buy now BD (0=none)"></div>
-    <label>Ends in (days)</label><input id="ldays" type="number" value="3">
+    <div class="row"><input aria-label="Opening BD" id="lopen" type="number" placeholder="Opening BD"><input aria-label="Increment BD" id="lincrement" type="number" value="50" placeholder="Increment BD"></div>
+    <div class="row"><input aria-label="Reserve BD (hidden, 0=none)" id="lreserve" type="number" placeholder="Reserve BD (hidden, 0=none)"><input aria-label="Buy now BD (0=none)" id="lbuynow" type="number" placeholder="Buy now BD (0=none)"></div>
+    <label>Ends in (days)</label><input aria-label="Auction duration (days)" id="ldays" type="number" value="3">
     <div class="row"><button class="btn" onclick="saveLot()">Save lot</button><button class="ghostd" onclick="clearLotForm()">Clear / new</button></div>
     <h3>Settings</h3>
-    <label>Payment deadline (hours)</label><input id="deadline" type="number" placeholder="Payment deadline hours">
-    <input id="iban" placeholder="BenefitPay IBAN">
+    <label>Payment deadline (hours)</label><input aria-label="Payment deadline hours" id="deadline" type="number" placeholder="Payment deadline hours">
+    <input aria-label="BenefitPay IBAN" id="iban" placeholder="BenefitPay IBAN">
     <label>BenefitPay QR — upload JPG / PNG file</label>
-    <input id="qrFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="qrUpload(event)">
+    <input aria-label="BenefitPay QR image" id="qrFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="qrUpload(event)">
     <div id="qrPreview"></div>
     <button class="btn" onclick="saveSettings()">Save settings</button>
     <div id="ownerData"></div>
@@ -1208,10 +1209,10 @@ body.sr #majChatBtn{display:flex}
 
 <!-- filters sheet -->
 <div class="sheet" id="filterSheet" role="dialog" aria-label="Filters">
- <div class="grab"></div><button class="x" onclick="closeSheets()">✕</button>
+ <div class="grab"></div><button class="x" onclick="closeSheets()" aria-label="Close">✕</button>
  <h2 data-i="filters">Filters</h2>
  <label data-i="sortBy">Sort by</label>
- <select id="sort">
+ <select aria-label="Sort by" id="sort">
   <option value="ending">Ending soonest</option><option value="priceAsc">Price: low → high</option>
   <option value="priceDesc">Price: high → low</option><option value="bids">Most bids</option><option value="newest">Newest</option>
  </select>
@@ -1224,14 +1225,14 @@ body.sr #majChatBtn{display:flex}
   <button data-ft="ended" onclick="pickFType('ended')" data-i="ended">Ended</button>
  </div>
  <label data-i="priceRange">Price range (BHD)</label>
- <div class="row"><input id="fMin" type="number" inputmode="numeric" placeholder="Min"><input id="fMax" type="number" inputmode="numeric" placeholder="Max"></div>
+ <div class="row"><input aria-label="Min" id="fMin" type="number" inputmode="numeric" placeholder="Min"><input aria-label="Max" id="fMax" type="number" inputmode="numeric" placeholder="Max"></div>
  <div class="row" style="margin-top:12px"><button class="btn primary" onclick="applyFilters()" data-i="apply">Apply filters</button>
  <button class="ghostd narrow" onclick="clearFilters()" data-i="clear">Clear</button></div>
 </div>
 
 <!-- how to deposit & bid sheet -->
 <div class="sheet" id="howSheet" role="dialog" aria-label="How to deposit and bid">
- <div class="grab"></div><button class="x" onclick="closeSheets()">✕</button>
+ <div class="grab"></div><button class="x" onclick="closeSheets()" aria-label="Close">✕</button>
  <h2 data-i="howBtn">How to deposit &amp; bid</h2>
  <div class="steps" id="howStepsSheet"></div>
  <div class="tierChips" style="margin:14px 0 4px"><span>100 BD</span>
@@ -1244,7 +1245,7 @@ body.sr #majChatBtn{display:flex}
 
 <!-- bid / buy-now confirm -->
 <div class="sheet" id="confirmSheet" role="dialog" aria-label="Confirm">
- <div class="grab"></div><button class="x" onclick="closeSheets()">✕</button>
+ <div class="grab"></div><button class="x" onclick="closeSheets()" aria-label="Close">✕</button>
  <h2 id="confirmTitle">Confirm your bid</h2>
  <div id="confirmBody"></div>
  <div class="row" style="margin-top:16px"><button class="btn primary" id="confirmBtn" onclick="confirmPlace()"></button>
@@ -1252,7 +1253,7 @@ body.sr #majChatBtn{display:flex}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-26" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
+<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-27" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
 <script>
 let S=null,filter='all',ar=(function(){const s=localStorage.getItem('ma_lang');if(s!==null)return s==='ar';return /^ar/i.test(navigator.language||'')})(),deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1291,7 +1292,7 @@ const L=(en,arTxt)=>ar?arTxt:en;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add('hidden'),3800)}
 let curView='home';
 function go(v){curView=v;['home','account','rules','owner'].forEach(x=>{const el=$('view-'+x);if(el)el.classList.toggle('hidden',x!==v)});
-  $('subMain').classList.toggle('hidden',v==='home');window.scrollTo({top:0,behavior:'smooth'});
+  $('subMain').classList.toggle('hidden',v==='home');if(!document.body.classList.contains('sr')){const _am2=$('aucMain');if(_am2)_am2.hidden=v!=='home';const _sm2=$('subMain');if(_sm2)_sm2.hidden=v==='home'}window.scrollTo({top:0,behavior:'smooth'});
   if(S){meSig='';renderMe()}
   if(v==='account'&&S&&S.user)api('/api/notifications/seen',{}).catch(()=>{})}
 function scrollToLots(){$('allHead').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -1430,7 +1431,7 @@ function renderMe(){const u=S.user;
    <span>KYC</span><b>${u.verified?L('Verified ✓','موثّق ✓'):L('Pending Majestic verification','بانتظار توثيق المعرض')}</b></div>
    ${u.needsCpr?`<div class="pay"><b>${L('One last step: add your CPR','خطوة أخيرة: أضف رقم بطاقتك')}</b>
     <p class="muted">${L('Your account was created before CPR sign-in. Add your 9-digit CPR now — from now on you log in with email + password + CPR.','حسابك انفتح قبل دخول البطاقة. أضف رقم بطاقتك (9 أرقام) — من اليوم تسجل دخولك بالإيميل + كلمة السر + البطاقة.')}</p>
-    <div class="row"><input id="cprSet" placeholder="CPR (9 digits)" inputmode="numeric"><button class="btn narrow" onclick="setCpr()">${L('Save CPR','حفظ البطاقة')}</button></div></div>`:''}
+    <div class="row"><input aria-label="CPR (9 digits)" id="cprSet" placeholder="CPR (9 digits)" inputmode="numeric"><button class="btn narrow" onclick="setCpr()">${L('Save CPR','حفظ البطاقة')}</button></div></div>`:''}
    <p class="muted">${L('To change your deposit tier, contact Majestic on WhatsApp.','لتغيير مبلغ التأمين، كلمنا واتساب.')}</p>
    ${S.wins.length?`<h3>${L('Won lots','معروض فزت فيه')}</h3><p class="muted">${L('Pay the amount due by BenefitPay before the deadline, then WhatsApp Majestic to arrange the transfer.','ادفع المبلغ المستحق عبر BenefitPay قبل الموعد، وبعدها كلمنا واتساب لترتيب النقل.')}</p>`:''}
    ${wins}
@@ -1564,7 +1565,7 @@ function bidBoxHtml(l){const min=minBidOf(l),u=S.user;
    ${l.leading?`<p class="ok" style="margin:4px 0">${L('You are leading. To raise your bid, enter more than the current price.','أنت الأول. عشان ترفع مزايدتك، ادخل أكثر من السعر الحالي.')}</p>`
      :l.outbid?`<p class="bad" style="margin:4px 0">${L('You have been outbid — bid more than the current price to lead again.','تجاوزوك — زايد أكثر من السعر الحالي عشان ترجع الأول.')}</p>`:''}
    <label>${L('Your bid (BHD)','مزايدتك (دينار)')}</label>
-   <input id="bid${l.id}" type="number" inputmode="numeric" step="1" min="${min}" placeholder="${min}"
+   <input aria-label="Your bid amount (BD)" id="bid${l.id}" type="number" inputmode="numeric" step="1" min="${min}" placeholder="${min}"
      oninput="bidCalc(${l.id})" onkeydown="if(event.key==='Enter'){event.preventDefault();bid(${l.id})}">
    <div class="quickChips">
     ${[0,50,100,500].map(n=>`<button type="button" onclick="quickBid(${l.id},${min+n})">${n===0?L('Minimum','الحد الأدنى')+' · ':''}${money(min+n)} BD</button>`).join('')}
@@ -1605,7 +1606,7 @@ function openDetail(id,keepGallery){const l=lotById(id);if(!l)return;
    <div class="gallery">${mediaHtml(l,true)}
     ${isNew(l)&&l.status==='live'?`<span class="newBadge" style="top:64px">${L('NEW','جديد')}</span>`:''}
    </div>
-   ${imgs.length>1?`<div class="thumbs">${imgs.map((im,i)=>`<img src="${esc(im)}" class="${i===galleryIdx?'on':''}" onclick="setGallery(${i})" alt="">`).join('')}</div>`:''}
+   ${imgs.length>1?`<div class="thumbs">${imgs.map((im,i)=>`<img src="${esc(im)}" class="${i===galleryIdx?'on':''}" onclick="setGallery(${i})" alt="${esc(l.title)} photo ${i+1}">`).join('')}</div>`:''}
    <div class="detailBody">
     <div class="metaRow"><span class="pill ${l.status==='live'?'ok':'grey'}">${l.status==='live'?'<span class="liveDot">●</span> '+L('LIVE','حي'):esc(l.status.toUpperCase())}</span>
      <span class="pill">${l.type==='car'?L('Car','سيارة'):L('Plate','لوحة')}</span>
@@ -1971,7 +1972,7 @@ function srCar(id){return SR_CARS.find(c=>c.id===id)}
 function srWaLink(c){const n=c.cond==='New'?SR_WA_NEW:SR_WA_USED;
  const msg=srLang==='ar'?('مرحباً الفخامة للسيارات، أنا مهتم بسيارة '+c.brand+' '+c.model+' '+c.year+' ('+c.trim+'). كم السعر؟'):('Hi Majestic Cars, I am interested in the '+c.brand+' '+c.model+' '+c.year+' ('+c.trim+'). What is the price?');
  return n+'?text='+encodeURIComponent(msg)}
-function srCard(c){const lg=(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img src="${esc(SR_LOGOS[c.brand])}" alt="" loading="lazy" onerror="this.remove()">`:'';return `<article class="srCard" onclick="srOpenDetail('${c.id}')" tabindex="0">
+function srCard(c){const lg=(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img src="${esc(SR_LOGOS[c.brand])}" alt="${esc(c.brand)} logo" loading="lazy" onerror="this.remove()">`:'';return `<article class="srCard" onclick="srOpenDetail('${c.id}')" tabindex="0">
  <div class="media"><img class="main" decoding="async" src="${esc(srW(c.imgs[0],900))}" alt="${esc(c.brand+' '+c.model)}" loading="lazy" onerror="this.style.display='none'">
  <button class="srFav" data-fav="${c.id}" onclick="event.stopPropagation();srToggleFav('${c.id}')" aria-label="Save to favourites">${srFavs.includes(c.id)?'❤️':'🤍'}</button>
  ${c.stock==='request'?'<span class="badgeReq">'+B('On request','عند الطلب')+'</span>':'<span class="badgeAvail">'+B('Available','متوفرة')+'</span>'}${c.cond==='New'?'<span class="badgeNew">'+B('NEW','جديدة')+'</span>':''}</div>
@@ -2032,7 +2033,7 @@ let srDetailCar=null,srGalIdx=0,srGalImgs=[];
 function srGalCap(i,c){const u=srGalImgs[i];const idx=u?c.imgs.indexOf(u):-1;const cap=(idx>=0&&c.caps)?c.caps[idx]:null;
  if(cap)return srLang==='ar'?(SR_CAP_AR[cap]||cap):cap;return B('Exterior view','الخارجية')}
 function srSetGallery(c,gal){srGalImgs=gal.slice();srGalIdx=0;const m=$('srGMain');if(m)m.src=srW(srGalImgs[0]||'',1400);
- const th=document.querySelector('.srGalThumbs');if(th)th.innerHTML=srGalImgs.map((im,i)=>`<img src="${esc(srW(im,300))}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="" loading="lazy" decoding="async">`).join('');
+ const th=document.querySelector('.srGalThumbs');if(th)th.innerHTML=srGalImgs.map((im,i)=>`<img src="${esc(srW(im,300))}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="${esc(srDetailCar.brand+' '+srDetailCar.model)} photo ${i+1}" loading="lazy" decoding="async">`).join('');
  const cap=$('srGalCap');if(cap)cap.textContent=srGalCap(0,c)}
 function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=0;srGalImgs=c.imgs.slice();
  const chips=[B(c.specs['Fuel economy']+' fuel economy','استهلاك الوقود '+c.specs['Fuel economy']),B(c.specs.Seats+' seats',c.specs.Seats+' مقاعد'),c.specs.Wheels,c.specs.Transmission,c.specs.Drivetrain,B('Cruise control: Available','مثبت السرعة: متوفر'),B('Smart entry: Available','الدخول الذكي: متوفر'),B('Daytime running lights: LED','إضاءة نهارية: LED'),B('Year: '+c.year,'السنة: '+c.year)].filter(x=>x&&x.indexOf('undefined')!==0);
@@ -2042,9 +2043,9 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  $('srDetailBody').innerHTML=`<div class="gallery"><img class="gMain" id="srGMain" decoding="async" src="${esc(srW(c.imgs[0],1400))}" alt="${esc(c.brand+' '+c.model)}" onclick="srLbOpen(srGalIdx)"><button class="srFsBtn" onclick="srLbOpen(srGalIdx)">${B('⤢ Fullscreen','⤢ ملء الشاشة')}</button></div>
  <div class="srGalCap" id="srGalCap">${srGalCap(0,c)}</div>
  ${c.stock==='request'&&c.imgs.some(u=>String(u).indexOf('wikimedia')>=0)?`<div class="muted" style="font-size:12px;margin-top:2px">${B('Photos via Wikimedia Commons — shared under CC licences by their contributors.','الصور عبر ويكيميديا كومنز — منشورة برخص المشاع الإبداعي من مساهميها.')}</div>`:''}
- <div class="srGalThumbs">${srGalImgs.map((im,i)=>`<img src="${esc(srW(im,300))}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="" loading="lazy" decoding="async">`).join('')}</div>
+ <div class="srGalThumbs">${srGalImgs.map((im,i)=>`<img src="${esc(srW(im,300))}" class="${i===0?'on':''}" onclick="srGal(${i})" alt="${esc(c.brand+' '+c.model)} photo ${i+1}" loading="lazy" decoding="async">`).join('')}</div>
  <div class="detailBody"><div class="srCrumb"><a onclick="srCloseDetail();srClosePage()">${B('Home','الرئيسية')}</a> › <a onclick="srCloseDetail();srOpenPage('brand:${esc(c.brand)}')">${esc(c.brand)}</a> › ${esc(c.model)} ${c.year}</div>
- <h2>${(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img class="detailLogo" src="${esc(SR_LOGOS[c.brand])}" alt="" onerror="this.remove()">`:''}${esc(srArName(c)||(c.brand.toUpperCase()+' '+c.model.toUpperCase()+' '+c.trim+' '+c.year))} ${c.stock==='request'?'<span class="pill req">'+B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك')+'</span>':'<span class="pill ok">'+B('Available','متوفرة')+'</span>'}</h2>
+ <h2>${(typeof SR_LOGOS!=='undefined'&&SR_LOGOS[c.brand])?`<img class="detailLogo" src="${esc(SR_LOGOS[c.brand])}" alt="${esc(c.brand)} logo" onerror="this.remove()">`:''}${esc(srArName(c)||(c.brand.toUpperCase()+' '+c.model.toUpperCase()+' '+c.trim+' '+c.year))} ${c.stock==='request'?'<span class="pill req">'+B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك')+'</span>':'<span class="pill ok">'+B('Available','متوفرة')+'</span>'}</h2>
  <div class="metaRow">${chips.map(x=>`<span class="pill accent">${esc(x)}</span>`).join('')}</div>
  <div class="srPriceCard"><div><div class="priceLabel">${B('Price','السعر')}</div><div class="cp">${B('Call for Price','اتصل للسعر')}</div>
  <div class="muted">${B('Showroom 17466663 · Zero down payment on selected cars','المعرض 17466663 · بدون دفعة أولى على سيارات مختارة')}</div></div>
@@ -2061,7 +2062,7 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  <h3>${B('Information about this ','معلومات عن ')}${esc(c.model)}</h3><ul class="srInfoList">${c.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <h3 style="margin-top:22px">${B('Details of the car','تفاصيل السيارة')}</h3><ul class="srFeatList">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  ${c.colors&&c.colors.length?`<h3 style="margin-top:22px">${B('Colours','الألوان')}</h3><div class="muted" style="font-size:13px">${B('Choose car colour — interior: ','اختر لون السيارة — الداخلية: ')}${esc(c.interior||'')}</div>
- <div class="srColors">${c.colors.map((col,i)=>`<button class="srSwatch ${i===0?'on':''}" style="background:${col[1]}" title="${esc(col[0])}" onclick="srPickColor(this,'${esc(col[0])}')"></button>`).join('')}</div>
+ <div class="srColors">${c.colors.map((col,i)=>`<button class="srSwatch ${i===0?'on':''}" style="background:${col[1]}" title="${esc(col[0])}" aria-label="${esc(col[0])}" onclick="srPickColor(this,'${esc(col[0])}')"></button>`).join('')}</div>
  <div class="muted" id="srColorName" style="font-size:13.5px;font-weight:700;color:var(--navy)">${esc(srArColor(c,c.colors[0][0]))}</div>
  <div class="muted" id="srColorNote" style="font-size:12.5px"></div>`:''}
  <h3 style="margin-top:22px">${B('Catalog','الكتالوج')}</h3>
@@ -2076,7 +2077,7 @@ function srOpenDetail(id){const c=srCar(id);if(!c)return;srDetailCar=c;srGalIdx=
  <div id="srTabSpec"><div class="spec">${specRows}</div></div>
  <div id="srTabFeat" class="hidden"><ul class="srFeatList">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
  <div class="srTrade"><h3 style="margin:0 0 4px">${B('Trade in your car toward this one','استبدل سيارتك الحالية بهذه')}</h3><p class="muted" style="margin:0 0 10px;font-size:13px">${B('Tell us about your current car — we value it at the showroom and put its value toward this car.','حدثنا عن سيارتك الحالية — نقيمها في المعرض ونحتسب قيمتها ضمن هذه السيارة.')}</p>
- <div class="row"><input id="tiModel" placeholder="${B('Your car — make & model','سيارتك — النوع والموديل')}"><input id="tiYear" inputmode="numeric" placeholder="${B('Year','سنة الصنع')}"><input id="tiMiles" inputmode="numeric" placeholder="${B('Mileage (km)','الممشى (كم)')}"></div>
+ <div class="row"><input aria-label="Your car — make & model" id="tiModel" placeholder="${B('Your car — make & model','سيارتك — النوع والموديل')}"><input aria-label="Year" id="tiYear" inputmode="numeric" placeholder="${B('Year','سنة الصنع')}"><input aria-label="Mileage (km)" id="tiMiles" inputmode="numeric" placeholder="${B('Mileage (km)','الممشى (كم)')}"></div>
  <button class="btn gold" style="margin-top:10px" onclick="srTradeSend()">${B('Get my valuation on WhatsApp','احصل على تقييمي عبر واتساب')}</button></div>
  <h3 style="margin-top:22px">${B('Questions','أسئلة شائعة')}</h3><div class="srFaq">
  <details><summary>${B('What is included with every car?','ما المشمول مع كل سيارة؟')}</summary><p class="muted">${B('Every car comes with our standard package included: registration, Gold Insurance, window tinting (10-year warranty), nano ceramic (warranty valid as long as the nano is serviced with the showroom every 6 months), underseal (25-year warranty) and a special gift from the showroom.','كل سيارة تأتي مع باقتنا القياسية مشمولة: تسجيل المركبة، تأمين ذهبي، تظليل النوافذ (ضمان 10 سنوات)، نانو سيراميك (الضمان ساري ما دامت صيانة النانو تتم لدينا كل 6 أشهر)، حماية ضد الصدأ / أندرسيل (ضمان 25 سنة)، وهدية خاصة من المعرض.')}</p></details>
@@ -2225,11 +2226,11 @@ function srFinancePage(){const names=SR_CARS.map(c=>c.brand+' '+c.model+' '+c.ye
  srPageShow('Finance application',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Finance application','طلب التمويل')}</div>
  <div class="srBanner"><h2>${B('Apply for car financing','قدّم على تمويل سيارة')}</h2><p>${B('Fill this in and we continue on WhatsApp — zero down payment on selected cars, installments up to 7 years, same-day bank approval, subject to bank approval.','عبّئ البيانات وسنكمل معك عبر واتساب — بدون دفعة أولى على سيارات مختارة، أقساط حتى 7 سنوات، موافقة بنكية في نفس اليوم، حسب موافقة البنك.')}</p></div>
  <div class="panel srForm2">
-  <label>${B('Full name','الاسم الكامل')}</label><input id="ffName" autocomplete="name">
-  <label>${B('Phone number','رقم الهاتف')}</label><input id="ffPhone" inputmode="tel" autocomplete="tel">
-  <label>${B('Employer','جهة العمل')}</label><input id="ffEmp" autocomplete="organization">
-  <label>${B('Monthly salary (BD)','الراتب الشهري (د.ب)')}</label><input id="ffSal" inputmode="numeric">
-  <label>${B('Car of interest','السيارة المطلوبة')}</label><input id="ffCar" list="srCarNames" value="${esc(srFinancePreset||'')}">
+  <label>${B('Full name','الاسم الكامل')}</label><input aria-label="Full name" id="ffName" autocomplete="name">
+  <label>${B('Phone number','رقم الهاتف')}</label><input aria-label="Phone number" id="ffPhone" inputmode="tel" autocomplete="tel">
+  <label>${B('Employer','جهة العمل')}</label><input aria-label="Employer" id="ffEmp" autocomplete="organization">
+  <label>${B('Monthly salary (BD)','الراتب الشهري (د.ب)')}</label><input aria-label="Monthly salary (BD)" id="ffSal" inputmode="numeric">
+  <label>${B('Car of interest','السيارة المطلوبة')}</label><input aria-label="Car you want" id="ffCar" list="srCarNames" value="${esc(srFinancePreset||'')}">
   <datalist id="srCarNames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
   <button class="btn gold" style="width:100%;margin-top:18px" onclick="srFinanceSend()">${B('Send application via WhatsApp','إرسال الطلب عبر واتساب')}</button>
   <p class="muted" style="font-size:12.5px">${B('This opens WhatsApp with your application ready — nothing is sent until you press send there. A copy of your application is also saved by Majestic Cars so our team can follow up with you.','سيفتح واتساب وطلبك جاهز — لا يُرسل شيء حتى تضغط إرسال هناك. تُحفظ أيضاً نسخة من طلبك لدى الفخامة للسيارات ليتابع فريقنا معك.')}</p>
@@ -2248,13 +2249,13 @@ function srSellPage(){
  srPageShow('Sell your car',`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Sell your car','بع سيارتك')}</div>
  <div class="srBanner"><h2>${B('Sell your car to Majestic','بِع سيارتك للفخامة')}</h2><p>${B('Tell us about your car and we will value it for a direct cash purchase — send the details and we continue on WhatsApp.','حدثنا عن سيارتك وسنقيمها لشراء مباشر بالكاش — أرسل البيانات وسنكمل عبر واتساب.')}</p></div>
  <div class="panel srForm2">
-  <label>${B('Full name','الاسم الكامل')}</label><input id="sfName" autocomplete="name">
-  <label>${B('Phone number','رقم الهاتف')}</label><input id="sfPhone" inputmode="tel" autocomplete="tel">
-  <label>${B('Car make & model','نوع السيارة وموديلها')}</label><input id="sfCar" placeholder="${B('e.g. Toyota Land Cruiser GXR','مثال: تويوتا لاند كروزر GXR')}">
-  <label>${B('Year','سنة الصنع')}</label><input id="sfYear" inputmode="numeric">
-  <label>${B('Mileage (km)','الممشى (كم)')}</label><input id="sfMiles" inputmode="numeric">
-  <label>${B('Condition notes','ملاحظات عن الحالة')}</label><textarea id="sfCond" rows="3"></textarea>
-  <label>${B('Photo links (optional)','روابط الصور (اختياري)')}</label><input id="sfPhotos">
+  <label>${B('Full name','الاسم الكامل')}</label><input aria-label="Full name" id="sfName" autocomplete="name">
+  <label>${B('Phone number','رقم الهاتف')}</label><input aria-label="Phone number" id="sfPhone" inputmode="tel" autocomplete="tel">
+  <label>${B('Car make & model','نوع السيارة وموديلها')}</label><input aria-label="e.g. Toyota Land Cruiser GXR" id="sfCar" placeholder="${B('e.g. Toyota Land Cruiser GXR','مثال: تويوتا لاند كروزر GXR')}">
+  <label>${B('Year','سنة الصنع')}</label><input aria-label="Car year" id="sfYear" inputmode="numeric">
+  <label>${B('Mileage (km)','الممشى (كم)')}</label><input aria-label="Mileage (km)" id="sfMiles" inputmode="numeric">
+  <label>${B('Condition notes','ملاحظات عن الحالة')}</label><textarea aria-label="Car condition and notes" id="sfCond" rows="3"></textarea>
+  <label>${B('Photo links (optional)','روابط الصور (اختياري)')}</label><input aria-label="Photos of your car" id="sfPhotos">
   <button class="btn gold" style="width:100%;margin-top:18px" onclick="srSellSend()">${B('Send via WhatsApp','إرسال عبر واتساب')}</button>
   <p class="muted" style="font-size:12.5px">${B('This opens WhatsApp with your car details ready — nothing is sent until you press send there. A copy is also saved by Majestic Cars so our team can follow up with you.','سيفتح واتساب وبيانات سيارتك جاهزة — لا يُرسل شيء حتى تضغط إرسال هناك. تُحفظ أيضاً نسخة لدى الفخامة للسيارات ليتابع فريقنا معك.')}</p>
  </div>`)}
@@ -2287,7 +2288,7 @@ function srSuggest(){const box=$('srSuggest');if(!box)return;const q=($('srQ').v
  if(q.length<2){box.classList.remove('on');box.innerHTML='';return}
  const list=SR_CARS.filter(c=>srMatchQ(c,q)).slice(0,8);
  if(!list.length){box.classList.remove('on');box.innerHTML='';return}
- box.innerHTML=list.map(c=>`<button type="button" onmousedown="srSuggestGo('${c.id}')"><img src="${esc(srW(c.imgs[0],300))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span><span class="sn">${esc(c.brand+' '+c.model)} ${c.year}</span><br><span class="sm">${esc(c.trim)}</span></span><span class="sb ${c.stock==='request'?'req':''}">${c.stock==='request'?B('On request','عند الطلب'):B('Available','متوفرة')}</span></button>`).join('');
+ box.innerHTML=list.map(c=>`<button type="button" onmousedown="srSuggestGo('${c.id}')"><img src="${esc(srW(c.imgs[0],300))}" alt="${esc(c.brand+' '+c.model)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span><span class="sn">${esc(c.brand+' '+c.model)} ${c.year}</span><br><span class="sm">${esc(c.trim)}</span></span><span class="sb ${c.stock==='request'?'req':''}">${c.stock==='request'?B('On request','عند الطلب'):B('Available','متوفرة')}</span></button>`).join('');
  box.classList.add('on')}
 function srSuggestGo(id){const box=$('srSuggest');if(box){box.classList.remove('on');box.innerHTML=''}srOpenDetail(id)}
 document.addEventListener('click',e=>{const box=$('srSuggest');if(box&&box.classList.contains('on')&&!e.target.closest('.srQWrap'))box.classList.remove('on')});
@@ -2309,7 +2310,7 @@ const SR_COLS=[
  {id:'family7',icon:'👨‍👩‍👧‍👦',en:'Family 7-Seaters',ar:'عائلية 7 مقاعد',descEn:'Seven seats and more — room for the whole family and everything they bring.',descAr:'سبعة مقاعد وأكثر — مساحة لكل العائلة وكل ما تحملونه.',test:c=>parseInt((c.specs&&c.specs.Seats)||'0',10)>=7},
  {id:'y2027',icon:'✨',en:'New 2027 Models',ar:'موديلات 2027 الجديدة',descEn:'The newest 2027 models, added as they are released.',descAr:'أحدث موديلات 2027، تُضاف فور صدورها.',test:c=>c.year===2027}];
 function srColCars(col){return SR_CARS.filter(col.test)}
-function srRenderCols(){const el=$('srCols');if(!el)return;el.innerHTML=SR_COLS.map(col=>{const cars=srColCars(col);const img=cars.length?cars[0].imgs[0]:'';return `<div class="srColCard" onclick="srOpenPage('col:${col.id}')">${img?`<img src="${esc(srW(img,900))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}<div class="sc"></div><div class="ct"><b>${col.icon} ${B(col.en,col.ar)}</b><span>${cars.length} ${B('cars','سيارة')}</span></div></div>`}).join('')}
+function srRenderCols(){const el=$('srCols');if(!el)return;el.innerHTML=SR_COLS.map(col=>{const cars=srColCars(col);const img=cars.length?cars[0].imgs[0]:'';return `<div class="srColCard" onclick="srOpenPage('col:${col.id}')">${img?`<img src="${esc(srW(img,900))}" alt="${esc(B(col.en,col.ar))}" loading="lazy" decoding="async" onerror="this.remove()">`:''}<div class="sc"></div><div class="ct"><b>${col.icon} ${B(col.en,col.ar)}</b><span>${cars.length} ${B('cars','سيارة')}</span></div></div>`}).join('')}
 function srColPage(id){const col=SR_COLS.find(x=>x.id===id);if(!col)return;const cars=srColCars(col);
  srPageShow(col.en,`<div class="crumb"><a onclick="srClosePage()">${B('Home','الرئيسية')}</a> › ${B('Collections','المجموعات')} › ${B(col.en,col.ar)}</div>
  <div class="srBanner"><h2>${col.icon} ${B(col.en,col.ar)}</h2><p>${B(col.descEn,col.descAr)}</p></div>
@@ -2318,7 +2319,7 @@ function srColPage(id){const col=SR_COLS.find(x=>x.id===id);if(!col)return;const
 /* --- 4. Gallery lightbox --- */
 let srLbIdx=0,srLbScale=1;
 function srLbOpen(i){if(!srDetailCar||!srGalImgs.length)return;srLbIdx=(typeof i==='number'&&i>=0&&i<srGalImgs.length)?i:0;srLbScale=1;const lb=$('srLb');if(!lb)return;lb.classList.add('on');lb.setAttribute('aria-hidden','false');const zb=$('srLbZoomBtn');if(zb)zb.textContent=B('🔍 Zoom','🔍 تكبير');const cb=$('srLbCloseBtn');if(cb)cb.textContent=B('✕ Close','✕ إغلاق');srLbShow()}
-function srLbShow(){const img=$('srLbImg');if(!img)return;img.src=srW(srGalImgs[srLbIdx],1400);img.style.transform='scale('+srLbScale+')';const n=$('srLbCount');if(n)n.textContent=(srLbIdx+1)+' / '+srGalImgs.length;const cap=$('srLbCap');if(cap)cap.textContent=srDetailCar?srGalCap(srLbIdx,srDetailCar):''}
+function srLbShow(){const img=$('srLbImg');if(!img)return;img.src=srW(srGalImgs[srLbIdx],1400);img.alt=(srDetailCar?srDetailCar.brand+' '+srDetailCar.model+' '+srDetailCar.year:'Car photo')+' — photo '+(srLbIdx+1);img.style.transform='scale('+srLbScale+')';const n=$('srLbCount');if(n)n.textContent=(srLbIdx+1)+' / '+srGalImgs.length;const cap=$('srLbCap');if(cap)cap.textContent=srDetailCar?srGalCap(srLbIdx,srDetailCar):''}
 function srLbNav(d){if(!srGalImgs.length)return;srLbIdx=(srLbIdx+d+srGalImgs.length)%srGalImgs.length;srLbScale=1;srLbShow();srGal(srLbIdx)}
 function srLbClose(){const lb=$('srLb');if(lb){lb.classList.remove('on');lb.setAttribute('aria-hidden','true')}}
 function srLbZoom(){srLbScale=srLbScale>1?1:2.2;const img=$('srLbImg');if(img)img.style.transform='scale('+srLbScale+')'}
@@ -2348,10 +2349,10 @@ function srShareCar(id){const c=srCar(id);if(!c)return;const url=srCarUrl(c);
 function srDeepLink(){try{const m=(location.hash||'').match(/^#car-(.+)$/);if(m&&document.body.classList.contains('sr')){if(srCar(m[1]))srOpenDetail(m[1]);else if(window.SR_CATALOG||window.__catFailed)srNotFoundPage()}}catch(e){}}
 window.addEventListener('load',()=>setTimeout(()=>{lotDeepLink();srDeepLink()},80));
 function srBuildPrint(c){const el=$('srPrintSheet');if(!el||!c)return;const rows=Object.entries(c.specs).map(([k,v])=>`<div><span>${esc(srLang==='ar'?(SR_SPEC_AR[k]||k):k)}</span><b>${esc(v)}</b></div>`).join('');
- el.innerHTML=`<div class="srPsHead"><img src="/logo.png" alt=""><div><div style="font-size:22px;font-weight:800;color:#0a2540">Majestic Cars | الفخامة للسيارات</div><div style="font-size:12.5px;color:#555">${B('Majestic Car Centre · Building 1518, Road 4338, Arad, Bahrain','مركز الفخامة للسيارات · مبنى 1518، طريق 4338، عراد، البحرين')}</div></div></div>
+ el.innerHTML=`<div class="srPsHead"><img src="/logo.png" alt="Majestic Cars logo"><div><div style="font-size:22px;font-weight:800;color:#0a2540">Majestic Cars | الفخامة للسيارات</div><div style="font-size:12.5px;color:#555">${B('Majestic Car Centre · Building 1518, Road 4338, Arad, Bahrain','مركز الفخامة للسيارات · مبنى 1518، طريق 4338، عراد، البحرين')}</div></div></div>
  <h2 style="font-size:24px;margin:16px 0 2px;color:#0a2540">${esc(c.brand+' '+c.model)} ${esc(c.trim)} — ${c.year}</h2>
  <div style="font-size:13px;color:#555">${c.stock==='request'?B('On request — we can source it for you','عند الطلب — نقدر نوفرها لك'):B('Available at the showroom','متوفرة في المعرض')} · ${B('Call for Price','اتصل للسعر')}</div>
- <div class="srPsPhotos">${c.imgs.slice(0,4).map(u=>`<img src="${esc(srW(u,900))}" alt="">`).join('')}</div>
+ <div class="srPsPhotos">${c.imgs.slice(0,4).map((u,i)=>`<img src="${esc(srW(u,900))}" alt="${esc(c.brand+' '+c.model)} photo ${i+1}">`).join('')}</div>
  <h3 style="margin:16px 0 4px;color:#0a2540">${B('Specifications','المواصفات')}</h3><div class="srPsGrid">${rows}</div>
  <h3 style="margin:16px 0 4px;color:#0a2540">${B('Features','المميزات')}</h3><div style="font-size:13px">${c.features.map(f=>esc(f)).join(' · ')}</div>
  ${c.colors&&c.colors.length?`<h3 style="margin:16px 0 4px;color:#0a2540">${B('Available colours','الألوان المتوفرة')}</h3><div style="font-size:13px">${c.colors.map(x=>esc(x[0])).join(' · ')}</div>`:''}
@@ -2727,6 +2728,7 @@ function setMode(m){const sr=m==='showroom';
  $('modeSr').classList.toggle('on',sr);$('modeAuc').classList.toggle('on',!sr);
  try{localStorage.setItem('majestic_mode',m)}catch(e){}
  srCloseDetail();srClosePage();srDrawer(false);
+ const _vs=$('view-showroom');if(_vs)_vs.hidden=!sr;const _am=$('aucMain');if(_am)_am.hidden=sr||curView!=='home';const _sm=$('subMain');if(_sm)_sm.hidden=sr||curView==='home';
  if(sr){srBrand();srSetLang(ar?'ar':'en');window.scrollTo({top:0})}else{if(typeof applyLang==='function')applyLang();document.title='Majestic Auction | مزاد الفخامة للسيارات';window.scrollTo({top:0})}}
 (function(){const _al=window.applyLang;if(typeof _al==='function'){window.applyLang=function(){_al();if(document.body.classList.contains('sr'))srBrand()}}})();
 if(window.SR_CATALOG_LOGOS)Object.assign(SR_LOGOS,window.SR_CATALOG_LOGOS);

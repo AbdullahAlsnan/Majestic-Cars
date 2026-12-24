@@ -121,11 +121,23 @@ function hreflangPair(enUrl, arUrl) {
 <link rel="alternate" hreflang="x-default" href="${enUrl}">`;
 }
 
+/* Revision 27: two pairs of cars share a display name (Corolla 2.0L XLI,
+   Land Cruiser GX-R 4.0L V6) — later duplicates get their first colour
+   appended to the <title> so every page title is unique. */
+const nameCount = { en: {}, ar: {} }, nameSeen = { en: {}, ar: {} };
+cars.forEach(c => { const e = carName(c), a = carNameAr(c); nameCount.en[e] = (nameCount.en[e] || 0) + 1; nameCount.ar[a] = (nameCount.ar[a] || 0) + 1; });
+
 function carPage(c, ar) {
   const slug = c._slug;
   const enUrl = `${SITE}/cars/${slug}/`, arUrl = `${SITE}/ar/cars/${slug}/`;
   const url = ar ? arUrl : enUrl;
   const name = ar ? carNameAr(c) : carName(c);
+  let titleName = name;
+  { const lang = ar ? 'ar' : 'en';
+    if (nameCount[lang][name] > 1) {
+      if (nameSeen[lang][name] && c.colors && c.colors[0]) titleName = name + ' — ' + (ar ? colorNameAr(c, c.colors[0][0]) : c.colors[0][0]);
+      nameSeen[lang][name] = 1;
+    } }
   const rows = (ar ? specRowsAr(c) : specRows(c)).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
   const gal = (c.imgs || []).map(u => `<img src="${esc(u)}" alt="${esc(name)}" loading="lazy">`).join('');
   const cols = (c.colors || []).map(([n]) => `<span>${esc(ar ? colorNameAr(c, n) : n)}</span>`).join('');
@@ -153,7 +165,7 @@ function carPage(c, ar) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(name)} — ${ar ? 'ماجستيك للسيارات' : 'Majestic Cars'}</title>
+<title>${esc(titleName)} — ${ar ? 'ماجستيك للسيارات' : 'Majestic Cars'}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 ${hreflangPair(enUrl, arUrl)}
