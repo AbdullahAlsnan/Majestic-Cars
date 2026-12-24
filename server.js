@@ -81,9 +81,20 @@ function newSession(res, accountId, owner) { const t = crypto.randomBytes(32).to
   db.prepare('INSERT INTO sessions(token,account_id,owner,created) VALUES(?,?,?,?)').run(t, accountId || null, owner ? 1 : 0, Date.now());
   res.setHeader('Set-Cookie', `ma_session=${t}; HttpOnly; Path=/; SameSite=Lax; Max-Age=2592000`); }
 const publicSettings = () => ({ whatsapp: process.env.WHATSAPP || '36709990',
-  iban: getSet('iban', process.env.BENEFITPAY_IBAN || 'BH00XXXX00000000000000'),
-  qr: qrView(getSet('qr', '')),
   deadlineHours: +getSet('deadline', process.env.PAYMENT_DEADLINE_HOURS || 48) });
+// Rev31 SECURITY: the owner's BenefitPay banking details (IBAN + QR) are NOT
+// public settings. Before rev31 they rode along in every unauthenticated
+// /api/state response (and the QR image was served to anyone) — anyone on the
+// internet could read the receiving IBAN. They now leave the server only for
+// (a) the owner, or (b) an authenticated winner of an ended lot who still
+// owes payment — the only two parties who ever need them. Everyone else's
+// /api/state carries public settings only (whatsapp + deadlineHours).
+const paymentSettings = () => ({ iban: getSet('iban', process.env.BENEFITPAY_IBAN || 'BH00XXXX00000000000000'),
+  qr: qrView(getSet('qr', '')) });
+const owesPayment = uid => !!uid && !!db.prepare(
+  "SELECT 1 FROM lots WHERE leader_id=? AND status='won' AND winner_paid=0 LIMIT 1").get(uid);
+function canSeePayment(req) { const s = session(req); if (!s) return false;
+  return !!s.owner || owesPayment(s.account_id); }
 const ledger = (accountId, kind, amount, note) =>
   db.prepare('INSERT INTO ledger(account_id,kind,amount,note,created) VALUES(?,?,?,?,?)').run(accountId, kind, amount, note, Date.now());
 const notify = (accountId, text) => { if (accountId)
@@ -125,9 +136,11 @@ function bump(lotId, kind) { stateVersion++;
   for (const c of sseClients) { try { c.write(msg); } catch { sseClients.delete(c); } } }
 function nextMinimum(l, hasBids) {
   // Direct bidding (rev16): no proxy, no hidden maximum. The first bid must
-  // reach the opening price; every later bid must beat the current price —
-  // and the lot's price becomes exactly that bid.
-  return hasBids ? l.current_price + 1 : l.opening;
+  // reach the opening price; every later bid must reach the current price
+  // PLUS the lot's configured increment — and the lot's price becomes exactly
+  // that bid. (Rev31: was current_price + 1, which silently ignored the
+  // increment — a lot at 75,000 with a 50 increment demanded only 75,001.)
+  return hasBids ? l.current_price + (l.increment || 50) : l.opening;
 }
 function tx(fn) { db.exec('BEGIN IMMEDIATE'); try { const r = fn(); db.exec('COMMIT'); return r; }
   catch (e) { try { db.exec('ROLLBACK'); } catch {} throw e; } }
@@ -194,7 +207,12 @@ const server = http.createServer(async (req, res) => {
       if (user) user.needsCpr = !user.cpr; // legacy accounts (created before CPR login) are prompted to add it once
       const lots = db.prepare("SELECT * FROM lots WHERE status!='hidden' ORDER BY (status='live') DESC, ends_at").all()
         .map(l => lotView(l, user && user.id));
-      const out = { lots, user, owner: !!(s && s.owner), settings: publicSettings(), ledger: [], watchlist: [], myBids: [], wins: [], notifications: [] };
+      // Rev31: banking details join the state ONLY for the owner or a winner
+      // who owes payment on an ended lot; guests and ordinary bidders get
+      // public settings only — no iban key, no qr key, anywhere in the body.
+      const settings = publicSettings();
+      if (s && (s.owner || (user && owesPayment(user.id)))) Object.assign(settings, paymentSettings());
+      const out = { lots, user, owner: !!(s && s.owner), settings, ledger: [], watchlist: [], myBids: [], wins: [], notifications: [] };
       if (user) {
         out.ledger = db.prepare('SELECT * FROM ledger WHERE account_id=? ORDER BY id DESC LIMIT 50').all(user.id);
         out.watchlist = db.prepare('SELECT lot_id FROM watchlist WHERE account_id=?').all(user.id).map(r => r.lot_id);
@@ -209,7 +227,9 @@ const server = http.createServer(async (req, res) => {
         out.notifications = db.prepare('SELECT * FROM notifications WHERE account_id=? ORDER BY id DESC LIMIT 30').all(user.id);
       }
       return json(res, 200, out); }
-    if (p === '/api/qr-image') return sendDataImg(res, getSet('qr', ''));
+    if (p === '/api/qr-image') { // Rev31: the BenefitPay QR image is banking data — same gate as the IBAN.
+      if (!canSeePayment(req)) { res.writeHead(404); return res.end('Not found'); }
+      return sendDataImg(res, getSet('qr', '')); }
     const imgRef = /^\/api\/lot-image\/(\d+)\/(\d+)$/.exec(p);
     if (imgRef) { const l = db.prepare('SELECT image,images FROM lots WHERE id=?').get(+imgRef[1]);
       const stored = l ? parse(l.images, []) : [];
@@ -321,7 +341,7 @@ const server = http.createServer(async (req, res) => {
           const min = nextMinimum(l, bidCount > 0);
           if (amount < min)
             return { status: 400, body: { error: bidCount > 0
-                ? `Your bid must be higher than the current price ${l.current_price} BD`
+                ? `Minimum bid is ${min} BD (current price ${l.current_price} BD + ${l.increment} BD increment)`
                 : `Minimum bid ${min} BD`, code: 'MIN_BID', minimum: min, lot: lotView(l, acc.id) } };
           const prevLeader = l.leader_id, now = Date.now();
           db.prepare('INSERT INTO bids(lot_id,account_id,amount,created) VALUES(?,?,?,?)').run(l.id, acc.id, amount, now);
@@ -335,7 +355,7 @@ const server = http.createServer(async (req, res) => {
           const bodyOut = { ok: true, leading: true, outbid: false,
             currentPrice: amount, endsAt: ends, extended,
             reserveMet: !l.reserve || amount >= l.reserve, hasReserve: !!l.reserve,
-            nextMinimum: amount + 1, lot: lotView(fresh, acc.id) };
+            nextMinimum: nextMinimum(fresh, true), lot: lotView(fresh, acc.id) };
           if (key) db.prepare('INSERT INTO bid_requests(key,account_id,lot_id,kind,response,created) VALUES(?,?,?,?,?,?)')
             .run(key, acc.id, l.id, 'bid', JSON.stringify(bodyOut), now);
           return { status: 200, body: bodyOut, bumpLot: l.id };

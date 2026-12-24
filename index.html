@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-30">
+<meta name="build" content="v2026.12.23-31">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars, trade-in & live auctions. Call 17466663.">
 <meta name="theme-color" content="#0a2540">
@@ -1014,7 +1014,7 @@ body.sr #majChatBtn{display:flex}
  <div><b>Popular cars:</b> <a href="/cars/toyota-corolla-16-2026/">Toyota Corolla</a> · <a href="/cars/toyota-land-cruiser-2026/">Toyota Land Cruiser</a> · <a href="/cars/nissan-patrol-xe-2026/">Nissan Patrol</a> · <a href="/cars/haval-h9-2027/">Haval H9</a> · <a href="/cars/kia-seltos-2026/">Kia Seltos</a> · <a href="/cars/hyundai-tucson-2026/">Hyundai Tucson</a> · <a href="/cars/toyota-camry-le-2026/">Toyota Camry</a> · <a href="/cars/kia-sportage-2026/">Kia Sportage</a></div>
  <div dir="rtl" lang="ar"><b>بالعربية:</b> <a href="/ar/brands/toyota/">سيارات Toyota</a> · <a href="/ar/brands/nissan/">سيارات Nissan</a> · <a href="/ar/brands/hyundai/">سيارات Hyundai</a> · <a href="/ar/brands/kia/">سيارات Kia</a> · <a href="/ar/brands/mg/">سيارات MG</a></div></div>
 </div>
- <div class="srBuildBar">BUILD v2026.12.23-30</div>
+ <div class="srBuildBar">BUILD v2026.12.23-31</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a>
 <a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -1254,7 +1254,7 @@ body.sr #majChatBtn{display:flex}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-30" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
+<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-31" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
 <script>
 let S=null,filter='all',ar=(function(){const s=localStorage.getItem('ma_lang');if(s!==null)return s==='ar';return /^ar/i.test(navigator.language||'')})(),deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1303,11 +1303,11 @@ function toggleLang(){ar=!ar;localStorage.setItem('ma_lang',ar?'ar':'en');meSig=
 function pickTier(v){$('deposit').value=v;document.querySelectorAll('#tierCards .tierCard').forEach(c=>c.classList.toggle('on',+c.dataset.v===v))}
 function howStepsHtml(){const s=S?S.settings:{deadlineHours:48};
  const steps=ar?[['سوّ حسابك','الاسم، الرقم، الإيميل، البطاقة وكلمة السر. اختر تأمينك الثابت: 100 أو 200 أو 500 دينار.'],
-  ['ادفع التأمين عبر BenefitPay','انسخ الآيبان أو امسح QR من صفحة الدفع، وادخل المبلغ واسمك ورقمك كمرجع. المزايدة تفتح بعد ما الفخامة تؤكد الاستلام.'],
+  ['ادفع التأمين عبر BenefitPay','الفخامة ترسل لك الآيبان/QR بشكل خاص على واتساب، وادخل المبلغ واسمك ورقمك كمرجع. المزايدة تفتح بعد ما الفخامة تؤكد الاستلام.'],
   ['زايد بالمبلغ اللي تبيه','السعر يصير بالضبط نفس مبلغ مزايدتك — ما في مزايدة تلقائية. أعلى مزايدة عند انتهاء الوقت تفوز. مزايدة بآخر 5 دقايق تمدد المزاد 5 دقايق.'],
   ['افوز وادفع','الفائز يدفع السعر − التأمين خلال '+s.deadlineHours+' ساعة عبر BenefitPay، وبعدها النقل في عراد.']]
  :[['Create your account','Name, phone, email, CPR/ID and password. Choose your fixed deposit: 100, 200 or 500 BD.'],
-  ['Pay the deposit by BenefitPay','Copy the IBAN or scan the QR on the payment panel; enter the amount with your name + phone as reference. Bidding unlocks once Majestic confirms receipt.'],
+  ['Pay the deposit by BenefitPay','Majestic sends the IBAN/QR privately on WhatsApp; enter the amount with your name + phone as reference. Bidding unlocks once Majestic confirms receipt.'],
   ['Bid the price you want','The price becomes exactly what you bid. Highest bid when the timer ends wins. A bid in the last 5 minutes extends the auction by 5 minutes.'],
   ['Win & pay','The winner pays price − deposit within '+s.deadlineHours+' hours by BenefitPay, then transfer in Arad.']];
  return steps.map((x,i)=>`<div class="step"><div class="n">${i+1}</div><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div></div>`).join('')}
@@ -1333,15 +1333,18 @@ function applyLang(){document.documentElement.lang=ar?'ar':'en';document.documen
   renderRules()}
 function fmtLeft(ms){if(ms<=0)return L('Ended','انتهى');const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
   return (d?d+L('d ',' يوم '):'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
-function payHtml(amount,ref){const s=S.settings;return `<div class="pay"><b>${L('Pay','ادفع')} ${money(amount)} BD ${L('via BenefitPay','عبر BenefitPay')}</b>
- <p class="muted">${L('BenefitPay has no prefilled payment link: open the app, Transfer/Fawri+, paste the IBAN and enter amount + reference.','BenefitPay ما عنده رابط دفع جاهز: افتح التطبيق، التحويل/Fawri+، الصق الآيبان وادخل المبلغ والمرجع.')}</p>
+function payHtml(amount,ref){const s=S.settings,has=!!s.iban; // rev31: IBAN/QR are in state only for the owner / an unpaid winner — never public; others get amount+reference and a WhatsApp pointer
+ return `<div class="pay"><b>${L('Pay','ادفع')} ${money(amount)} BD ${L('via BenefitPay','عبر BenefitPay')}</b>
+ ${has?`<p class="muted">${L('BenefitPay has no prefilled payment link: open the app, Transfer/Fawri+, paste the IBAN and enter amount + reference.','BenefitPay ما عنده رابط دفع جاهز: افتح التطبيق، التحويل/Fawri+، الصق الآيبان وادخل المبلغ والمرجع.')}</p>
  <div class="iban">${esc(s.iban)}</div>
- <div class="row"><button class="btn small" onclick="copyText(decodeURIComponent('${enc(s.iban)}'))">${L('Copy IBAN','انسخ الآيبان')}</button>
+ <div class="row"><button class="btn small" onclick="copyText(decodeURIComponent('${enc(s.iban)}'))">${L('Copy IBAN','انسخ الآيبان')}</button>`
+ :`<p class="muted">${L('BenefitPay details are private — WhatsApp Majestic on '+s.whatsapp+' with your reference to receive the IBAN/QR.','بيانات BenefitPay خاصة — كلّم الفخامة واتساب على '+s.whatsapp+' مع المرجع وبيوصلك الآيبان/QR.')}</p>
+ <div class="row">`}
  <button class="ghostd small" onclick="copyText('${amount}')">${L('Copy amount','انسخ المبلغ')} ${money(amount)}</button>
  <button class="ghostd small" onclick="copyText(decodeURIComponent('${enc(ref||'')}'))">${L('Copy reference','انسخ المرجع')}</button></div>
  <p>${L('Reference','المرجع')}: <b>${esc(ref||'')}</b></p>
- ${s.qr?`<img class="qr" src="${esc(s.qr)}" alt="BenefitPay QR"><p class="muted">${L('Scan the QR inside BenefitPay','امسح QR داخل BenefitPay')}</p>`:''}
- <div class="row"><button class="btn" onclick="openBenefitPay(decodeURIComponent('${enc(s.iban)}'))">${L('Open BenefitPay','افتح BenefitPay')}</button></div>
+ ${has&&s.qr?`<img class="qr" src="${esc(s.qr)}" alt="BenefitPay QR"><p class="muted">${L('Scan the QR inside BenefitPay','امسح QR داخل BenefitPay')}</p>`:''}
+ ${has?`<div class="row"><button class="btn" onclick="openBenefitPay(decodeURIComponent('${enc(s.iban)}'))">${L('Open BenefitPay','افتح BenefitPay')}</button></div>`:''}
  <p class="muted">${L('After payment, Majestic confirms in admin and bidding unlocks.','بعد الدفع، الفخامة تؤكد في الإدارة وتفتح لك المزايدة.')}</p></div>`}
 function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});toast(L('Copied ✓','اننسخ ✓'))}
 /* ---------- revision 18: shared Share control (showroom + auction) ---------- */
@@ -1535,7 +1538,7 @@ function clearFilters(){sortBy='ending';priceMin=priceMax=null;$('fMin').value='
   pickFType('all');closeSheets();setFilter('all')}
 /* ---------- lot detail ---------- */
 const lotById=id=>S&&S.lots.find(l=>l.id===id);
-const minBidOf=l=>l.nextMinimum||(l.currentPrice?l.currentPrice+1:l.opening);
+const minBidOf=l=>l.nextMinimum||(l.currentPrice?l.currentPrice+(l.increment||50):l.opening);
 const MAX_BID=10000000;
 function specRows(l){const ex=l.extra||{};
   const rows=l.type==='car'
@@ -1589,8 +1592,8 @@ function bidError(l,raw){if(raw===''||raw===null||raw===undefined)return'';
   const v=Number(raw);
   if(!Number.isInteger(v)||v<=0)return L('Enter a whole amount in BD (no decimals).','ادخل مبلغ صحيح بالدينار بدون كسور.');
   if(v>MAX_BID)return L('Amount is too large.','المبلغ كبير جداً.');
-  if(l.currentPrice&&v<=l.currentPrice)return L('Your bid must be higher than the current price ','مزايدتك لازم تكون أعلى من السعر الحالي ')+money(l.currentPrice)+' BD.';
   if(v<minBidOf(l))return L('Minimum bid ','الحد الأدنى للمزايدة ')+money(minBidOf(l))+' BD.';
+  if(l.currentPrice&&v<=l.currentPrice)return L('Your bid must be higher than the current price ','مزايدتك لازم تكون أعلى من السعر الحالي ')+money(l.currentPrice)+' BD.';
   return''}
 function bidCalc(id){const l=lotById(id),inp=$('bid'+id),box=$('bidCalc'+id);if(!l||!inp||!box)return;
   const errEl=$('bidErr'+id),btn=$('bidBtn'+id),e=bidError(l,inp.value);
@@ -1707,13 +1710,13 @@ function renderRules(){const s=S?S.settings:{deadlineHours:48,whatsapp:'36709990
    <p><b>Winning &amp; payment:</b> winner pays price − deposit within ${s.deadlineHours} hours by BenefitPay. Late payment may cancel the sale and forfeit the deposit at Majestic's discretion.</p>
    <p><b>Viewing &amp; transfer:</b> view in Arad before bidding. Ownership transfer/registration follows Bahrain procedures; fees are the buyer's unless agreed otherwise. Cars are sold as described.</p>`;
   const faq=ar?[['ليش ما أقدر أزايد؟','لازم حساب وتأمين مؤكد من المعرض أولاً. ادفع عبر BenefitPay وانتظر التأكيد.'],
-   ['شلون أدفع BenefitPay؟','انسخ الآيبان أو امسح QR من صفحة الدفع، وادخل المبلغ واسمك ورقمك كمرجع.'],
+   ['شلون أدفع BenefitPay؟','الفخامة ترسل لك الآيبان/QR بشكل خاص على واتساب، والفائز يشوفها أيضاً في صفحة الدفع بحسابه. ادخل المبلغ واسمك ورقمك كمرجع.'],
    ['شلون تشتغل المزايدة؟','تزايد بالمبلغ اللي مستعد تدفعه بالضبط — وسعر المعروض يصير مزايدتك مباشرة، وأعلى مزايدة عند انتهاء الوقت تفوز. ما في مزايدة تلقائية.'],
    ['شنو ضد الخطف؟','مزايدة بآخر 5 دقايق تمدد المزاد 5 دقايق، عشان ما أحد يخطف المعروض بآخر ثانية.'],
    ['متى يرجع التأمين؟','لغير الفائزين بعد انتهاء المزاد بطلب على واتساب؛ وللفائز ينخصم من المبلغ.'],
    ['أقدر أبيع سيارتي هنا؟','لا، البيع للفخامة فقط. كلمنا واتساب لبيع سيارتك للمعرض.']]
   :[['Why can\'t I bid?','You need an account and a deposit confirmed by Majestic first. Pay by BenefitPay and wait for confirmation.'],
-   ['How do I pay with BenefitPay?','Copy the IBAN or scan the QR on the payment panel; enter the amount and your name + phone as reference.'],
+   ['How do I pay with BenefitPay?','Majestic sends the IBAN/QR privately on WhatsApp (winners also see it in their account). Enter the amount and your name + phone as reference.'],
    ['How does bidding work?','You bid the exact price you are willing to pay — the lot price becomes your bid immediately, and the highest bid when the timer ends wins. There is no automatic proxy bidding.'],
    ['What is anti-sniping?','A bid in the last 5 minutes extends the auction by 5 minutes, so nobody can steal a lot in the final second.'],
    ['When is my deposit refunded?','Non-winners request it on WhatsApp after the auction; winners have it deducted from the amount due.'],
