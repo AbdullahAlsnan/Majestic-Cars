@@ -1,4 +1,7 @@
 // Revision 7 generator + revision 18 share buttons + revision 19:
+// Revision 32: Used Cars — /used/ listing + /used/<slug>/ details (EN+AR)
+// from SR_USED_CARS in index.html (real stock only, cash, WhatsApp
+// 66995777, no financing copy), mirrored under /ar/used/, in sitemap.
 //  - Arabic static pages under /ar/cars/<slug>/ and /ar/brands/<slug>/
 //    (names/specs from the SPA's SR_AR / SR_SPEC_AR strings), hreflang
 //    pairing EN<->AR in both heads, sitemap lists both languages.
@@ -40,6 +43,8 @@ const SR_CARS = grab('SR_CARS');
 const SR_AR = grab('SR_AR');
 const SR_SPEC_AR = grab('SR_SPEC_AR');
 const SR_AR_NAMES = grab('SR_AR_NAMES');
+/* revision 32: used stock lives inline in index.html as SR_USED_CARS */
+const SR_USED = grab('SR_USED_CARS');
 /* revision 24: merge the On-request Arabic dictionary from catalog.js */
 if (g.SR_AR_NAMES_OR) Object.assign(SR_AR_NAMES, g.SR_AR_NAMES_OR);
 const cars = [...SR_CARS];
@@ -61,6 +66,18 @@ function carSlug(c) {
   return s;
 }
 for (const c of cars) c._slug = carSlug(c); // assigned once, in merge order
+/* revision 32: used cars get their own slug space under /used/ — the
+   same algorithm as carSlug but resolved only among used cars, and it
+   matches the SPA's srUsedSlugMap exactly. */
+const usedSlugSet = new Set();
+function usedSlug(c) {
+  let s = /^[a-z0-9]+(-[a-z0-9]+)+$/.test(c.id) ? c.id : slugifySpa(c.brand + ' ' + c.model + ' ' + c.year);
+  if (usedSlugSet.has(s)) s = s + '-' + slugifySpa(c.trim || c.id);
+  if (usedSlugSet.has(s)) s = s + '-' + c.id;
+  usedSlugSet.add(s);
+  return s;
+}
+for (const c of SR_USED) c._uslug = usedSlug(c);
 const carName = c => `${c.brand} ${c.model} ${c.year}${c.trim ? ' ' + c.trim : ''}`;
 const carNameAr = c => (SR_AR_NAMES[c.id] && SR_AR_NAMES[c.id].n) || SR_AR[c.id] || carName(c);
 const colorNameAr = (c, n) => (SR_AR_NAMES[c.id] && SR_AR_NAMES[c.id].c && SR_AR_NAMES[c.id].c[n]) || n;
@@ -238,6 +255,115 @@ ${cards}
 </html>`;
 }
 
+
+/* ---------- revision 32: Used Cars static pages ----------
+   Real stock only, cash, Call for Price, WhatsApp 66995777 (used cars) —
+   never 66991113, and no financing copy anywhere on used pages. The
+   header carries the showroom maroon instead of the shared navy. */
+function usedCarPage(c, ar) {
+  const slug = c._uslug;
+  const enUrl = `${SITE}/used/${slug}/`, arUrl = `${SITE}/ar/used/${slug}/`;
+  const listUrl = ar ? `${SITE}/ar/used/` : `${SITE}/used/`;
+  const url = ar ? arUrl : enUrl;
+  const name = ar ? carNameAr(c) : carName(c);
+  const titleName = name + (ar ? ' (مستعملة)' : ' (Used)');
+  const rows = (ar ? specRowsAr(c) : specRows(c)).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
+  const gal = (c.imgs || []).map(u => `<img src="${esc(u)}" alt="${esc(name)}" loading="lazy">`).join('');
+  const cols = (c.colors || []).map(([n]) => `<span>${esc(ar ? colorNameAr(c, n) : n)}</span>`).join('');
+  const desc = ar
+    ? `${name} مستعملة للبيع كاش لدى ماجستيك للسيارات، عراد، البحرين — السعر عند الاتصال. اتصل 17466663 أو واتساب 66995777.`
+    : `Used ${name} for cash at Majestic Cars, Arad, Bahrain — Call for Price. Call 17466663 or WhatsApp 66995777.`;
+  const waText = encodeURIComponent(ar ? `مرحباً، أستفسر عن السيارة المستعملة ${name}` : `Hi, I am asking about the used ${name}`);
+  const shareTitle = ar
+    ? `${name} مستعملة — اتصل لمعرفة السعر لدى ماجستيك للسيارات`
+    : `Used ${name} — Call for Price at Majestic Cars, Arad`;
+  const T = ar
+    ? { back: 'عودة إلى السيارات المستعملة', price: 'اتصل لمعرفة السعر', call: 'اتصل 17466663', wa: 'واتساب المستعمل', colours: 'الألوان', specs: 'المواصفات', more: 'كل السيارات المستعملة:', cash: 'البيع كاش — السيارات المستعملة بدون تمويل، وكل سيارة مفحوصة قبل العرض.', foot: 'ماجستيك للسيارات — عراد، البحرين. جميع الأسعار عند الاتصال.' }
+    : { back: 'Back to used cars', price: 'Call for Price', call: 'Call 17466663', wa: 'WhatsApp — Used cars', colours: 'Colours', specs: 'Specifications', more: 'All used cars:', cash: 'Cash sale — used cars are not financed, and every used car is inspected before it is listed.', foot: 'Majestic Cars — Arad, Bahrain. All cars are Call for Price.' };
+  const ld = { '@context': 'https://schema.org', '@type': 'Car', name, brand: c.brand, model: c.model, vehicleModelDate: c.year, itemCondition: 'https://schema.org/UsedCondition', url, offers: { '@type': 'Offer', availability: 'https://schema.org/InStock', priceSpecification: { '@type': 'PriceSpecification', description: T.price } }, seller: { '@type': 'AutoDealer', name: 'Majestic Cars', telephone: '+97317466663', address: 'Arad, Bahrain' } };
+  return `<!DOCTYPE html>
+<html lang="${ar ? 'ar' : 'en'}"${ar ? ' dir="rtl"' : ''}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titleName)} — ${ar ? 'ماجستيك للسيارات' : 'Majestic Cars'}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+${hreflangPair(enUrl, arUrl)}
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
+<meta property="og:title" content="${esc(name)} — ${ar ? 'ماجستيك للسيارات' : 'Majestic Cars'}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="product">
+<meta property="og:url" content="${url}">
+${c.imgs && c.imgs[0] ? `<meta property="og:image" content="${esc(c.imgs[0])}">` : ''}
+<style>${CSS}header{background:#4a0d16}header a{color:#f3d27a}</style>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+<header><a href="${SITE}/">Majestic Cars | الفخامة للسيارات</a><a href="${listUrl}">${T.back}</a></header>
+<div class="wrap">
+<h1>${esc(name)}</h1>
+<div class="price">${T.price}</div>
+<p class="note">${T.cash}</p>
+<p><a class="btn" href="tel:+97317466663">${T.call}</a> <a class="btn wa" href="https://wa.me/97366995777?text=${waText}">${T.wa}</a></p>
+${shareBlock(url, shareTitle, ar)}
+<div class="gal">${gal}</div>
+${cols ? `<h2>${T.colours}</h2><div class="cols">${cols}</div>` : ''}
+<h2>${T.specs}</h2>
+<table>${rows}</table>
+<p class="note">${T.more} <a href="${listUrl}">${ar ? 'السيارات المستعملة' : 'Used cars'}</a></p>
+</div>
+<footer>${T.foot}</footer>
+</body>
+</html>`;
+}
+
+function usedListPage(ar) {
+  const enUrl = `${SITE}/used/`, arUrl = `${SITE}/ar/used/`;
+  const url = ar ? arUrl : enUrl;
+  const cards = SR_USED.map(c => {
+    const nm = ar ? carNameAr(c) : carName(c);
+    const href = ar ? `${SITE}/ar/used/${c._uslug}/` : `${SITE}/used/${c._uslug}/`;
+    const meta = [c.year, c.specs && c.specs.Mileage, c.specs && c.specs.Transmission].filter(Boolean).join(' · ');
+    return `<div class="card">${c.imgs && c.imgs[0] ? `<img src="${esc(cardImg(c.imgs[0]))}" alt="${esc(nm)}" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:10px">` : ''}<p><a href="${href}">${esc(nm)}</a></p>${meta ? `<p class="note">${esc(meta)}</p>` : ''}<p class="note">${ar ? 'اتصل لمعرفة السعر · كاش' : 'Call for Price · Cash'}</p></div>`;
+  }).join('');
+  const empty = ar
+    ? `<div class="card"><p><b>لا سيارات مستعملة معروضة حالياً</b></p><p class="note">مخزون المستعمل يتغير بسرعة وأفضل السيارات غالباً تنباع قبل ما تنعرض. راسلنا واتساب 66995777 وقل لنا شنو تدور — أو اتصل بالمعرض 17466663.</p><p><a class="btn wa" href="https://wa.me/97366995777">واتساب 66995777</a> <a class="btn" href="tel:+97317466663">اتصل 17466663</a></p></div>`
+    : `<div class="card"><p><b>No used cars listed right now</b></p><p class="note">Used stock changes fast and the best cars often sell before they are listed. WhatsApp our used-cars team on 66995777 and tell us what you are looking for — or call the showroom on 17466663.</p><p><a class="btn wa" href="https://wa.me/97366995777">WhatsApp 66995777</a> <a class="btn" href="tel:+97317466663">Call 17466663</a></p></div>`;
+  const desc = ar
+    ? 'سيارات مستعملة مفحوصة للبيع كاش لدى ماجستيك للسيارات، عراد، البحرين — السعر عند الاتصال. واتساب المستعمل 66995777.'
+    : 'Inspected used cars for cash at Majestic Cars, Arad, Bahrain — Call for Price on every car. Used cars WhatsApp 66995777.';
+  const intro = ar
+    ? 'سيارات مستعملة مفحوصة، والبيع كاش — لا تمويل على المستعمل. المخزون يتغير بسرعة، فإذا شفت سيارة تناسبك كلمنا فوراً.'
+    : 'Inspected used cars, sold for cash — no financing on used cars. Stock changes fast, so if a car fits you, message us straight away.';
+  return `<!DOCTYPE html>
+<html lang="${ar ? 'ar' : 'en'}"${ar ? ' dir="rtl"' : ''}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${ar ? 'سيارات مستعملة — ماجستيك للسيارات' : 'Used Cars — Majestic Cars'}</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${url}">
+${hreflangPair(enUrl, arUrl)}
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
+<style>${CSS}header{background:#4a0d16}header a{color:#f3d27a}</style>
+</head>
+<body>
+<header><a href="${SITE}/">Majestic Cars | الفخامة للسيارات</a><a href="${SITE}/">${ar ? 'عودة إلى المعرض' : 'Back to the showroom'}</a></header>
+<div class="wrap">
+<h1>${ar ? 'سيارات مستعملة' : 'Used Cars'}</h1>
+<p class="note">${intro}</p>
+${SR_USED.length ? cards : empty}
+</div>
+<footer>${ar ? 'ماجستيك للسيارات — عراد، البحرين. جميع الأسعار عند الاتصال.' : 'Majestic Cars — Arad, Bahrain. All cars are Call for Price.'}</footer>
+</body>
+</html>`;
+}
+
 let carCount = 0, brandCount = 0;
 const urls = [`${SITE}/`, `${SITE}/privacy/`, `${SITE}/terms/`];
 for (const c of cars) {
@@ -260,7 +386,24 @@ for (const b of brands) {
   urls.push(`${SITE}/brands/${slug}/`, `${SITE}/ar/brands/${slug}/`);
   brandCount++;
 }
+/* revision 32: used listing (always, even when empty) + used details */
+let usedCount = 0;
+for (const ar of [false, true]) {
+  const dir = path.join(ROOT, ...(ar ? ['ar', 'used'] : ['used']));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), usedListPage(ar));
+}
+urls.push(`${SITE}/used/`, `${SITE}/ar/used/`);
+for (const c of SR_USED) {
+  for (const ar of [false, true]) {
+    const dir = path.join(ROOT, ...(ar ? ['ar', 'used', c._uslug] : ['used', c._uslug]));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), usedCarPage(c, ar));
+  }
+  urls.push(`${SITE}/used/${c._uslug}/`, `${SITE}/ar/used/${c._uslug}/`);
+  usedCount++;
+}
 const today = new Date().toISOString().slice(0, 10);
 const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sm);
-console.log(`gen-pages: ${carCount} cars x2 (EN+AR), ${brandCount} brands x2, sitemap ${urls.length} urls`);
+console.log(`gen-pages: ${carCount} cars x2 (EN+AR), ${brandCount} brands x2, ${usedCount} used cars x2 + used listings, sitemap ${urls.length} urls`);

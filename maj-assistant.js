@@ -117,7 +117,7 @@ function majBrain(rawQ, lang, catalog, now){
     { const m = matchCars(); return R('price', T(
       'Every car at Majestic Cars is Call for Price, so I can\'t quote a price here. Call the showroom on ' + SHOWROOM + ' or message us on WhatsApp and the team will give you the exact price straight away.',
       'كل سيارات الفخامة للسيارات أسعارها عند الاتصال، فما أقدر أعطيك سعر هنا. اتصل بالمعرض على ' + SHOWROOM + ' أو راسلنا واتساب والفريق يعطيك السعر الدقيق فوراً.'),
-      { cars: (m.strong ? m.list : []) }); }
+      { cars: (m.strong ? m.list : []), wa: (has(' used ','مستعمل','مستعملة','second hand','pre-owned') ? WA_USED : WA_NEW) }); }
 
   if (has('rent to own','rent-to-own','إيجار للتملك','ايجار للتملك','تملك'))
     return R('handoff', T(
@@ -128,6 +128,23 @@ function majBrain(rawQ, lang, catalog, now){
     return R('handoff', T(
       'We arrange financing on new cars: zero down payment on selected cars and installments up to 7 years, always subject to bank approval. Used cars are cash. Send your details on WhatsApp ' + WA_NEW + ' and we will check your eligibility and arrange the best available option for you.',
       'نرتب التمويل على السيارات الجديدة: بدون دفعة أولى على سيارات مختارة وأقساط لين 7 سنوات، وكلها حسب موافقة البنك. السيارات المستعملة كاش. أرسل بياناتك واتساب ' + WA_NEW + ' ونشيك لك الأهلية ونرتب لك أفضل خيار متاح.'));
+
+  /* Used cars — revision 32: the Used Cars section (Showroom > Used
+     Cars, /used/) holds inspected used cars, cash only, any year.
+     Enquiries route to the used-cars WhatsApp 66995777. */
+  if (has(' used ','مستعمل','مستعملة','second hand','pre-owned')) {
+    const usedList = (catalog || []).filter(c => c.cond === 'Used' || c.used);
+    const m = matchCars();
+    const matched = m.strong ? m.list.filter(c => c.cond === 'Used' || c.used) : [];
+    if (matched.length) return R('cars', T(
+      'Yes — we have a dedicated Used Cars section; every used car is inspected and sold for cash. Here is a match from our used stock — tap it to open its page, or message the used-cars team on WhatsApp ' + WA_USED + '.',
+      'نعم — عندنا قسم خاص للسيارات المستعملة، وكلها مفحوصة والبيع كاش. هذه سيارة مطابقة من مخزون المستعمل — اضغط عليها لعرض صفحتها، أو راسل فريق المستعمل واتساب ' + WA_USED + '.'),
+      { wa: WA_USED, cars: matched });
+    return R('handoff', T(
+      'We have a dedicated Used Cars section (Showroom > Used Cars): inspected used cars, cash only, any year. Stock changes fast — WhatsApp the used-cars team on ' + WA_USED + ' or call the showroom on ' + SHOWROOM + ' for today\'s availability.',
+      'عندنا قسم خاص للسيارات المستعملة (المعرض > سيارات مستعملة): سيارات مفحوصة والبيع كاش، بأي سنة. المخزون يتغير بسرعة — راسل فريق المستعمل واتساب ' + WA_USED + ' أو اتصل بالمعرض ' + SHOWROOM + ' لتوفر اليوم.'),
+      { wa: WA_USED, cars: usedList.slice(0, 3) });
+  }
 
   if (has('package','included','warranty','insurance','nano','ceramic','tint','under seal','underseal','شامل','الباقة','باقة','ضمان','تأمين','تامين','نانو','سيراميك','تظليل','اندر سيل','هدية'))
     return R('text', T(
@@ -186,17 +203,17 @@ function majBrain(rawQ, lang, catalog, now){
   if (m.list.length && m.strong) {
     const wantsSpecs = has('spec','engine','power','hp','seat','fuel','مواصفات','محرك','قوة','مقاعد','وقود','حصان');
     if (wantsSpecs && m.list.length >= 1 && m.modelHit) {
-      const c = m.list[0], sp = c.specs || {};
+      const c = m.list[0], sp = c.specs || {}, waC = (c.cond === 'Used' || c.used) ? WA_USED : WA_NEW;
       const L = (k, en, arc) => sp[k] ? ('\n' + (ar ? arc : en) + ': ' + sp[k]) : '';
       return R('car', T(
         'Here is the ' + c.brand + ' ' + c.model + ' ' + c.year + ' ' + c.trim + ' from our catalogue:' +
           L('Engine', 'Engine', 'المحرك') + L('Power', 'Power', 'القوة') + L('Transmission', 'Transmission', 'ناقل الحركة') +
           L('Drivetrain', 'Drivetrain', 'الدفع') + L('Fuel', 'Fuel', 'الوقود') + L('Seats', 'Seats', 'المقاعد') +
-          '\nPrice: Call for Price — call ' + SHOWROOM + ' or WhatsApp ' + WA_NEW + '.',
+          '\nPrice: Call for Price — call ' + SHOWROOM + ' or WhatsApp ' + waC + '.',
         'هذه ' + c.brand + ' ' + c.model + ' ' + c.year + ' ' + c.trim + ' من كتالوجنا:' +
           L('Engine', 'Engine', 'المحرك') + L('Power', 'Power', 'القوة') + L('Transmission', 'Transmission', 'ناقل الحركة') +
           L('Drivetrain', 'Drivetrain', 'الدفع') + L('Fuel', 'Fuel', 'الوقود') + L('Seats', 'Seats', 'المقاعد') +
-          '\nالسعر عند الاتصال — اتصل ' + SHOWROOM + ' أو واتساب ' + WA_NEW + '.'),
+          '\nالسعر عند الاتصال — اتصل ' + SHOWROOM + ' أو واتساب ' + waC + '.'),
         { cars: m.list.slice(0, 1) });
     }
     return R('cars', T(
@@ -232,8 +249,8 @@ function majLocalize() {
   majEl('majText').dir = ar ? 'rtl' : 'ltr';
   majEl('majChatPanel').dir = ar ? 'rtl' : 'ltr';
   const chips = ar
-    ? [['كم سعر السيارة؟', 'الأسعار'], ['كيف التمويل عندكم؟', 'التمويل'], ['متى تفتحون؟', 'أوقات الدوام'], ['وين موقعكم؟', 'الموقع'], ['أبي أبيع سيارتي', 'بيع سيارتي']]
-    : [['How much is a car?', 'Prices'], ['How does financing work?', 'Financing'], ['When are you open?', 'Opening hours'], ['Where are you located?', 'Location'], ['I want to sell my car', 'Sell my car']];
+    ? [['كم سعر السيارة؟', 'الأسعار'], ['كيف التمويل عندكم؟', 'التمويل'], ['متى تفتحون؟', 'أوقات الدوام'], ['وين موقعكم؟', 'الموقع'], ['أبي أبيع سيارتي', 'بيع سيارتي'], ['عندكم سيارات مستعملة؟', 'سيارات مستعملة']]
+    : [['How much is a car?', 'Prices'], ['How does financing work?', 'Financing'], ['When are you open?', 'Opening hours'], ['Where are you located?', 'Location'], ['I want to sell my car', 'Sell my car'], ['Do you have used cars?', 'Used cars']];
   majEl('majChips').innerHTML = chips.map(c => '<button onclick="majChip(this)" data-q="' + c[0].replace(/"/g, '&quot;') + '">' + c[1] + '</button>').join('');
 }
 function majChip(b) { majEl('majText').value = b.dataset.q; majChatSend(); }
@@ -247,7 +264,7 @@ function majRender(res, q) {
   majAdd('bot', res.text);
   if (res.cars && res.cars.length) {
     const wrap = document.createElement('div'); wrap.className = 'majCars';
-    wrap.innerHTML = res.cars.map(c => '<a class="majCar" href="/cars/' + c.id + '/">' + c.brand + ' ' + c.model + ' ' + c.year + '<span>' + c.trim + ' · ' + (majLang() === 'ar' ? 'السعر عند الاتصال' : 'Call for Price') + '</span></a>').join('');
+    wrap.innerHTML = res.cars.map(c => '<a class="majCar" href="' + ((c.cond === 'Used' || c.used) ? '/used/' : '/cars/') + c.id + '/">' + c.brand + ' ' + c.model + ' ' + c.year + '<span>' + c.trim + ' · ' + (majLang() === 'ar' ? 'السعر عند الاتصال' : 'Call for Price') + '</span></a>').join('');
     majEl('majMsgs').appendChild(wrap);
   }
   if (res.kind === 'price' || res.kind === 'handoff' || res.kind === 'fallback') {
@@ -266,7 +283,7 @@ async function majChatSend() {
   majAdd('me', q);
   const llm = await majAskLLM(q).catch(() => null);
   if (llm && llm.text) { majAdd('bot', llm.text); return; }
-  const res = majBrain(q, majLang(), (window.SR_CATALOG || []), new Date());
+  const res = majBrain(q, majLang(), (window.SR_CATALOG || []).concat(window.SR_USED_CARS || []), new Date());
   majRender(res, q);
 }
 function majChatToggle() {

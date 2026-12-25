@@ -40,6 +40,7 @@
 - Home / showroom: https://majestic-auction.onrender.com/
 - Brands: https://majestic-auction.onrender.com/brands/toyota/ · https://majestic-auction.onrender.com/brands/nissan/ · https://majestic-auction.onrender.com/brands/hyundai/ · https://majestic-auction.onrender.com/brands/kia/ · https://majestic-auction.onrender.com/brands/mg/
 - Example cars: https://majestic-auction.onrender.com/cars/toyota-corolla-16-2026/ · https://majestic-auction.onrender.com/cars/nissan-patrol-xe-2026/ · https://majestic-auction.onrender.com/cars/haval-h9-2027/
+- Used cars: https://majestic-auction.onrender.com/used/ — inspected used cars for cash (WhatsApp 66995777); Arabic: https://majestic-auction.onrender.com/ar/used/
 - Arabic version: replace the path prefix with /ar/ (e.g. https://majestic-auction.onrender.com/ar/cars/toyota-corolla-16-2026/)
 - Privacy: https://majestic-auction.onrender.com/privacy/
 - Terms: https://majestic-auction.onrender.com/terms/
