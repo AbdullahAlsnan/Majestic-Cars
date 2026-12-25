@@ -3,7 +3,7 @@
    Owner-only selling: every lot is Majestic Cars property; customers bid/buy only.
    Env: PORT, DATABASE_PATH, OWNER_PIN, BENEFITPAY_IBAN,
         WHATSAPP, PAYMENT_DEADLINE_HOURS. No secrets in code. No commission. */
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
 const { DatabaseSync } = require('node:sqlite');
 
 try { for (const l of fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\n/)) {
@@ -69,7 +69,17 @@ if (!getSet('seeded')) {
 const hash = p => { const s = crypto.randomBytes(16).toString('hex'); return s + ':' + crypto.scryptSync(p, s, 32).toString('hex'); };
 const verify = (p, h) => { try { const [s, x] = h.split(':');
   return crypto.timingSafeEqual(Buffer.from(x, 'hex'), crypto.scryptSync(p, s, 32)); } catch { return false; } };
-const json = (res, code, o) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
+// Rev34: gzip for JSON responses (node:zlib — still zero dependencies). The
+// request handler stashes the request on res._req so this helper can see
+// Accept-Encoding. Bodies under 1 KB are sent as-is (gzip framing would grow
+// them); the SSE stream never goes through here.
+const wantGzip = req => !!req && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+const json = (res, code, o) => { const buf = Buffer.from(JSON.stringify(o));
+  const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
+  if (buf.length > 1024 && wantGzip(res._req)) { const gz = zlib.gzipSync(buf);
+    res.writeHead(code, { ...headers, 'Content-Encoding': 'gzip', 'Content-Length': gz.length, Vary: 'Accept-Encoding' });
+    return res.end(gz); }
+  res.writeHead(code, headers); return res.end(buf); };
 const body = req => new Promise(r => { let d = ''; req.on('data', c => { d += c; if (d.length > 14e6) req.destroy(); });
   req.on('end', () => { try { r(JSON.parse(d || '{}')); } catch { r({}); } }); });
 const cookies = req => Object.fromEntries((req.headers.cookie || '').split(';')
@@ -145,16 +155,22 @@ function nextMinimum(l, hasBids) {
 function tx(fn) { db.exec('BEGIN IMMEDIATE'); try { const r = fn(); db.exec('COMMIT'); return r; }
   catch (e) { try { db.exec('ROLLBACK'); } catch {} throw e; } }
 
-function lotView(l, uid) {
+function lotView(l, uid, full = true) {
   // Public bid history is fully anonymous: stable per-lot labels (Bidder #1, #2…)
   // assigned in order of each bidder's first bid on this lot. Names, phones and
   // account ids never leave the server here; only the owner admin sees names.
-  const anon = new Map(db.prepare(`SELECT account_id, MIN(id) AS first FROM bids WHERE lot_id=?
-    GROUP BY account_id ORDER BY first`).all(l.id).map((r, i) => [r.account_id, i + 1]));
-  const bids = db.prepare(`SELECT amount,created,account_id FROM bids
-    WHERE lot_id=? ORDER BY id DESC LIMIT 30`).all(l.id)
-    .map(b => ({ amount: b.amount, created: b.created, bidderNo: anon.get(b.account_id),
-      mine: !!(uid && b.account_id === uid) }));
+  // Rev34: full=false is the LIST summary — no bid history at all, and the two
+  // history queries are skipped entirely. The client fetches the full view
+  // per lot from /api/lot/:id only when a detail opens or that lot changes.
+  let bids;
+  if (full) {
+    const anon = new Map(db.prepare(`SELECT account_id, MIN(id) AS first FROM bids WHERE lot_id=?
+      GROUP BY account_id ORDER BY first`).all(l.id).map((r, i) => [r.account_id, i + 1]));
+    bids = db.prepare(`SELECT amount,created,account_id FROM bids
+      WHERE lot_id=? ORDER BY id DESC LIMIT 30`).all(l.id)
+      .map(b => ({ amount: b.amount, created: b.created, bidderNo: anon.get(b.account_id),
+        mine: !!(uid && b.account_id === uid) }));
+  }
   const bidCount = db.prepare('SELECT COUNT(*) AS c FROM bids WHERE lot_id=?').get(l.id).c;
   const watchCount = db.prepare('SELECT COUNT(*) AS c FROM watchlist WHERE lot_id=?').get(l.id).c;
   const myBidRow = uid ? db.prepare('SELECT MAX(amount) AS m FROM bids WHERE lot_id=? AND account_id=?').get(l.id, uid) : null;
@@ -172,7 +188,7 @@ function lotView(l, uid) {
     myBid,
     wonByMe: !!(uid && l.status === 'won' && l.leader_id === uid),
     nextMinimum: nextMinimum(l, bidCount > 0),
-    bidCount, bids };
+    bidCount, ...(full ? { bids } : {}) };
 }
 function closeLot(l) {
   if (l.status !== 'live') return;
@@ -200,13 +216,17 @@ function requireBidder(s, res) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'), p = url.pathname;
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res._req = req; // Rev34: lets the json() helper honour Accept-Encoding.
   try {
     if (p === '/api/state') { refresh(); const s = session(req);
       const user = s && s.account_id
         ? db.prepare('SELECT id,name,phone,email,cpr,deposit,deposit_status,verified FROM accounts WHERE id=?').get(s.account_id) : null;
       if (user) user.needsCpr = !user.cpr; // legacy accounts (created before CPR login) are prompted to add it once
+      // Rev34: ?lots=summary returns list summaries (no bid histories) — that
+      // is what the client loads for browsing. The default keeps the full
+      // shape (bid/buynow responses and older callers rely on it).
       const lots = db.prepare("SELECT * FROM lots WHERE status!='hidden' ORDER BY (status='live') DESC, ends_at").all()
-        .map(l => lotView(l, user && user.id));
+        .map(l => lotView(l, user && user.id, url.searchParams.get('lots') !== 'summary'));
       // Rev31: banking details join the state ONLY for the owner or a winner
       // who owes payment on an ended lot; guests and ordinary bidders get
       // public settings only — no iban key, no qr key, anywhere in the body.
@@ -227,6 +247,11 @@ const server = http.createServer(async (req, res) => {
         out.notifications = db.prepare('SELECT * FROM notifications WHERE account_id=? ORDER BY id DESC LIMIT 30').all(user.id);
       }
       return json(res, 200, out); }
+    const lotRef = /^\/api\/lot\/(\d+)$/.exec(p);
+    if (lotRef && req.method === 'GET') { refresh(); const s = session(req);
+      const l = db.prepare("SELECT * FROM lots WHERE id=? AND status!='hidden'").get(+lotRef[1]);
+      if (!l) return json(res, 404, { error: 'Lot not found', code: 'LOT_NOT_FOUND' });
+      return json(res, 200, { lot: lotView(l, s && s.account_id ? s.account_id : null) }); }
     if (p === '/api/qr-image') { // Rev31: the BenefitPay QR image is banking data — same gate as the IBAN.
       if (!canSeePayment(req)) { res.writeHead(404); return res.end('Not found'); }
       return sendDataImg(res, getSet('qr', '')); }
@@ -537,9 +562,19 @@ const server = http.createServer(async (req, res) => {
     // Revision 13: stock photos (.jpg) join the immutable long-cache list —
     // a photo at a given /stock/ path never changes; new batches get new paths.
     const cc = ['.png', '.svg', '.ico', '.jpg', '.jpeg'].includes(ext) ? 'public, max-age=86400' : 'no-cache';
-    res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream',
-      'Cache-Control': cc });
-    res.end(fs.readFileSync(fp));
+    // Rev34: an ETag on every static file, so the no-cache shell files
+    // revalidate as a body-less 304 instead of a full re-download, and text
+    // assets (HTML/JS/CSS/JSON/SVG/TXT) are gzip-compressed on the wire.
+    const buf = fs.readFileSync(fp);
+    const etag = '"' + buf.length + '-' + crypto.createHash('sha1').update(buf).digest('hex').slice(0, 12) + '"';
+    if (req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag, 'Cache-Control': cc }); return res.end(); }
+    const headers = { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': cc, ETag: etag };
+    if (buf.length > 1024 && ['.html', '.js', '.css', '.json', '.txt', '.svg'].includes(ext) && wantGzip(req)) {
+      const gz = zlib.gzipSync(buf);
+      res.writeHead(200, { ...headers, 'Content-Encoding': 'gzip', 'Content-Length': gz.length, Vary: 'Accept-Encoding' });
+      return res.end(gz); }
+    res.writeHead(200, { ...headers, 'Content-Length': buf.length });
+    return res.end(buf);
   } catch (e) { console.error(e); json(res, 500, { error: 'Server error' }); }
 });
 server.listen(PORT, () => console.log(`Majestic Auction on http://localhost:${PORT}`));

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-33">
+<meta name="build" content="v2026.12.23-34">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars, trade-in & live auctions. Call 17466663.">
 <meta name="theme-color" content="#0a2540">
@@ -88,13 +88,23 @@ main{max-width:1100px;margin:auto;padding:0 16px 28px}
 .searchBox .sClear{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:#eef0f3;color:var(--mut);width:30px;height:30px;border-radius:50%;display:none}
 /* tabs */
 .chipsRow{display:flex;gap:8px;padding:14px 0 4px;flex-wrap:wrap;align-items:center}
-.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px;color:var(--ink);position:relative}
+.chip{padding:8px 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px;color:var(--ink);position:relative}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .chip .dot{position:absolute;top:6px;inset-inline-end:7px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
 .headRow{display:flex;align-items:baseline;gap:10px;margin:10px 0 2px}
 .headRow h2{font-size:19px;margin:0}
 .headRow .muted{font-size:13px}
 .liveStamp{margin-inline-start:auto;font-size:12.5px;color:var(--mut);font-weight:600;white-space:nowrap}
+/* revision 34: manual refresh, recently-viewed row, skeleton loaders */
+.refreshBtn{margin-inline-start:2px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:19px;line-height:1;display:inline-grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.recentRow{display:flex;gap:12px;overflow-x:auto;padding:6px 0 10px;scroll-snap-type:x proximity}
+.recentRow .card{flex:0 0 228px;scroll-snap-align:start}
+.skelCard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.skel{display:block;background:linear-gradient(100deg,var(--line) 40%,rgba(127,127,127,.18) 50%,var(--line) 60%);background-size:200% 100%;animation:skelShine 1.3s infinite}
+@keyframes skelShine{to{background-position:-200% 0}}
+.skelMedia{aspect-ratio:4/3}
+.skelLine{height:13px;border-radius:6px;margin:10px 14px}
+.skelHist{height:15px;border-radius:6px;margin:9px 0}
 /* one clean grid */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 0 8px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
@@ -1121,7 +1131,7 @@ html[data-theme="dark"] .logo img,html[data-theme="dark"] .srDrawerHead img,html
  <div><b>Popular cars:</b> <a href="/cars/toyota-corolla-16-2026/">Toyota Corolla</a> · <a href="/cars/toyota-land-cruiser-2026/">Toyota Land Cruiser</a> · <a href="/cars/nissan-patrol-xe-2026/">Nissan Patrol</a> · <a href="/cars/haval-h9-2027/">Haval H9</a> · <a href="/cars/kia-seltos-2026/">Kia Seltos</a> · <a href="/cars/hyundai-tucson-2026/">Hyundai Tucson</a> · <a href="/cars/toyota-camry-le-2026/">Toyota Camry</a> · <a href="/cars/kia-sportage-2026/">Kia Sportage</a> · <a href="/used/">Used cars</a></div>
  <div dir="rtl" lang="ar"><b>بالعربية:</b> <a href="/ar/brands/toyota/">سيارات Toyota</a> · <a href="/ar/brands/nissan/">سيارات Nissan</a> · <a href="/ar/brands/hyundai/">سيارات Hyundai</a> · <a href="/ar/brands/kia/">سيارات Kia</a> · <a href="/ar/brands/mg/">سيارات MG</a> · <a href="/ar/used/">سيارات مستعملة</a></div></div>
 </div>
- <div class="srBuildBar">BUILD v2026.12.23-33</div>
+ <div class="srBuildBar">BUILD v2026.12.23-34</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a>
 <a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -1166,11 +1176,13 @@ html[data-theme="dark"] .logo img,html[data-theme="dark"] .srDrawerHead img,html
    <button class="chip" data-f="plate" onclick="setFilter('plate')" data-i="plates">Plates</button>
    <button class="chip" data-f="watch" onclick="setFilter('watch')" data-i="watchlist">Watchlist</button>
    <button class="chip" data-f="ended" onclick="setFilter('ended')" data-i="ended">Ended</button>
+   <button class="chip" data-f="soon" onclick="setFilter('soon')" data-i="soon">Ending soon</button>
    <button class="chip filterBtn" onclick="openFilters()"><span data-i="filters">Filters</span><span class="dot hidden" id="filterDot"></span></button>
   </div>
   <div class="headRow" id="allHead"><h2 id="allTitle">All lots</h2><span class="muted" id="resultsCount"></span>
-   <span class="liveStamp" id="liveStamp"><span class="liveDot">●</span> Live</span></div>
-  <div id="lots" class="grid"></div>
+   <span class="liveStamp" id="liveStamp"><span class="liveDot">●</span> Live</span><button class="refreshBtn" id="refreshBtn" onclick="load(true)" aria-label="Refresh">⟳</button></div>
+  <div id="recentWrap" class="hidden"><div class="headRow"><h3 id="recentTitle" style="margin:0;font-size:16px"></h3></div><div id="recentRow" class="recentRow"></div></div>
+  <div id="lots" class="grid"><div class="skelCard" aria-hidden="true"><span class="skel skelMedia"></span><span class="skel skelLine" style="width:55%"></span><span class="skel skelLine" style="width:80%"></span></div><div class="skelCard" aria-hidden="true"><span class="skel skelMedia"></span><span class="skel skelLine" style="width:55%"></span><span class="skel skelLine" style="width:80%"></span></div><div class="skelCard" aria-hidden="true"><span class="skel skelMedia"></span><span class="skel skelLine" style="width:55%"></span><span class="skel skelLine" style="width:80%"></span></div><div class="skelCard" aria-hidden="true"><span class="skel skelMedia"></span><span class="skel skelLine" style="width:55%"></span><span class="skel skelLine" style="width:80%"></span></div></div>
 
   <section class="panel"><h2 data-i="how">How it works</h2><div class="steps" id="howSteps"></div>
    <button class="btn primary" style="margin-top:14px" onclick="openHow()" data-i="howBtn">How to deposit &amp; bid</button></section>
@@ -1361,7 +1373,7 @@ html[data-theme="dark"] .logo img,html[data-theme="dark"] .srDrawerHead img,html
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-33" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
+<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-34" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
 <script>
 let S=null,filter='all',ar=(function(){const s=localStorage.getItem('ma_lang');if(s!==null)return s==='ar';return /^ar/i.test(navigator.language||'')})(),deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -1384,13 +1396,13 @@ function localErr(j){const m=j.minimum?money(j.minimum):'';
   return map[j.code]||j.error||'Error'}
 const money=n=>Number(n||0).toLocaleString('en-US');
 const carSVG=(w)=>`<svg width="${w||300}" viewBox="0 0 320 130" fill="none" aria-hidden="true"><path d="M18 92 L40 62 Q46 52 66 49 L102 44 Q126 22 162 20 L206 20 Q238 22 262 46 L292 54 Q306 58 306 74 L306 92" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><path d="M18 92 L58 92 M108 92 L214 92 M264 92 L306 92" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><circle cx="83" cy="93" r="17" stroke="#111827" stroke-width="5"/><circle cx="239" cy="93" r="17" stroke="#111827" stroke-width="5"/><path d="M112 43 Q132 27 160 26 L160 43 Z M170 26 L202 26 Q226 28 244 43 L170 43 Z" fill="rgba(10,37,64,.08)"/><path d="M14 108 L310 108" stroke="#d1d5db" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10"/></svg>`;
-const T={en:{liveLots:'Live lots',plates:'Plates',cars:'Cars',all:'All',watchlist:'Watchlist',ended:'Ended',filters:'Filters',
+const T={en:{liveLots:'Live lots',plates:'Plates',cars:'Cars',all:'All',watchlist:'Watchlist',ended:'Ended',soon:'Ending soon',filters:'Filters',
  how:'How it works',howBtn:'How to deposit & bid',accountDeposit:'Account + fixed deposit',
  chooseDeposit:'Fixed deposit (BenefitPay, confirmed by Majestic before bidding)',tier1:'Start bidding',tier2:'Most popular',tier3:'Premium lots',
  create:'Create account',login:'Log in',emailLbl:'Email',passLbl:'Password',nameLbl:'Full name',phoneLbl:'Phone (WhatsApp)',pass2Lbl:'Confirm password',loginNote:'Log in with the email, password and CPR you registered with. New here? Tap "Create account" above.',signupNote:'Creating your account signs you in automatically. Bidding unlocks once Majestic confirms your deposit.',forgot:'Forgot password?',forgotText:'Ask Majestic on WhatsApp for a 6-digit reset code, then enter it here.',
  reset:'Reset password',rules:'Rules, refunds & transfer',install:'Install as an app',auction:'Auction',account:'Account',rulesShort:'Rules',
  sortBy:'Sort by',type:'Type',priceRange:'Price range (BHD)',apply:'Apply filters',clear:'Clear',cancel:'Cancel'},
-ar:{liveLots:'مزادات حية',plates:'لوحات',cars:'سيارات',all:'الكل',watchlist:'المفضلة',ended:'انتهت',filters:'الفلاتر',
+ar:{liveLots:'مزادات حية',plates:'لوحات',cars:'سيارات',all:'الكل',watchlist:'المفضلة',ended:'انتهت',soon:'ينتهي قريباً',filters:'الفلاتر',
  how:'كيف يشتغل المزاد',howBtn:'شلون تودع وتزايد',accountDeposit:'حساب + تأمين ثابت',
  chooseDeposit:'التأمين الثابت (BenefitPay، ويؤكده المعرض قبل المزايدة)',tier1:'ابدأ المزايدة',tier2:'الأكثر اختياراً',tier3:'للمعروض المميزة',
  create:'إنشاء حساب',login:'دخول',emailLbl:'الإيميل',passLbl:'كلمة السر',nameLbl:'الاسم الكامل',phoneLbl:'رقم التلفون (واتساب)',pass2Lbl:'تأكيد كلمة السر',loginNote:'سجل دخولك بالإيميل وكلمة السر ورقم البطاقة اللي سجلت فيهم. جديد؟ اضغط «إنشاء حساب» فوق.',signupNote:'إنشاء الحساب يسجّل دخولك تلقائياً. المزايدة تفتح بعد ما الفخامة تؤكد تأمينك.',forgot:'نسيت كلمة السر؟',forgotText:'اطلب من الفخامة على واتساب كود إعادة تعيين من 6 أرقام وادخله هنا.',
@@ -1421,6 +1433,7 @@ function howStepsHtml(){const s=S?S.settings:{deadlineHours:48};
 function applyLang(){document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
   document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(T[ar?'ar':'en'][k])e.textContent=T[ar?'ar':'en'][k]});
   $('langBtn').textContent=ar?'English':'العربية';
+  const _rb=$('refreshBtn');if(_rb)_rb.setAttribute('aria-label',L('Refresh','تحديث'));
   $('brand').textContent=ar?'مزاد الفخامة':'Majestic Auction';
   $('brandSub').textContent=ar?'سيارات ولوحات أرقام بحرينية فقط':'Cars & Bahrain number plates only';
   $('ownerBtn').textContent=ar?'المالك':'Owner';
@@ -1502,20 +1515,34 @@ function openBenefitPay(iban){copyText(iban);
   if(/android/i.test(ua))location.href='intent://#Intent;package=com.benefit.benefitpay;scheme=benefitpay;end';
   else if(/iphone|ipad/i.test(ua)){location.href='benefitpay://';setTimeout(()=>{if(!document.hidden)location.href='https://apps.apple.com/us/app/benefitpay/id1249328388'},1200)}
   else window.open('https://apps.apple.com/us/app/benefitpay/id1249328388','_blank')}
-let loading=false,ownerLoaded=false,loadQueued=false,gridSig='',detailSig='',langSig='';
+/* Rev34: the live stamp reflects the SSE connection state, not just the
+   last fetch — a dropped stream says so instead of looking live. */
+let liveConn=false;
+function stampHtml(){const t=new Date().toLocaleTimeString();
+  return liveConn?'<span class="liveDot">●</span> '+L('Live · updated ','مباشر · تحديث ')+t
+   :'<span class="liveDot" style="color:var(--red)">●</span> '+L('Reconnecting… · updated ','جارٍ إعادة الاتصال… · تحديث ')+t}
+function renderLiveStamp(){const el=$('liveStamp');if(el)el.innerHTML=stampHtml()}
+let loading=false,ownerLoaded=false,loadQueued=false,gridCtx='',detailSig='',langSig='';
 async function load(manual,poll){if(loading){loadQueued=true;return}loading=true;
-  try{S=await api('/api/state')}catch(e){loading=false;if(!poll)toast(e.message);
+  const prevLots=S&&S.lots?S.lots:null;
+  try{S=await api('/api/state?lots=summary')}catch(e){loading=false;if(!poll)toast(e.message);
     if(loadQueued){loadQueued=false;load(manual,poll)}return}
   loading=false;
+  // Rev34: summary state carries no bid histories. Keep the history already
+  // held for a lot whose bid count has not moved, so an open detail never
+  // loses its history to a background refresh.
+  if(prevLots){const prevById=new Map(prevLots.map(l=>[l.id,l]));
+    for(const nl of S.lots){const ol=prevById.get(nl.id);
+      if(ol&&ol.bids&&ol.bidCount===nl.bidCount)nl.bids=ol.bids}}
   const wa='https://wa.me/973'+S.settings.whatsapp;
   $('wa').href=wa;$('waFoot').href=wa;$('waFoot').textContent=S.settings.whatsapp;$('waHow').href=wa;
-  const live=S.lots.filter(l=>l.status==='live');
-  $('liveStamp').innerHTML='<span class="liveDot">●</span> '+L('Live · updated ','مباشر · تحديث ')+new Date().toLocaleTimeString();
+  $('liveStamp').innerHTML=stampHtml();
   const ls=JSON.stringify([ar,S.settings.deadlineHours,S.settings.whatsapp,S.user&&S.user.id]);
   if(ls!==langSig){langSig=ls;applyLang()}
   renderMe();render();
   lotDeepLink();
-  if(detailId)updateDetail();
+  if(detailId){updateDetail();
+    const dl=lotById(detailId);if(dl&&!dl.bids)refreshDetailLot(detailId)}
   if(S.owner){$('ownerLock').classList.add('hidden');$('ownerBody').classList.remove('hidden');
     if(!poll||!ownerLoaded){loadOwner();fillSettings();ownerLoaded=true}}
   if(manual)toast(L('Refreshed ✓','تم التحديث ✓'));
@@ -1570,35 +1597,37 @@ const plateHtml=(l,big)=>`<div class="plateWrap"><div class="plate ${big?'lg':'s
 function mediaHtml(l,big){const imgs=imgsOf(l);
   if(l.type==='plate')return plateHtml(l,big);
   if(imgs.length)return big?`<img class="gMain" id="gMain" src="${esc(imgs[galleryIdx]||imgs[0])}" alt="${esc(l.title)}">`
-    :`<img class="main" src="${esc(imgs[0])}" alt="${esc(l.title)}" loading="lazy">`;
+    :`<img class="main" src="${esc(imgs[0])}" alt="${esc(l.title)}" loading="lazy" decoding="async">`;
   return `<div class="carArt">${carSVG(big?420:230)}</div>`}
 function statusPills(l){const p=[];
   if(l.status==='live'){
     if(l.leading)p.push(`<span class="pill ok">${L('You are leading','أنت الأول')}</span>`);
     else if(l.outbid||l.myBid)p.push(`<span class="pill bad">${L('Outbid','تجاوزوك')}</span>`);
+    if(l.endsAt>Date.now()&&l.endsAt-Date.now()<36e5)p.push(`<span class="pill bad">${L('Ending soon','ينتهي قريباً')}</span>`);
     if(l.hasReserve&&l.currentPrice)p.push(l.reserveMet?`<span class="pill ok">${L('Reserve met ✓','الاحتياطي تحقق ✓')}</span>`
       :`<span class="pill grey">${L('Reserve not met','الاحتياطي لم يتحقق')}</span>`);
     if(l.buyNow&&l.buyNow>l.currentPrice)p.push(`<span class="pill accent">${L('Buy now','شراء فوري')} ${money(l.buyNow)}</span>`);
   }else if(l.status==='won')p.push(`<span class="pill ok">${L('Sold','انباعت')} ${money(l.currentPrice)} BD</span>`);
   else p.push(`<span class="pill grey">${L('Unsold','ما انباعت')}</span>`);
   return p.join('')}
-function lotCard(l){const left=l.endsAt-Date.now(),watching=S.watchlist.includes(l.id);
-  const meta=l.status==='live'
+function cardMeta(l){const left=l.endsAt-Date.now();
+  return l.status==='live'
     ?`<span class="liveDot">● ${L('LIVE','حي')}</span><span>·</span><span>${l.bidCount} ${L(l.bidCount===1?'bid':'bids','مزايدة')}</span><span>·</span><span><span class="count ${left<36e5?'urgent':''}" data-ends="${l.endsAt}">${fmtLeft(left)}</span></span>`
-    :`<span>${l.status==='won'?''+L('Sold','انباعت'):L('Ended','انتهى')}</span><span>·</span><span>${l.bidCount} ${L('bids','مزايدة')}</span>`;
-  return `<article class="card" onclick="openDetail(${l.id})" role="button" tabindex="0"
-    onkeydown="if(event.key==='Enter')openDetail(${l.id})">
+    :`<span>${l.status==='won'?''+L('Sold','انباعت'):L('Ended','انتهى')}</span><span>·</span><span>${l.bidCount} ${L('bids','مزايدة')}</span>`}
+function lotCard(l){const watching=S.watchlist.includes(l.id);
+  return `<article class="card" data-lot="${l.id}" onclick="openDetail(${l.id})" role="button" tabindex="0"
+    onkeydown="if(event.key==='Enter')openDetail(${l.id})" onmouseenter="prefetchLot(${l.id})" ontouchstart="prefetchLot(${l.id})">
    <div class="media">${mediaHtml(l)}
     ${isNew(l)&&l.status==='live'?`<span class="newBadge">${L('NEW','جديد')}</span>`:''}
     <button class="bookmark ${watching?'on':''}" onclick="event.stopPropagation();watch(${l.id})" aria-label="Watchlist">${bookmarkSVG(watching)}</button>
     <button class="bookmark shareBk" onclick="event.stopPropagation();shareLot(${l.id})" aria-label="Share">${shareSVG(16)}</button>
    </div>
    <div class="body">
-    <div class="meta">${meta}</div>
+    <div class="meta jsMeta">${cardMeta(l)}</div>
     <h3>${esc(l.title)}</h3>
-    <span class="priceLabel">${l.currentPrice?L('Current bid','المزايدة الحالية'):L('Opening bid','سعر الافتتاح')}</span>
-    <div class="price">${money(priceOf(l))} <small>BHD</small></div>
-    <div class="pills">${statusPills(l)}</div>
+    <span class="priceLabel jsPriceLabel">${l.currentPrice?L('Current bid','المزايدة الحالية'):L('Opening bid','سعر الافتتاح')}</span>
+    <div class="price jsPrice">${money(priceOf(l))} <small>BHD</small></div>
+    <div class="pills jsPills">${statusPills(l)}</div>
    </div></article>`}
 function onSearch(){if(curView!=='home')go('home');$('qClear').style.display=$('q').value?'block':'none';render()}
 function clearSearch(){$('q').value='';onSearch();$('q').focus()}
@@ -1606,6 +1635,7 @@ function filteredLots(){const q=($('q').value||'').trim().toLowerCase();
   let lots=S.lots.filter(l=>{
     if(filter==='car'||filter==='plate')return l.type===filter&&l.status==='live';
     if(filter==='watch')return S.watchlist.includes(l.id);
+    if(filter==='soon')return l.status==='live'&&(l.endsAt-Date.now())<24*36e5;
     if(filter==='ended')return l.status!=='live';
     return l.status==='live'});
   if(q)lots=lots.filter(l=>(l.title+' '+(l.details||'')+' '+JSON.stringify(l.extra||{})).toLowerCase().includes(q));
@@ -1614,19 +1644,56 @@ function filteredLots(){const q=($('q').value||'').trim().toLowerCase();
   lots.sort((a,b)=>sortBy==='priceAsc'?priceOf(a)-priceOf(b):sortBy==='priceDesc'?priceOf(b)-priceOf(a)
     :sortBy==='bids'?b.bidCount-a.bidCount:sortBy==='newest'?((b.created||b.id)-(a.created||a.id)):a.endsAt-b.endsAt);
   return lots}
+function emptyLotsHtml(q){return `<div class="panel emptyBox">
+    <p>${q?L('No lots match your search.','لا معروض يطابق بحثك.')
+      :filter==='watch'?L('Your watchlist is empty — tap the bookmark on any lot.','مفضلتك فارغة — اضغط علامة الحفظ على أي معروض.')
+      :filter==='soon'?L('Nothing ends in the next 24 hours.','لا شيء ينتهي خلال الـ24 ساعة الجاية.')
+      :filter==='car'?L('No cars listed yet. Cars appear here when Majestic adds them.','لا سيارات معروضة بعد. السيارات تظهر هنا لما تضيفها الفخامة.')
+      :L('No lots here yet. Majestic adds cars and plates from Owner admin.','لا يوجد معروض هنا بعد. الفخامة تضيف السيارات واللوحات من إدارة المالك.')}</p></div>`}
+/* Rev34 surgical grid updates: when the visible lot set and its order are
+   unchanged, a refresh patches only the fields that moved (price, meta,
+   pills, bookmark, title, cover) in place — card DOM nodes, scroll position
+   and loaded images survive, instead of a full innerHTML rebuild. */
+const lotDynSig=l=>JSON.stringify([l.currentPrice,l.bidCount,l.status,l.endsAt,l.leading,l.outbid,l.myBid,l.reserveMet,l.buyNow,l.watchCount,l.title,imgsOf(l)[0]||'']);
+function cardEl(id){return $('lots').querySelector(`article[data-lot="${id}"]`)}
+function patchCard(el,l){const watching=S.watchlist.includes(l.id);
+  const price=el.querySelector('.jsPrice');if(price)price.innerHTML=money(priceOf(l))+' <small>BHD</small>';
+  const pl=el.querySelector('.jsPriceLabel');if(pl)pl.textContent=l.currentPrice?L('Current bid','المزايدة الحالية'):L('Opening bid','سعر الافتتاح');
+  const meta=el.querySelector('.jsMeta');if(meta)meta.innerHTML=cardMeta(l);
+  const pills=el.querySelector('.jsPills');if(pills)pills.innerHTML=statusPills(l);
+  const h=el.querySelector('h3');if(h&&h.textContent!==l.title)h.textContent=l.title;
+  const img=el.querySelector('img.main'),imgs=imgsOf(l);
+  if(img&&imgs.length&&img.getAttribute('src')!==imgs[0])img.src=imgs[0];
+  const bm=el.querySelector('.bookmark');if(bm){bm.classList.toggle('on',watching);bm.innerHTML=bookmarkSVG(watching)}}
+/* Rev34: recently viewed lots (client-side only, like the showroom's). */
+let recentIds=[];try{recentIds=JSON.parse(localStorage.getItem('ma_recent')||'[]')}catch(e){recentIds=[]}
+let recentSig='';
+function noteRecent(id){recentIds=[id,...recentIds.filter(x=>x!==id)].slice(0,8);
+  try{localStorage.setItem('ma_recent',JSON.stringify(recentIds))}catch(e){}}
+function renderRecent(){const wrap=$('recentWrap');if(!wrap||!S)return;
+  const q=($('q').value||'').trim();
+  const lots=(filter==='all'&&!q)?recentIds.map(id=>lotById(id)).filter(Boolean):[];
+  const sig=JSON.stringify([ar,lots.map(l=>[l.id,lotDynSig(l),S.watchlist.includes(l.id)])]);
+  if(sig!==recentSig){recentSig=sig;
+    if(lots.length){$('recentTitle').textContent=L('Recently viewed','شاهدتها مؤخراً');
+      $('recentRow').innerHTML=lots.map(lotCard).join('')}}
+  wrap.classList.toggle('hidden',!lots.length)}
 function render(){if(!S)return;
   const q=($('q').value||'').trim();
   const lots=filteredLots();
-  const sig=JSON.stringify([ar,filter,sortBy,priceMin,priceMax,q,S.watchlist,
-    lots.map(l=>[l.id,l.currentPrice,l.bidCount,l.status,l.endsAt,l.leading,l.outbid,l.reserveMet,l.buyNow,l.watchCount])]);
-  if(sig===gridSig)return;gridSig=sig;
   $('resultsCount').textContent=lots.length+' '+L(lots.length===1?'lot':'lots','معروض');
   $('filterDot').classList.toggle('hidden',!(priceMin!==null||priceMax!==null||sortBy!=='ending'));
-  $('lots').innerHTML=lots.map(lotCard).join('')||`<div class="panel emptyBox">
-    <p>${q?L('No lots match your search.','لا معروض يطابق بحثك.')
-      :filter==='watch'?L('Your watchlist is empty — tap the bookmark on any lot.','مفضلتك فارغة — اضغط علامة الحفظ على أي معروض.')
-      :filter==='car'?L('No cars listed yet. Cars appear here when Majestic adds them.','لا سيارات معروضة بعد. السيارات تظهر هنا لما تضيفها الفخامة.')
-      :L('No lots here yet. Majestic adds cars and plates from Owner admin.','لا يوجد معروض هنا بعد. الفخامة تضيف السيارات واللوحات من إدارة المالك.')}</p></div>`}
+  const grid=$('lots');
+  const ctx=JSON.stringify([ar,filter,sortBy,priceMin,priceMax,q,lots.map(l=>l.id)]);
+  if(ctx!==gridCtx||!grid.querySelector('.card')){gridCtx=ctx;
+    grid.innerHTML=lots.map(lotCard).join('')||emptyLotsHtml(q);
+    for(const l of lots){const el=cardEl(l.id);if(el)el.dataset.sig=lotDynSig(l)}
+  }else{
+    for(const l of lots){const el=cardEl(l.id);if(!el)continue;
+      const sig=lotDynSig(l);if(el.dataset.sig===sig)continue;
+      el.dataset.sig=sig;patchCard(el,l)}
+  }
+  renderRecent()}
 /* ---------- filters sheet ---------- */
 function openSheet(id){closeSheets(true);$('scrim').classList.add('on');$(id).classList.add('on')}
 function closeSheets(keepScrim){['filterSheet','howSheet','confirmSheet'].forEach(i=>$(i).classList.remove('on'));
@@ -1645,6 +1712,19 @@ function clearFilters(){sortBy='ending';priceMin=priceMax=null;$('fMin').value='
   pickFType('all');closeSheets();setFilter('all')}
 /* ---------- lot detail ---------- */
 const lotById=id=>S&&S.lots.find(l=>l.id===id);
+/* ---------- revision 34: per-lot full data (bid history lives here) -------
+   List state is summary-only; the full lot (with its anonymous bid history)
+   is fetched per lot, cached briefly, and prefetched on hover/touch so
+   opening a lot feels instant. */
+const lotFullCache=new Map(),lotFullInflight=new Map();
+async function fetchLotFull(id,force){const c=lotFullCache.get(id);
+  if(!force&&c&&Date.now()-c.at<15000)return c.lot;
+  if(!force&&lotFullInflight.has(id))return lotFullInflight.get(id);
+  const p=api('/api/lot/'+id).then(r=>{lotFullCache.set(id,{lot:r.lot,at:Date.now()});lotFullInflight.delete(id);return r.lot})
+    .catch(e=>{lotFullInflight.delete(id);throw e});
+  lotFullInflight.set(id,p);return p}
+function prefetchLot(id){if(id)fetchLotFull(id).catch(()=>{})}
+function refreshDetailLot(id){fetchLotFull(id,true).then(f=>{if(f)applyLot(f)}).catch(()=>{})}
 const minBidOf=l=>l.nextMinimum||(l.currentPrice?l.currentPrice+(l.increment||50):l.opening);
 const MAX_BID=10000000;
 function specRows(l){const ex=l.extra||{};
@@ -1653,7 +1733,9 @@ function specRows(l){const ex=l.extra||{};
       [L('Accidents','الحوادث'),ex.accidents],[L('Service history','سجل الصيانة'),ex.service]]
     :[[L('Plate number','رقم اللوحة'),plateNumOf(l)],[L('Plate type','نوع اللوحة'),ex.plateType]];
   return rows.filter(x=>x[1])}
-function historyHtml(l){if(!l.bids.length)
+function historyHtml(l){if(!l.bids)
+    return `<span class="skel skelHist"></span><span class="skel skelHist"></span><span class="skel skelHist"></span><p class="muted">${L('Loading bid history…','جارٍ تحميل سجل المزايدات…')}</p>`;
+  if(!l.bids.length)
     return `<p class="muted">${L('No bids yet — be the first.','لا مزايدات بعد — كن الأول.')}</p>`;
   return l.bids.map(b=>`<div class="histRow"><span>${b.mine?'<b class="ok">'+L('You','أنت')+'</b>'
     :L('Bidder','مزايد')+' #'+b.bidderNo}</span><span><b>${money(b.amount)} BD</b>
@@ -1682,7 +1764,8 @@ function bidBoxHtml(l){const min=minBidOf(l),u=S.user;
    <input aria-label="Your bid amount (BD)" id="bid${l.id}" type="number" inputmode="numeric" step="1" min="${min}" placeholder="${min}"
      oninput="bidCalc(${l.id})" onkeydown="if(event.key==='Enter'){event.preventDefault();bid(${l.id})}">
    <div class="quickChips">
-    ${[0,50,100,500].map(n=>`<button type="button" onclick="quickBid(${l.id},${min+n})">${n===0?L('Minimum','الحد الأدنى')+' · ':''}${money(min+n)} BD</button>`).join('')}
+    ${[1,5,10].map(k=>{const a=(l.currentPrice?l.currentPrice:l.opening-(l.increment||50))+k*(l.increment||50);
+      return `<button type="button" onclick="quickBid(${l.id},${a})">${k===1?L('Minimum','الحد الأدنى'): '+'+k+' '+L('increments','زيادات')} · ${money(a)} BD</button>`}).join('')}
    </div>
    <div id="bidErr${l.id}" class="bad" style="min-height:20px;font-size:14px;margin-top:6px"></div>
    <div class="calcRows" id="bidCalc${l.id}"></div>
@@ -1714,6 +1797,7 @@ function quickBid(id,amount){const l=lotById(id),inp=$('bid'+id);if(!l||!inp)ret
   inp.value=Math.max(amount,minBidOf(l));bidCalc(id);inp.focus()}
 function openDetail(id,keepGallery){const l=lotById(id);if(!l)return;
   if(detailId!==id||!keepGallery)galleryIdx=0;
+  noteRecent(id);
   const prevBid=detailId===id&&$('bid'+id)?$('bid'+id).value:'';
   detailId=id;detailSig='';const imgs=imgsOf(l),watching=S.watchlist.includes(l.id),left=l.endsAt-Date.now();
   $('detailBody').innerHTML=`
@@ -1758,7 +1842,9 @@ function openDetail(id,keepGallery){const l=lotById(id);if(!l)return;
   if(prevBid&&$('bid'+id)){$('bid'+id).value=prevBid}
   if($('bid'+id))bidCalc(id);
   const m=$('detailModal');m.classList.add('on');m.setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';$('detailScroll').scrollTop=0}
+  document.body.style.overflow='hidden';$('detailScroll').scrollTop=0;
+  renderRecent();
+  if(!l.bids)fetchLotFull(id).then(f=>{if(f)applyLot(f)}).catch(()=>{})}
 function renderDetailBar(l){const left=l.endsAt-Date.now();
   $('detailBar').innerHTML=l.status==='live'
    ?`<div><div class="sbLot">${lotIdentityHtml(l)}</div><div class="sbPrice" id="sbPrice">${money(priceOf(l))} BHD</div>
@@ -1904,7 +1990,8 @@ function buynow(id,price){const l=lotById(id);if(!l||placing)return;
   openSheet('confirmSheet')}
 function applyLot(lot){if(!lot||!S)return;const i=S.lots.findIndex(x=>x.id===lot.id);
   if(i>=0)S.lots[i]=lot;else S.lots.push(lot);
-  gridSig='';render();if(detailId===lot.id)updateDetail()}
+  lotFullCache.set(lot.id,{lot,at:Date.now()});
+  render();if(detailId===lot.id)updateDetail()}
 async function confirmPlace(){if(!pending||placing)return;placing=true;const p=pending;
   const cb=$('confirmBtn'),oldText=cb.textContent;
   cb.disabled=true;cb.style.opacity='.6';cb.textContent=L('Placing…','جارٍ التنفيذ…');
@@ -1912,7 +1999,15 @@ async function confirmPlace(){if(!pending||placing)return;placing=true;const p=p
     if(p.kind==='buynow'){const r=await api('/api/buynow',{lotId:p.lotId,expectedPrice:p.max,idempotencyKey:p.key});
       pending=null;closeSheets();applyLot(r.lot);meSig='';const _inp=$('bid'+p.lotId);if(_inp){_inp.value='';bidCalc(p.lotId)}await load();
       toast(L('You won — see My account for payment','فزت — شوف حسابك للدفع'));closeDetail();go('account')}
-    else{const r=await api('/api/bid',{lotId:p.lotId,amount:p.max,idempotencyKey:p.key});
+    else{// Rev34 optimistic patch: show the new price/lead at once; the
+      // server response below replaces it with the truth, and any error
+      // rolls back via the error lot or a forced refetch.
+      const cur=lotById(p.lotId);
+      if(cur)applyLot({...cur,currentPrice:p.max,leading:true,outbid:false,
+        myBid:Math.max(cur.myBid||0,p.max),bidCount:(cur.bidCount||0)+1,
+        nextMinimum:p.max+(cur.increment||50),
+        bids:cur.bids?[{amount:p.max,created:Date.now(),bidderNo:0,mine:true},...cur.bids]:cur.bids});
+      const r=await api('/api/bid',{lotId:p.lotId,amount:p.max,idempotencyKey:p.key});
       pending=null;closeSheets();applyLot(r.lot);meSig='';const _inp=$('bid'+p.lotId);if(_inp){_inp.value='';bidCalc(p.lotId)}
       let msg=r.leading
         ?L('You are leading at ','أنت الأول بـ ')+money(r.currentPrice)+' BD'
@@ -1923,6 +2018,7 @@ async function confirmPlace(){if(!pending||placing)return;placing=true;const p=p
   }catch(e){
     // Keep sheet + same idempotency key: a retry can never double-bid.
     if(e.data&&e.data.lot)applyLot(e.data.lot);
+    else if(p)refreshDetailLot(p.lotId); // roll the optimistic patch back to server truth
     const ce=$('confirmErr');if(ce)ce.textContent=e.message;
     toast(e.message);load(false,true);
   }finally{placing=false;cb.disabled=false;cb.style.opacity='1';cb.textContent=oldText}}
@@ -2029,12 +2125,29 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){
 applyLang();load();
 setInterval(()=>{document.querySelectorAll('[data-ends]').forEach(e=>{const left=+e.dataset.ends-Date.now();
   e.textContent=fmtLeft(left);e.classList.toggle('urgent',left>0&&left<36e5)})},1000);
-/* Instant live: SSE ping on every bid/buy-now/close -> refetch. Fallback poll if SSE drops. */
-let es=null,esTimer=null;
-function connectLive(){try{es=new EventSource('/api/events');
-  es.onmessage=()=>{if(document.hidden)return;clearTimeout(esTimer);esTimer=setTimeout(()=>load(false,true),120)};
-  es.onerror=()=>{/* EventSource auto-reconnects; fallback poll below covers gaps */};
- }catch(e){}}
+/* Instant live (rev34): SSE pings carry the changed lot id, so a bid
+   patches just that lot (full data via /api/lot/:id) instead of refetching
+   the world; account/settings/close events still do a summary refresh.
+   Reconnect: EventSource retries by itself while CONNECTING; if the stream
+   CLOSES we recreate it with backoff (1s -> 30s), the stamp switches to
+   "Reconnecting…", the manual refresh button sits beside it, and the
+   fallback poll below keeps covering gaps. */
+let es=null,esTimer=null,esBackoff=1000,esOpened=false;
+async function handleLiveMsg(d){
+  if(d&&d.lotId&&(d.kind==='bid'||d.kind==='buynow'||d.kind==='lot')){
+    try{const f=await fetchLotFull(d.lotId,true);if(f){applyLot(f);return}}catch(e){}}
+  load(false,true)}
+function connectLive(){if(es){try{es.close()}catch(e){}}
+  try{es=new EventSource('/api/events')}catch(e){scheduleReconnect();return}
+  es.onopen=()=>{const was=esOpened;esOpened=true;esBackoff=1000;liveConn=true;renderLiveStamp();
+    if(was)load(false,true)};
+  es.onmessage=ev=>{if(document.hidden)return;let d=null;
+    try{d=JSON.parse(ev.data)}catch(e){}
+    clearTimeout(esTimer);esTimer=setTimeout(()=>handleLiveMsg(d),120)};
+  es.onerror=()=>{liveConn=false;renderLiveStamp();
+    if(es&&es.readyState===2)scheduleReconnect()}}
+function scheduleReconnect(){const wait=esBackoff;esBackoff=Math.min(esBackoff*2,30000);
+  setTimeout(()=>{if(!es||es.readyState!==1)connectLive()},wait)}
 connectLive();
 setInterval(()=>{if(document.hidden)return;
   if(!es||es.readyState!==1)load(false,true)},2000);
