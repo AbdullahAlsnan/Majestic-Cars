@@ -2,6 +2,11 @@
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a2540">
+<script>/* revision 33: dark mode — honour the stored/system theme offline too */
+(function(){var t='light';try{var s=localStorage.getItem('majestic_theme');if(s==='dark'||s==='light')t=s;else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}
+document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0b0c0f':'#0a2540')})();
+</script>
 <title>Majestic Cars — Offline</title>
 <link rel="icon" type="image/png" href="/icon-192.png">
 <style>
@@ -16,6 +21,10 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 
 .btn{display:inline-block;margin-top:16px;background:#0a2540;color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:12px}
 .btn.gold{background:#c9a227;color:#231a00;margin-inline-start:8px}
 footer{background:#06182c;color:#7e97ad;text-align:center;font-size:11px;letter-spacing:.16em;padding:9px 12px}
+html[data-theme="dark"] body{background:#0c0d10;color:#e8edf3}
+html[data-theme="dark"] .card{background:#17181d;border-color:#2b2f37}
+html[data-theme="dark"] .card h1{color:#e8edf3}
+html[data-theme="dark"] .card p{color:#a7b3c2}
 </style></head><body>
 <header><img src="/logo.png" alt="Majestic Cars"></header>
 <main><div class="card">

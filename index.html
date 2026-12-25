@@ -1,10 +1,24 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v2026.12.23-32">
+<meta name="build" content="v2026.12.23-33">
 <title>Majestic Cars | الفخامة للسيارات — Showroom &amp; Auction</title>
 <meta name="description" content="Majestic Cars | الفخامة للسيارات — Arad, Bahrain. New & used cars, zero down payment financing on selected cars, trade-in & live auctions. Call 17466663.">
 <meta name="theme-color" content="#0a2540">
+<script>/* revision 33: dark mode — resolve the theme before first paint.
+   A stored choice (localStorage majestic_theme) wins; otherwise follow the
+   device via prefers-color-scheme. majThemeToggle() flips and remembers. */
+(function(){var t='light';try{var s=localStorage.getItem('majestic_theme');if(s==='dark'||s==='light')t=s;else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}
+document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0b0c0f':'#0a2540')})();
+function majThemeSync(){var b=document.getElementById('themeBtn');if(!b)return;var d=document.documentElement.dataset.theme==='dark',a=document.documentElement.lang==='ar';
+b.setAttribute('aria-label',d?(a?'التبديل إلى الوضع الفاتح':'Switch to light mode'):(a?'التبديل إلى الوضع الداكن':'Switch to dark mode'));
+b.title=d?(a?'الوضع الفاتح':'Light mode'):(a?'الوضع الداكن':'Dark mode')}
+function majThemeToggle(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('majestic_theme',t)}catch(e){}
+document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0b0c0f':'#0a2540');majThemeSync()}
+document.addEventListener('DOMContentLoaded',majThemeSync);
+</script>
 <link rel="canonical" href="https://majestic-auction.onrender.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Majestic Cars">
@@ -724,6 +738,86 @@ body.sr #majChatBtn{display:flex}
 #majChatBtn:hover{filter:brightness(1.12)}
 @media(max-width:640px){#majChatBtn{bottom:calc(66px + env(safe-area-inset-bottom))}}
 
+/* ================= revision 33: DARK MODE =================
+   Opt-in layer scoped to html[data-theme="dark"], set before first paint
+   by the head script (stored choice beats the device setting). Light is
+   the untouched default — every rule below needs the dark attribute.
+   Palette: charcoal page #0c0d10 / card #16181d, maroon + gold accents
+   unchanged, auction navy identity kept on dark steel. */
+.themeBtn{display:grid;place-items:center;color:var(--navy)}
+.themeBtn svg{display:block}
+.themeBtn .icSun{display:none}
+html[data-theme="dark"] .themeBtn{color:#e7c65a}
+html[data-theme="dark"] .themeBtn .icMoon{display:none}
+html[data-theme="dark"] .themeBtn .icSun{display:block}
+html[data-theme="dark"]{--bg:#0c0d10;--card:#16181d;--ink:#edf1f6;--mut:#9aa7b5;--line:#2b2f37;--ok:#4cc38a;--okbg:#123324;--bad:#f0958a;--badbg:#3d1712;--shadow:0 1px 2px rgba(0,0,0,.45)}
+html[data-theme="dark"] body.sr{background:#0c0d10}
+html[data-theme="dark"] a{color:#8fc1f0}
+html[data-theme="dark"] header{background:#121317}
+html[data-theme="dark"] body.sr header{background:rgba(18,19,23,.95);box-shadow:0 1px 0 rgba(255,255,255,.05),0 10px 34px rgba(0,0,0,.4)}
+html[data-theme="dark"] footer{background:#101114}
+html[data-theme="dark"] .ghost,html[data-theme="dark"] .ghostd,html[data-theme="dark"] .chip,html[data-theme="dark"] .panel,html[data-theme="dark"] .tierCard,html[data-theme="dark"] .authTabs button,html[data-theme="dark"] .iban,html[data-theme="dark"] .photoGrid figure,html[data-theme="dark"] .photoGrid button,html[data-theme="dark"] .priceCard,html[data-theme="dark"] .bidBox,html[data-theme="dark"] .quickChips button,html[data-theme="dark"] .sheet,html[data-theme="dark"] .seg button,html[data-theme="dark"] .mcShareMenu,html[data-theme="dark"] .mcShareX,html[data-theme="dark"] .srBrand,html[data-theme="dark"] .srCard,html[data-theme="dark"] .srSteps .st,html[data-theme="dark"] .srBlogCard,html[data-theme="dark"] .srOfferCard,html[data-theme="dark"] .srCatItem,html[data-theme="dark"] .srCmpTable,html[data-theme="dark"] .srSuggest,html[data-theme="dark"] .srSuggest button,html[data-theme="dark"] .srBodyBtn,html[data-theme="dark"] .srWizOpt,html[data-theme="dark"] .srWizBrand,html[data-theme="dark"] .srDoc,html[data-theme="dark"] .srTabs button,html[data-theme="dark"] .srPartners span,html[data-theme="dark"] .iconBtn{background:var(--card)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,html[data-theme="dark"] input[type=file]{background:var(--card)}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#78838f}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{outline-color:rgba(143,193,240,.35);border-color:#8fc1f0}
+html[data-theme="dark"] .ghost:hover,html[data-theme="dark"] .srMenu a:hover,html[data-theme="dark"] .srMenu .mi:hover,html[data-theme="dark"] .srSuggest button:hover{background:#1f2129;border-color:#3a3e47}
+html[data-theme="dark"] .srSuggest button{border-bottom-color:#23252b}
+html[data-theme="dark"] .media,html[data-theme="dark"] .gallery{background:#1d1f25}
+html[data-theme="dark"] .modeSwitch .segWrap{background:#1b1d23}
+html[data-theme="dark"] .bottomNav{background:rgba(15,16,19,.97)}
+html[data-theme="dark"] .stickyBar{background:rgba(15,16,19,.98)}
+html[data-theme="dark"] body.sr .srNav{background:#121317}
+html[data-theme="dark"] .srNavIn a{color:#dbe4ee}
+html[data-theme="dark"] body.sr .srCallBar{background:rgba(18,19,23,.97)}
+html[data-theme="dark"] body.sr .srCallBar a{border-color:#8fc1f0;color:#8fc1f0}
+html[data-theme="dark"] body.sr .srCallBar a.wa{border-color:#1faa55;color:#fff}
+html[data-theme="dark"] .srDrawer{background:#14151a}
+html[data-theme="dark"] .srDrawerHead .x,html[data-theme="dark"] .srDrawerFoot button,html[data-theme="dark"] .srCardBtns .srCmp,html[data-theme="dark"] .srForm2 input,html[data-theme="dark"] .srForm2 textarea,html[data-theme="dark"] .srUFilters input,html[data-theme="dark"] .srUFilters select{background:var(--card)}
+html[data-theme="dark"] .srUFilters input,html[data-theme="dark"] .srUFilters select{border-color:#33363f;color:var(--ink)}
+html[data-theme="dark"] .srSearch .panel{border-color:rgba(255,255,255,.07)}
+html[data-theme="dark"] .srCard{border-color:#26282f}
+html[data-theme="dark"] .srDetail{background:#101114}
+html[data-theme="dark"] .srPriceCard{background:linear-gradient(120deg,#1a1b20,#26200e);border-color:rgba(201,162,39,.45)}
+html[data-theme="dark"] .callPrice,html[data-theme="dark"] .srCatItem span,html[data-theme="dark"] .srGoogle .gStars{color:#d9b64a}
+html[data-theme="dark"] .srArticle p{color:#c3ccd7}
+html[data-theme="dark"] .srSub a{color:#a7b3c2}
+html[data-theme="dark"] .srSuggest .sm{color:#8b98a8}
+html[data-theme="dark"] .srSuggest .sn,html[data-theme="dark"] .srCmpTable th,html[data-theme="dark"] .srForm2 label{color:#e8edf3}
+html[data-theme="dark"] .srCmpTable th{background:#1b1d23}
+html[data-theme="dark"] .srCard .specRow span{background:#1e2129;color:#c3ccd7}
+html[data-theme="dark"] .srStepsMini .ms{background:var(--card);color:#c3ccd7}
+html[data-theme="dark"] .srStepsMini .ms b{color:#e8edf3}
+html[data-theme="dark"] .srTrade{background:#14151a;border-color:#33363f}
+html[data-theme="dark"] .srWizCta{background:linear-gradient(120deg,#26200e,#1c1708);border-color:#5c4d1e}
+html[data-theme="dark"] .srWizCta b{color:#f0d48a}
+html[data-theme="dark"] .srWizCta span{color:#c9bd93}
+html[data-theme="dark"] .srWizProg span{background:#1e2129;color:#9aa7b5}
+html[data-theme="dark"] .srWizProg span.done{background:#17301b;color:#7fc98a}
+html[data-theme="dark"] .srWizWhy{background:#16281a;border-color:#2c4d33;color:#7fc98a}
+html[data-theme="dark"] .srDoc .tick{background:#16281a;color:#7fc98a}
+html[data-theme="dark"] .pill.req{background:#2b2110;color:#e7c65a;border-color:#5c4d1e}
+html[data-theme="dark"] .srOpenBadge{background:#1e2129;color:#9aa7b5}
+html[data-theme="dark"] .srOpenBadge.on{background:#123324;color:#4cc38a}
+html[data-theme="dark"] .srOpenBadge.off{background:#3d1712;color:#f0958a}
+html[data-theme="dark"] .srSuggest .sb{background:#123324;color:#4cc38a}
+html[data-theme="dark"] .srSuggest .sb.req{background:#2b2110;color:#e7c65a}
+html[data-theme="dark"] .antiNote{background:#15202e;border-color:#274058}
+html[data-theme="dark"] .srCatItem.wa{background:#12291a;border-color:#265c38}
+html[data-theme="dark"] .toast{background:#e8edf3;color:#101114}
+html[data-theme="dark"] .srBodyBtn.on{background:#221c0d}
+html[data-theme="dark"] .srBodyBtn svg{stroke:#8fc1f0}
+html[data-theme="dark"] .srWizOpt svg{fill:#5b7ea6}
+html[data-theme="dark"] .srWizOpt.any,html[data-theme="dark"] .srWizBrand.any{background:#1b1d23}
+html[data-theme="dark"] .crumb a,html[data-theme="dark"] .srSeeAlso a,html[data-theme="dark"] .srCalc label output,html[data-theme="dark"] .sbLot,html[data-theme="dark"] .photoGrid .coverTag,html[data-theme="dark"] .calcRows .tot,html[data-theme="dark"] .srDrawerHead b,html[data-theme="dark"] .srPartners span,html[data-theme="dark"] .srCatItem,html[data-theme="dark"] .srBodyBtn,html[data-theme="dark"] .srWizOpt,html[data-theme="dark"] .srWizBrand,html[data-theme="dark"] .srCardBtns .srCmp,html[data-theme="dark"] .srBrand .bl .mono{color:#8fc1f0}
+html[data-theme="dark"] .srCardBtns a{background:var(--card);border-color:#8fc1f0;color:#8fc1f0}
+html[data-theme="dark"] .srCardBtns a.wa{border-color:#1faa55;background:#1faa55;color:#fff}
+html[data-theme="dark"] .srDrawerFoot button{color:#8fc1f0}
+html[data-theme="dark"] .quickChips button:hover{border-color:#8fc1f0;color:#8fc1f0}
+html[data-theme="dark"] .detailTop button,html[data-theme="dark"] .bookmark,html[data-theme="dark"] .srFav{background:rgba(22,24,29,.94);color:var(--ink)}
+html[data-theme="dark"] .detailTop button.on,html[data-theme="dark"] .bookmark.on{color:#8fc1f0}
+html[data-theme="dark"] .thumbs img.on{border-color:#8fc1f0}
+html[data-theme="dark"] .logo img,html[data-theme="dark"] .srDrawerHead img,html[data-theme="dark"] .srBrand .bl img,html[data-theme="dark"] .cardLogoRow img,html[data-theme="dark"] .detailLogo{background:#fff;border-radius:8px;padding:2px 5px}
+
 </style></head><body class="sr">
 <header><div class="hbar">
  <button class="iconBtn srOnlyBtn" onclick="srDrawer(true)" aria-label="Menu">☰</button>
@@ -733,6 +827,7 @@ body.sr #majChatBtn{display:flex}
  <div class="hbtns">
   <button class="iconBtn srOnlyBtn" onclick="srFocusSearch()" aria-label="Search cars">🔍</button>
   <button class="ghost" onclick="openHow()" id="howBtn" aria-label="How to deposit and bid" title="How to deposit &amp; bid">How it works</button>
+ <button class="iconBtn themeBtn" id="themeBtn" type="button" onclick="majThemeToggle()" aria-label="Switch to dark mode"><svg class="icMoon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icSun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <button class="ghost" onclick="toggleLang()" id="langBtn">العربية</button>
   <button class="btn small" onclick="go('account')" id="authBtn">Sign up / Log in</button>
   <button class="ghost" onclick="go('owner')" id="ownerBtn">Owner</button>
@@ -1026,7 +1121,7 @@ body.sr #majChatBtn{display:flex}
  <div><b>Popular cars:</b> <a href="/cars/toyota-corolla-16-2026/">Toyota Corolla</a> · <a href="/cars/toyota-land-cruiser-2026/">Toyota Land Cruiser</a> · <a href="/cars/nissan-patrol-xe-2026/">Nissan Patrol</a> · <a href="/cars/haval-h9-2027/">Haval H9</a> · <a href="/cars/kia-seltos-2026/">Kia Seltos</a> · <a href="/cars/hyundai-tucson-2026/">Hyundai Tucson</a> · <a href="/cars/toyota-camry-le-2026/">Toyota Camry</a> · <a href="/cars/kia-sportage-2026/">Kia Sportage</a> · <a href="/used/">Used cars</a></div>
  <div dir="rtl" lang="ar"><b>بالعربية:</b> <a href="/ar/brands/toyota/">سيارات Toyota</a> · <a href="/ar/brands/nissan/">سيارات Nissan</a> · <a href="/ar/brands/hyundai/">سيارات Hyundai</a> · <a href="/ar/brands/kia/">سيارات Kia</a> · <a href="/ar/brands/mg/">سيارات MG</a> · <a href="/ar/used/">سيارات مستعملة</a></div></div>
 </div>
- <div class="srBuildBar">BUILD v2026.12.23-32</div>
+ <div class="srBuildBar">BUILD v2026.12.23-33</div>
  <a class="srWaFloat" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp us</a>
  <div class="srCallBar"><a href="tel:+97317466663">☎ Call 17466663</a>
 <a class="wa" href="https://wa.me/97366991113?text=Hi%20Majestic%20Cars" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -1266,7 +1361,7 @@ body.sr #majChatBtn{display:flex}
 </div>
 
 <div id="toast" class="toast hidden"></div>
-<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-32" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
+<script async id="srCatalogScript" src="/catalog.js?v=v2026.12.23-33" onload="window.__catLoaded&&window.__catLoaded()" onerror="window.__catFailed=1"></script>
 <script>
 let S=null,filter='all',ar=(function(){const s=localStorage.getItem('ma_lang');if(s!==null)return s==='ar';return /^ar/i.test(navigator.language||'')})(),deferredInstall=null;
 let sortBy='ending',priceMin=null,priceMax=null,fTypeTemp='all';
@@ -2787,7 +2882,7 @@ function srSetLang(l){srLang=l;const sr=document.body.classList.contains('sr');
  srOpenTick();srCmpBarRender();srRenderReels();srBannerRender();
  if(srDetailCar)srOpenDetail(srDetailCar.id);
  if(srCurPage&&$('srPage').classList.contains('on'))srOpenPage(srCurPage)}
-(function(){const _tl=window.toggleLang;if(typeof _tl==='function'){window.toggleLang=function(){_tl();if(document.body.classList.contains('sr'))srSetLang(ar?'ar':'en')}}})();
+(function(){const _tl=window.toggleLang;if(typeof _tl==='function'){window.toggleLang=function(){_tl();if(document.body.classList.contains('sr'))srSetLang(ar?'ar':'en');if(window.majThemeSync)majThemeSync()}}})();
 function setMode(m){const sr=m==='showroom';
  document.body.classList.toggle('sr',sr);
  $('modeSr').classList.toggle('on',sr);$('modeAuc').classList.toggle('on',!sr);

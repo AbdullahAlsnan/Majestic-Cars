@@ -32,7 +32,16 @@
 .majInput{display:flex;gap:8px;padding:10px;border-top:1px solid #eee;background:#fff}
 .majInput input{flex:1;border:1px solid #ddd;border-radius:10px;padding:10px 12px;font-size:14px;min-width:0}
 .majInput button{background:#6d1420;color:#f3d27a;border:0;border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer;font-size:14px}
-@media(max-width:640px){#majChatPanel{bottom:calc(132px + env(safe-area-inset-bottom));height:min(560px,calc(100dvh - 190px))}}`;
+@media(max-width:640px){#majChatPanel{bottom:calc(132px + env(safe-area-inset-bottom));height:min(560px,calc(100dvh - 190px))}}
+html[data-theme="dark"] #majChatPanel{background:#17181d;border-color:#3a3222}
+html[data-theme="dark"] .majMsgs{background:#101114}
+html[data-theme="dark"] .majMsg.bot{background:#1d1f26;border-color:#33302a;color:#e8edf3}
+html[data-theme="dark"] .majCar{background:#1d1f26;color:#f3d27a}
+html[data-theme="dark"] .majCar span{color:#a79e8d}
+html[data-theme="dark"] .majChips{background:#101114}
+html[data-theme="dark"] .majChips button{background:#1d1f26;color:#f3d27a}
+html[data-theme="dark"] .majInput{background:#17181d;border-top-color:#2b2f37}
+html[data-theme="dark"] .majInput input{background:#101114;border-color:#2b2f37;color:#e8edf3}`;
   document.head.appendChild(st);
   var host=document.createElement('div');
   host.innerHTML=`<div id="majChatPanel" role="dialog" aria-label="Ask Majestic">
